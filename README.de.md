@@ -1,6 +1,14 @@
-# Duell - Mixed Reality Yu-Gi-Oh! für Meta Quest 3 & PICO 4 (nur Bluetooth)
+# BlueDuel - Mixed Reality Yu-Gi-Oh! für Meta Quest 3 & PICO 4
 
 [English](README.md) | **Deutsch**
+
+## Mixed Reality · Bluetooth · Immersive
+
+| | |
+|---|---|
+| **Mixed Reality** | Ein Kartenduell mitten in deinem echten Raum: der Boden wird zum Spielfeld, die Duel Disk sitzt am Arm, dein Gegner steht dir gegenüber. |
+| **Bluetooth** | Quest 3 und PICO 4 verbinden sich direkt, von Brille zu Brille. Kein Server, kein WLAN, kein Konto, nichts einzurichten. |
+| **Immersive** | Hand-Tracking, Karten in 3D in der Hand, animierte Monster, gemeinsam abgeglichener Raum und ein 5D's-Motorradmodus. |
 
 <a href="https://www.youtube.com/watch?v=RAWZN8_emRY" target="_blank">
   <img width="480" height="270" alt="Yu-Gi-Oh! Mixed Reality: Quest 3 vs Pico 4 (via Bluetooth)" src="https://i.ytimg.com/vi/RAWZN8_emRY/hqdefault.jpg" />
@@ -12,7 +20,7 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
 
 **Zwei Brillen, ein Raum, kein Server und kein WLAN - nur Bluetooth.**
 
-Duell holt ein echtes Kartenduell in dein Wohnzimmer. Die Duel Disk sitzt am Arm, die Handkarten
+BlueDuel (`Quest-Duell` / `Pico-Duell`) holt ein echtes Kartenduell in dein Wohnzimmer. Die Duel Disk sitzt am Arm, die Handkarten
 schweben in 3D neben dir, das Spielfeld wächst auf dem echten Boden zwischen euch, und dein Gegner
 steht wirklich vor dir. `Quest-Duell` und `Pico-Duell` sind dasselbe Spiel und **spielen gegeneinander**:
 das Video zeigt genau das, eine Quest 3 gegen eine PICO 4, verbunden über Bluetooth.
