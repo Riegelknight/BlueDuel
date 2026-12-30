@@ -80,6 +80,10 @@ Turnierregeln sind jederzeit möglich, Auto-Chain ist immer an.
 
 ## Für Entwickler
 
+Gebaut mit **Unity**. Es ist ein weiteres Spiel von mir, daher sind Projekt-Aufbau, Build-Ablauf und
+der allgemeine Stil an meine anderen Unity-VR-Spiele angelehnt - das Duell selbst ist aber ein
+komplett neues Spiel mit eigenem Kern (Unity-Versionen siehe unten).
+
 | Ordner | Inhalt |
 |---|---|
 | [`Duell-Kern`](Duell-Kern) | Gemeinsames Spiel und EDOPro-Regelkern, Bluetooth, Gesten, Karteneffekte - siehe [`README.md`](Duell-Kern/README.md). |

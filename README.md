@@ -74,6 +74,10 @@ rules are always possible, with Auto-Chain on.
 
 ## For developers
 
+Built with **Unity**. This is another game of mine, so the project setup, build flow and general
+style follow my other Unity VR projects - but the duel itself is a completely new game with its own
+core (see Unity versions below).
+
 | Folder | Contents |
 |---|---|
 | [`Duell-Kern`](Duell-Kern) | Shared game and EDOPro rule core, Bluetooth, gestures, card effects - see [`README.md`](Duell-Kern/README.md). |
