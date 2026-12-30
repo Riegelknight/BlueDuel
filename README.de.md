@@ -70,7 +70,7 @@ Turnierregeln sind jederzeit möglich, Auto-Chain ist immer an.
 - **Minimale Menüs, maximale Immersion:** die Bestätigungsmenüs sind auf ein Minimum geschrumpft;
   ziehen, beschwören, tributieren, Synchro-/Spezialbeschwören und Reagieren läuft über Gesten und
   Interaktionen (A/X oder Handfläche hoch, halten = bluffen). Das nutzt den VR-Part wirklich aus.
-- **Jede Zauber- und Fallenkarte hat ihre eigene Animation.**
+- **Animationen:** fast alle Zauber- und Fallenkarten, die tatsächlich gespielt werden, haben ihre eigene Animation.
 - **Formate / Kartenpools:** **Goat** (2005) und **Edison** (2010), beide fertig mit jeweils eigenem
   Kartenpool und turnierlegalen Decks; **5D's** (Duell auf dem Motorrad) ist ein optionaler Modus
   und noch in Entwicklung.

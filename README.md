@@ -64,7 +64,7 @@ rules are always possible, with Auto-Chain on.
 - **Minimal menus, maximum immersion:** confirmation menus are cut down to the bare minimum; you
   draw, summon, tribute, Synchro/Special Summon and react through gestures and interactions
   (A/X or palm up, hold to bluff). It really uses what VR can do.
-- **Every Spell and Trap card has its own animation.**
+- **Animations:** almost all Spell and Trap cards that see play have their own animation.
 - **Formats / card pools:** **Goat** (2005) and **Edison** (2010), both finished with their own
   card pools and tournament-legal decks; **5D's** (motorbike duel) is an optional mode still in
   development.
