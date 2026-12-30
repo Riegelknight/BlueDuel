@@ -2,10 +2,6 @@
 
 [English](README.md) | **Deutsch**
 
-**Mixed Reality · Bluetooth · Immersive.** Das Anime-Duell, 1:1: beschwören, tributieren und
-Synchro beschwören über Gesten, fast ohne Menüs, und jede Zauber- und Fallenkarte hat ihre eigene
-Animation - Quest 3 und PICO 4 duellieren sich direkt über Bluetooth, ohne Server und ohne WLAN.
-
 <a href="https://www.youtube.com/watch?v=RAWZN8_emRY" target="_blank">
   <img width="480" height="270" alt="BlueDuel - Quest 3 vs PICO 4 (via Bluetooth)" src="https://i.ytimg.com/vi/RAWZN8_emRY/hqdefault.jpg" />
 </a>
@@ -14,30 +10,34 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
 
 ## Installieren
 
-`Quest-Duell.apk` oder `Pico-Duell.apk` aus dem **[neuesten Release](https://github.com/Riegelknight/BlueDuel/releases/latest)** laden.
-Den Link direkt im Browser der Brille öffnen - die APK landet sofort in **Download** - oder sie vom
-PC dorthin kopieren. Deine Artwork- und Modell-ZIPs ebenfalls in **Download** legen, einmal
-Dateizugriff erlauben, und das Spiel macht den Rest.
-
 ### Meta Quest 3
 
-*Kein Entwicklermodus, keine Internetverbindung und kein SideQuest nötig.*
+*Kein Entwicklermodus, keine Internetverbindung, kein SideQuest. Hand-Tracking und Controller.*
 
-1. Den `Quest-Duell.apk`-Release-Link im Quest-Browser öffnen (landet in **Download**) oder die APK
-   vom PC in **Download** kopieren.
+1. [`Quest-Duell.apk`](https://github.com/Riegelknight/BlueDuel/releases/latest) im Quest-Browser
+   öffnen - landet direkt in **Download** - oder die APK vom PC dorthin kopieren.
 2. In **Download** bei der APK auf die drei Punkte (...) → *Öffnen mit* → **Paketinstaller**.
    Das Spiel erscheint unter **Unknown Sources**.
-3. Einmal starten und Dateizugriff erlauben - es entpackt die ZIPs und löscht sie, wenn alles
-   vollständig angekommen ist.
-
-*Optional – CX File Explorer:* für Dateitransfer zwischen PC und Quest ohne Entwicklermodus
-[CX File Explorer](https://cxfileexplorer.com/) einmal aus dem Quest-Browser installieren.
+3. Deine Artwork- und Modell-ZIPs in **Download** legen und beim ersten Start Dateizugriff erlauben:
+   das Spiel entpackt sie, aktualisiert sich und löscht jede ZIP erst, wenn alles vollständig
+   angekommen ist. Neue Dateien legst du später genauso dazu - ohne Neuinstallation, ohne die APK
+   neu zu bauen.
+   - `Duell-Artworks*.zip` → `Karten/<ID>.jpg` oder `.png` (Dateiname = Kartennummer, z. B.
+     `46986414.jpg`; optional `holo_<ID>.jpg` und eigene Rahmen wie in
+     [`Kartenvorlagen.txt`](Quest-Duell/Kartenvorlagen.txt)).
+   - `Duell-Models-Quest*.zip` → `Modelle/` mit `.bundle` + `lokal.txt`, in Unity über
+     **Duell → Modellpaket bauen** aus `Assets/Importe/Monster/<ID>_<Name>/` erzeugt
+     (`.fbx`, `.obj`, `.glb`, `.gltf`; `01J`-Fassung gewinnt, `idle`-Animation = Stehen). Siehe
+     [`Assets/Importe/LIESMICH.txt`](Quest-Duell/Assets/Importe/LIESMICH.txt).
+4. *Optional:* [CX File Explorer](https://cxfileexplorer.com/) einmal aus dem Quest-Browser
+   installieren, um ohne Entwicklermodus Dateien zwischen PC und Quest zu kopieren.
 
 ### PICO 4
 
 *Nur Controller - PICO unterstützt kein Hand-Tracking.*
 
-1. Den `Pico-Duell.apk`-Release-Link im Pico-Browser öffnen oder die APK in **Download** kopieren.
+1. [`Pico-Duell.apk`](https://github.com/Riegelknight/BlueDuel/releases/latest) im Pico-Browser
+   öffnen oder die APK vom PC in **Download** kopieren.
 2. Installieren über **Dateimanager → Download → `Pico-Duell.apk`**.
 3. Einmal zu Hause mit WLAN starten (einmalige Systemprüfung), Dateizugriff erlauben und den
    **Standort** einschalten - Android 10 braucht das, um über Bluetooth Gegner zu finden.
@@ -45,43 +45,38 @@ Dateizugriff erlauben, und das Spiel macht den Rest.
 4. Entwicklermodus freischalten: **Pico Einstellungen → Allgemein → Über** → **7 Mal** auf die
    **Softwareversion** tippen. Dann **Pico Einstellungen → Entwickler → Boundary (Guardian) aus**.
    Achte auf deinen Raum.
-
-### Deine Artwork- & Modell-ZIPs
-
-Du stellst sie dir selbst zusammen und legst sie einfach in den **Download**-Ordner der Quest oder
-PICO. Einmal Dateizugriff erlauben; das Spiel findet die ZIPs, entpackt sie, aktualisiert seine
-Dateien und löscht jede ZIP erst, wenn alles vollständig angekommen ist. Neue Dateien legst du später
-genauso dazu - ohne Neuinstallation, ohne APK neu zu bauen.
-
-| ZIP | Aufbau in der ZIP | Über die Kartennummer prüfen |
-|---|---|---|
-| `Duell-Artworks*.zip` | `Karten/` mit `.jpg` oder `.png` | Dateiname = **Kartennummer (ID)**, z. B. `46986414.jpg` (Dunkler Magier). Optional `holo_<ID>.jpg`; eigene Rahmen/Rückseite wie in [`Quest-Duell/Kartenvorlagen.txt`](Quest-Duell/Kartenvorlagen.txt). |
-| `Duell-Models-Quest*.zip` / `Duell-Models-Pico*.zip` | `Modelle/` mit `.bundle`-Dateien und `lokal.txt` | In Unity über **Duell → Modellpaket bauen** aus `Assets/Importe/Monster/<ID>_<Name>/`, z. B. `46986414_Dark Magician/` mit `.fbx`, `.obj` (Quest auch `.glb`/`.gltf`) und `.png`/`.jpg`. Zwei Fassungen? Die mit `01J` am Ende gewinnt; `idle` im Animationsnamen = Stehen. |
-
-Die Zahl vor dem Ordnernamen ist dieselbe **Kartennummer** wie der Dateiname des Kartenbilds -
-darüber ordnet das Spiel Modell und Bild der Karte zu. Details:
-[`Quest-Duell/Assets/Importe/LIESMICH.txt`](Quest-Duell/Assets/Importe/LIESMICH.txt).
+5. Deine Artwork- und Modell-ZIPs in **Download** legen; das Spiel entpackt sie, aktualisiert sich
+   und löscht jede ZIP erst, wenn alles vollständig angekommen ist. Neue Dateien legst du später
+   genauso dazu - ohne Neuinstallation, ohne die APK neu zu bauen.
+   - `Duell-Artworks*.zip` → `Karten/<ID>.jpg` oder `.png` (Dateiname = Kartennummer, z. B.
+     `46986414.jpg`; optional `holo_<ID>.jpg` und eigene Rahmen wie in
+     [`Kartenvorlagen.txt`](Quest-Duell/Kartenvorlagen.txt)).
+   - `Duell-Models-Pico*.zip` → `Modelle/` mit `.bundle` + `lokal.txt`, in Unity über
+     **Duell → Modellpaket bauen** aus `Assets/Importe/Monster/<ID>_<Name>/` erzeugt
+     (`.fbx`, `.obj`; `01J`-Fassung gewinnt, `idle`-Animation = Stehen). Siehe
+     [`Assets/Importe/LIESMICH.txt`](Pico-Duell/Assets/Importe/LIESMICH.txt).
 
 ### Zu zweit spielen (Bluetooth)
 
-1. Beide drücken **Multiplayer** - die Brillen finden sich von selbst, einer wird Host.
-2. Faustgruß (Fäuste zusammen, beide Trigger halten, kurz still bleiben) oder dieselben zwei
-   Punkte am Boden markieren.
-3. Auseinandergehen (mindestens 1,5 m) und den Platz bestätigen (A oder „Duel!").
-
-Komplette Anleitung: [`Duell-Fertig/LIESMICH.txt`](Duell-Fertig/LIESMICH.txt).
+Beide **Multiplayer** drücken → Faustgruß (oder dieselben zwei Punkte am Boden) → auseinandergehen
+und Platz bestätigen (A oder „Duel!"). Komplette Anleitung:
+[`Duell-Fertig/LIESMICH.txt`](Duell-Fertig/LIESMICH.txt).
 
 ## Das Spiel
 
-- **Immersiv, über Gesten:** ziehen, beschwören, tributieren, Synchro- und Spezialbeschwörung mit
-  Händen oder Controllern, minimale Menüs, und jede Zauber- und Fallenkarte mit eigener Animation.
-  Quest 3 unterstützt Hand-Tracking; auf beiden Brillen geht es mit Controllern.
-- **Offizielle Regeln, ohne Menü-Spam:** baut auf dem **EDOPro-Regelkern** auf, Auto-Chain ist
-  immer an - gefragt wird nur, wenn man tatsächlich reagieren kann, bestätigt wird per Aktion
-  (A/X oder Handfläche hoch, halten = bluffen, B/Y halten = nie reagieren).
-- **Drei Formate / Kartenpools:** **Goat** (2005, fertig), **Edison** (2010, fertig), **5D's**
-  (Motorrad-Duelle, in Entwicklung). Multiplayer braucht ein turnierlegales Deck; der
-  **Deckbuilder** und der **KI-Gegner** funktionieren mit jedem Deck.
+**Mixed Reality · Bluetooth · Immersive**, auf dem **EDOPro-Regelkern** - die offiziellen
+Turnierregeln sind jederzeit möglich, Auto-Chain ist immer an.
+
+- **Minimale Menüs, maximale Immersion:** die Bestätigungsmenüs sind auf ein Minimum geschrumpft;
+  ziehen, beschwören, tributieren, Synchro-/Spezialbeschwören und Reagieren läuft über Gesten und
+  Interaktionen (A/X oder Handfläche hoch, halten = bluffen). Das nutzt den VR-Part wirklich aus.
+- **Jede Zauber- und Fallenkarte hat ihre eigene Animation.**
+- **Formate / Kartenpools:** **Goat** (2005) und **Edison** (2010), beide fertig mit jeweils eigenem
+  Kartenpool und turnierlegalen Decks; **5D's** (Duell auf dem Motorrad) ist ein optionaler Modus
+  und noch in Entwicklung.
+- **Deck-Editor:** eigene Decks bauen, YDK-Dateien laden, Turnierlegalität prüfen.
+- **Gegner:** gegen die **KI** spielen oder per **Bluetooth** gegen einen Kumpel duellieren -
+  Quest 3 und PICO 4 spielen gegeneinander, ohne Server und ohne WLAN.
 
 ## Für Entwickler
 
