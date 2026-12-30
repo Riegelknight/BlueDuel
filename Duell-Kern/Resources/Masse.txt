@@ -1,0 +1,598 @@
+# Masse der 3D-Modelle in ihrer Ruhebewegung, gemessen von Werkstatt~/groesse/messen.py: Kartennummer, Hoehe, Breite, Name. 1 = Hoehe des Modells im Paket.
+32864 0.978 0.792 The 13th Grave
+102380 1.029 1.034 Lava Golem
+423705 1.000 0.430 Gearfried the Iron Knight
+549481 1.008 1.519 Prevent Rat
+732302 0.973 1.248 Temple of Skulls
+1184620 0.968 0.595 Kojikocy
+1641882 0.940 1.502 Fusionist
+1761063 0.991 0.448 Nekogal #1
+1784619 0.936 0.665 Uraby
+2118022 0.975 0.837 Hyosube
+2158562 1.000 0.550 Cyber Prima
+2403771 1.000 2.164 Power Tool Dragon
+2483611 0.995 0.327 Water Omotics
+2504891 0.999 0.634 Skull Knight
+2792265 1.019 1.087 Servant of Catabolism
+2830619 1.035 1.398 Flame Viper
+2851070 1.000 0.953 Reflect Bounder
+2863439 0.836 1.166 Fiend Reflection #2
+2964201 1.012 0.723 Ryu-Ran
+2986553 1.000 0.882 Twilight Rose Knight
+3056267 0.945 0.841 Invader of the Throne
+3134241 0.937 0.952 Flying Kamakiri #2
+3170832 0.885 0.851 Takuhee
+3573512 1.013 0.657 Swordsman of Landstar
+3627449 0.979 0.495 Skull Guardian
+3643300 0.720 0.630 The Legendary Fisherman
+3657444 1.000 0.680 Cyber Valley
+3773196 1.000 1.120 D.D. Scout Plane
+3797883 0.984 1.023 Slot Machine
+4035199 0.991 0.430 Shapesnatch
+4179849 1.006 0.436 Queen of Autumn Leaves
+4335645 0.940 0.690 Newdoria
+4849037 0.987 0.681 Performance of Sword
+4929256 1.000 0.690 Mobius the Frost Monarch
+5053103 0.960 0.786 Battle Ox
+5257687 0.912 1.333 Jowls of Dark Demise
+5405694 1.000 0.570 Black Luster Soldier
+5434080 0.972 0.629 Headless Knight
+5556499 1.000 0.900 Machina Fortress
+5600127 1.051 0.760 Humanoid Worm Drake
+5628232 1.044 0.996 Flying Penguin
+5818798 0.959 0.817 Gazelle the King of Mythical Beasts
+5901497 0.993 0.303 Queens Double
+6150044 1.000 0.453 Arcana Knight Joker
+6285791 1.013 0.844 The Wicked Worm Beast
+6297941 1.198 0.776 Burglar
+6368038 1.000 0.980 Gaia The Fierce Knight
+6740720 1.013 1.372 Seiyaryu
+6979239 1.001 0.705 Woodland Sprite
+7019529 1.072 1.036 Insect Soldiers of the Sky
+7089711 0.986 0.979 Hane-Hane
+7359741 1.116 1.284 Mechanicalchaser
+7489323 0.866 0.802 Milus Radiant
+7562372 0.965 0.739 Megasonic Eye
+7805359 0.990 2.158 Niwatori
+7892180 0.975 0.837 Psychic Kappa
+7902349 0.912 1.146 Left Arm of the Forbidden One
+8124921 1.065 1.257 Right Leg of the Forbidden One
+8131171 1.104 1.195 Sinister Serpent
+8201910 1.000 1.135 Star Boy
+8471389 0.897 0.653 Giga-Tech Wolf
+9076207 1.014 0.282 Armed Ninja
+9159938 0.958 0.588 Dark Gray
+9293977 1.362 0.850 Metal Dragon
+9365703 1.000 0.480 Speed Warrior
+9653271 0.989 0.708 Kaminari Attack
+9748752 1.000 1.030 Caius the Shadow Monarch
+10000000 1.000 0.534 Obelisk the Tormentor
+10071456 0.945 0.841 Protector of the Throne
+10189126 1.006 0.780 Masked Sorcerer
+10202894 0.997 1.155 Skull Red Bird
+10248389 1.000 0.580 Cyber Blader
+10262698 1.012 0.675 The Statue of Easter Island
+10538007 0.971 0.714 Leogun
+10992251 1.000 2.768 Gradius
+11232355 1.000 0.741 Destructotron
+11324436 1.004 0.982 Electric Snake
+11384280 0.990 0.746 Cannon Soldier
+11460577 1.000 0.490 Etoile Cyber
+11549357 1.008 0.644 Gamma the Magnet Warrior
+11901678 1.055 1.227 Black Skull Dragon
+12206212 1.018 1.101 Harpie Lady Sisters
+12472242 0.982 0.718 Leghul
+12482652 1.000 0.650 Ojama Green
+12493482 0.997 0.860 Dunames Dark Witch
+12538374 1.000 0.967 Treeborn Frog
+12953226 0.967 2.608 Nuvia the Wicked
+13039848 1.000 0.760 Giant Soldier of Stone
+13215230 1.008 0.507 Dream Clown
+13429800 0.977 0.776 Great White
+13599884 1.016 1.684 Steel Scorpion
+13676474 1.010 0.280 Grand Tiki Elder
+13723605 0.787 1.021 Man-Eating Treasure Chest
+13944422 0.991 0.877 Granadora
+14015067 0.958 0.588 Ancient One of the Deep Forest
+14037717 0.982 0.942 Spirit of the Books
+14141448 1.000 1.052 Great Moth
+14181608 0.998 1.247 Mushroom Man
+14851496 1.102 0.950 Jellyfish
+14898066 1.000 0.500 Vorse Raider
+14943837 1.000 0.710 Debris Dragon
+14977074 0.957 0.725 Garoozis
+15023985 0.966 0.563 Stone Ogre Grotto
+15025844 1.000 0.299 Mystical Elf
+15150365 1.002 0.530 White Magical Hat
+15237615 1.002 0.445 Empress Judge
+15303296 0.993 0.893 Ryu-Kishin
+15367030 1.055 0.785 Gokibore
+15383415 1.000 2.108 Swarm of Scarabs
+15401633 1.083 0.957 Kagemusha of the Blue Flame
+15480588 0.962 0.702 Armored Lizard
+15507080 0.995 0.653 Sectarian of Secrets
+15510988 0.963 0.763 Thunder Kid
+16135253 1.000 0.950 Agido
+16353197 1.157 1.227 Drooling Lizard
+16899564 1.001 0.742 Beautiful Headhuntress
+16972957 1.068 0.776 Doma The Angel of Silence
+17192817 1.023 0.809 Molten Behemoth
+17214465 1.022 0.560 Maiden of the Aqua
+17238333 1.032 0.758 Wretched Ghost of the Attic
+17358176 0.997 0.291 Lady of Faith
+17535588 1.007 2.049 Armored Starfish
+17597059 1.000 1.167 Byser Shock
+17720747 1.000 0.946 Witch of the Black Rose
+17881964 1.109 1.168 Darkfire Dragon
+17968114 0.987 0.374 Amazon of the Seas
+18036057 0.997 0.499 Airknight Parshath
+18246479 1.025 0.724 Battle Steer
+18318842 1.000 1.050 Abyss Soldier
+18710707 0.978 0.457 The Furious Sea King
+19066538 0.822 0.418 Roaring Ocean Snake
+19665973 1.000 1.289 Battle Fader
+19737320 0.989 1.104 Gatekeeper
+20060230 1.013 0.641 Hard Armor
+20277860 1.000 0.687 Armored Zombie
+20315854 0.829 0.998 Fairy Dragon
+20394040 0.945 0.709 Lava Battleguard
+20546916 1.000 0.601 Botanical Lion
+20624263 1.008 0.731 Peacock
+20721928 1.000 0.510 Elemental HERO Sparkman
+21175632 0.999 0.280 St. Joan
+21263083 0.928 0.739 Pale Beast
+21347810 1.008 0.743 Rainbow Flower
+21417692 1.000 0.299 Dark Elf
+21817254 1.004 0.701 Mega Thunderball
+21844576 1.000 1.048 Elemental HERO Avian
+22910685 1.006 0.436 Green Phantom King
+23205979 1.000 0.573 Spirit Reaper
+23571046 1.000 0.704 Quillbolt Hedgehog
+23771716 1.011 2.263 7 Colored Fish
+23950192 1.000 0.549 Cryomancer of the Ice Barrier
+23995346 1.000 0.692 Blue-Eyes Ultimate Dragon
+24311372 1.109 0.837 Zoa
+24611934 1.027 0.563 Ryu-Kishin Powered
+25109950 0.958 0.854 The Little Swordsman of Aile
+25551951 1.000 0.704 Blowback Dragon
+25655502 0.989 0.616 Bickuribox
+25833572 0.980 0.816 Gate Guardian
+25955164 0.978 1.400 Sanga of the Thunder
+26202165 1.266 1.651 Sangan
+26205777 1.000 0.600 Thestalos the Firestorm Monarch
+26302522 1.000 1.023 Blast Sphere
+26376390 1.000 0.558 Copycat
+26378150 0.974 0.483 Rude Kaiser
+26593852 1.000 0.937 Ally of Justice Catastor
+26701483 1.000 0.756 Card Ejector
+26932788 0.991 0.784 Javelin Beetle
+26976414 1.000 0.665 Atlantean Pikeman
+27125110 0.992 0.949 Thousand-Eyes Idol
+27288416 1.000 0.788 Mokey Mokey
+27315304 1.000 0.923 Mist Wurm
+27324313 1.042 0.701 Wattkid
+27911549 1.068 0.793 Parasite Paracide
+28003512 1.000 0.510 The Judgement Hand
+28279543 1.023 1.383 Curse of Dragon
+28470714 0.835 0.844 Bladefly
+28546905 1.013 0.341 Illusionist Faceless Mage
+28563545 1.097 0.893 Dragon Seeker
+28593363 1.002 1.671 Deepsea Shark
+28725004 1.004 0.861 Tainted Wisdom
+28933734 1.000 1.222 Mask of Darkness
+29172562 1.007 1.249 Steel Ogre Grotto #1
+29654737 1.000 0.462 Amazoness Chain Master
+29692206 1.000 0.614 Twin Long Rods #2
+29948642 0.984 0.828 Dig Beak
+30113682 0.977 0.767 Judge Man
+30208479 1.001 0.422 Magician of Black Chaos
+30243636 1.062 0.823 Hungry Burger
+30312361 1.000 1.414 Phantom of Chaos
+30451366 1.022 0.626 Mystical Sheep #1
+30778711 0.948 0.972 Shadow Ghoul
+30860696 1.000 0.630 Rocket Warrior
+31122090 1.000 0.390 Gyakutenno Megami
+31242786 0.929 0.733 Souleater
+31560081 1.002 0.396 Magician of Faith
+31615285 1.000 1.070 Cactus Bouncer
+31709826 0.996 0.437 Revival Jam
+31786629 0.958 1.351 Thunder Dragon
+31829185 1.005 0.340 Dark Necrofear
+31987274 1.057 1.554 Flying Fish
+32012841 1.001 0.844 Millennium Shield
+32274490 0.999 0.536 Skull Servant
+32452818 1.001 0.997 Beaver Warrior
+32539892 0.977 0.791 Minar
+32541773 1.000 0.622 The Portraits Secret
+32809211 1.008 0.601 Jinzo #7
+33064647 0.897 1.180 One-Eyed Shield Dragon
+33066139 1.021 0.728 Reaper of the Cards
+33178416 0.898 0.715 Misairuzame
+33396948 1.000 0.850 Exodia the Forbidden One
+33413638 1.047 0.832 Cockroach Knight
+33508719 0.966 0.808 Morphing Jar
+33691040 0.989 2.030 Pragtical
+33734439 0.946 1.091 Three-Legged Zombies
+33951077 0.995 0.520 Super War-Lion
+34124316 1.001 0.529 Cyber Jar
+34290067 0.991 1.134 Corroding Shark
+34442949 0.987 1.025 Mechanical Snail
+34460851 0.980 0.671 Flame Manipulator
+34743446 1.045 1.054 Blocker
+35565537 0.837 0.852 Dark Witch
+35809262 1.000 0.970 Elemental HERO Flame Wingman
+36039163 0.955 0.823 Penguin Knight
+36121917 0.987 0.763 Monster Egg
+36262024 1.000 0.746 Black Dragons Chick
+36304921 0.994 0.238 Witty Phantom
+37313348 1.029 0.990 Turtle Tiger
+37421579 0.993 0.799 Charubin the Fire Knight
+37970940 1.000 0.528 Aussa the Earth Charmer
+38033121 1.000 0.540 Dark Magician Girl
+38142739 1.013 1.353 Petit Angel
+38277918 0.937 0.515 Mikazukinoyaiba
+38289717 1.035 0.757 Crawling Dragon #2
+38369349 0.969 0.712 Manga Ryu-Ran
+38942059 1.030 0.534 Sonic Maid
+38999506 1.014 0.462 Cosmo Queen
+39004808 0.930 0.521 Root Water
+39111158 0.972 0.804 Tri-Horned Dragon
+39256679 1.012 0.970 Beta The Magnet Warrior
+39507162 1.000 0.680 Blade Knight
+40133511 1.000 0.665 Bazoo the Soul-Eater
+40173854 1.022 1.199 Amphibious Bugroth
+40200834 1.050 0.745 Sleeping Lion
+40240595 1.000 1.056 Cocoon of Evolution
+40374923 1.006 0.679 Mammoth Graveyard
+40453765 0.955 0.928 Swamp Battleguard
+40640057 1.000 0.815 Kuriboh
+40737112 1.000 0.590 Dark Magician of Chaos
+40826495 1.051 0.979 Dissolverock
+41218256 1.064 2.109 Claw Reacher
+41392891 0.942 0.744 Feral Imp
+41396436 0.960 1.743 Blue-Winged Crown
+41462083 0.971 1.123 Thousand Dragon
+41762634 1.085 0.454 Giant Flea
+41949033 0.964 0.583 Dark Assailant
+42035044 0.969 0.707 Panther Warrior
+42348802 0.897 0.643 Trakodon
+42364374 0.906 1.151 Arsenal Bug
+42431843 0.990 0.905 Ancient Brain
+42883273 1.033 0.884 Wodan the Resident of the Forest
+42940404 1.000 0.560 Machina Gearframe
+42941100 1.000 0.400 Ojama Yellow
+43230671 1.013 0.718 Ancient Lizard Warrior
+43352213 0.993 0.386 Nekogal #2
+43500484 1.089 1.047 Darkworld Thorns
+43586926 0.965 0.798 Twin-Headed Behemoth
+44073668 0.970 1.111 Takriminos
+44125452 1.000 0.729 Rose Fairy
+44203504 1.000 0.478 Robotic Knight
+44287299 0.991 0.678 Masaki the Legendary Swordsman
+44436472 1.000 0.460 Double Coston
+44508094 1.000 0.565 Stardust Dragon
+44519536 1.063 1.246 Left Leg of the Forbidden One
+44913552 0.993 0.742 Timeater
+45042329 1.000 0.936 Tripwire Beast
+45121025 0.969 0.622 Ogre of the Black Shadow
+45159319 1.000 1.347 Moai Interceptor Cannons
+45231177 1.000 0.710 Flame Swordsman
+45425051 1.001 0.757 Fairy King Truesdale
+45547649 0.856 1.087 Birdface
+45894482 1.026 0.787 Gilasaurus
+45909477 0.987 0.578 Moon Envoy
+46263076 1.000 0.560 Earthbound Immortal Ccapac Apu
+46474915 0.943 0.397 Magical Ghost
+46534755 1.035 2.591 Fire Kraken
+46657337 0.968 1.995 Muka Muka
+46700124 1.000 0.583 Machine King
+46821314 0.973 0.763 Humanoid Slime
+46986414 1.000 0.600 Dark Magician
+47060154 1.062 0.765 Mystic Clown
+47879985 0.998 0.990 Guardian of the Throne Room
+47986555 0.992 0.929 Millennium Golem
+48305365 0.976 0.650 Axe Raider
+48365709 0.955 0.804 Ansatsu
+48579379 1.000 0.730 Perfectly Ultimate Great Moth
+48649353 1.028 0.739 Ushi Oni
+48686504 1.000 0.745 Lonefire Blossom
+48766543 1.012 1.518 Cyber-Tech Alligator
+49064413 0.992 0.662 The Masked Beast
+49218300 0.992 0.435 Sorcerer of the Doomed
+49375719 1.000 0.460 Cyber Tutu
+49791927 0.998 0.712 Tiger Axe
+50005633 0.977 0.721 Swordstalker
+50259460 0.919 1.139 Versago the Destroyer
+50287060 0.951 0.756 Archfiend of Gilfer
+50321796 1.000 0.953 Brionac, Dragon of the Ice Barrier
+50930991 0.963 0.464 Neo the Magic Swordsman
+51228280 0.992 0.977 Dungeon Worm
+51275027 0.996 0.359 The Unhappy Maiden
+51371017 0.993 0.303 Princess of Tsurugi
+51638941 1.000 1.228 V-Tiger Jet
+51828629 1.000 0.679 Giltia the D. Knight
+51945556 1.000 0.810 Zaborg the Thunder Monarch
+52040216 1.062 1.635 Harpies Pet Dragon
+52090844 1.000 1.544 Bowganian
+52323207 1.000 0.650 Golem Sentry
+52584282 0.981 1.072 Hercules Beetle
+52675689 0.976 0.586 Invitation to a Dark Sleep
+53153481 0.958 0.315 Armaill
+53183600 0.933 0.660 Blue-Eyes Toon Dragon
+53293545 1.032 0.807 Firegrass
+53375573 1.004 0.497 Dark King of the Abyss
+53493204 1.001 0.457 Goddess with the Third Eye
+54343893 1.000 0.629 Vice Dragon
+54541900 0.999 0.381 Karbonala Warrior
+54579801 0.930 0.521 High Tide Gyojin
+54652250 0.947 0.876 Man-Eater Bug
+54752875 0.972 0.819 Twin-Headed Thunder Dragon
+55291359 1.001 0.704 Succubus Knight
+55444629 0.981 0.665 Lesser Dragon
+55763552 1.011 1.314 Dragon Piper
+55784832 0.975 0.788 Morinphen
+55875323 0.963 0.763 Electric Lizard
+55998462 0.996 0.647 Metal Fish
+56283725 1.019 0.909 Kumootoko
+56342351 1.040 0.387 M-Warrior #1
+56369281 0.957 0.634 Wolf Axwielder
+56413937 1.001 0.742 Warrior of Tradition
+56789759 0.776 1.721 Tyhone #2
+56907389 0.969 0.527 Musician King
+57116033 1.000 1.385 Winged Kuriboh
+57305373 0.972 0.819 Two-Mouth Darkruler
+57405307 1.164 1.527 Winged Dragon, Guardian of the Fortress #2
+57579381 1.077 1.310 Darklord Marie
+57839750 1.025 0.913 Mother Grizzly
+58192742 1.092 1.834 Petit Moth
+58314394 1.022 1.199 Ground Attacker Bugroth
+58528964 0.931 0.545 Flame Ghost
+58831685 1.251 1.440 Giant Red Seasnake
+58859575 1.000 1.082 VW-Tiger Catapult
+58861941 0.982 0.809 Ooguchi
+58932615 1.000 0.770 Elemental HERO Burstinatrix
+59053232 0.974 0.666 Turu-Purun
+59383041 1.007 0.880 Toon Alligator
+59575539 1.000 0.520 Krebons
+59983499 1.143 1.373 Dancing Elf
+60161788 1.000 2.778 Blizzed Defender of the Ice Barrier
+60229110 1.000 0.890 Granmarg the Rock Monarch
+60694662 1.040 0.770 Skelengel
+60800381 1.000 1.151 Junk Warrior
+60802233 1.010 0.892 Kuwagata α
+60806437 1.005 1.057 UFO Turtle
+60862676 0.988 1.109 Flame Cerebrus
+61454890 0.966 0.759 Necrolancer the Time-lord
+61528025 1.000 0.363 Banisher of the Light
+61802346 1.000 1.023 Blizzard Dragon
+61831093 0.959 0.489 Greenkappa
+62337487 1.280 1.337 Fortress Whale
+62340868 0.904 1.449 Kazejin
+62651957 1.000 0.840 X-Head Cannon
+62762898 1.112 1.372 Parrot Dragon
+63162310 0.984 0.909 Wall Shadow
+63308047 1.010 0.619 Terra the Terrible
+63519819 1.007 1.121 Thousand-Eyes Restrict
+63977008 1.000 1.320 Junk Synchron
+64271667 0.849 0.976 Meteor Dragon
+64500000 1.000 1.678 Z-Metal Tank
+64501875 1.030 0.534 Hibikime
+64631466 1.006 0.639 Relinquished
+64752646 1.022 0.835 Fire Princess
+65240384 0.996 0.853 Big Shield Gardna
+65458948 1.020 0.908 Toon Mermaid
+65570596 0.997 0.916 Red Archery Girl
+65622692 1.000 2.108 Y-Dragon Head
+66362965 0.998 0.607 The Fiend Megacyber
+66516792 0.909 0.701 Serpent Night Dragon
+66602787 0.996 0.469 Saggi the Dark Clown
+66672569 1.025 1.909 Dragon Zombie
+66889139 0.915 1.226 Gaia the Dragon Champion
+66989694 0.982 0.476 The Earl of Demise
+67284908 1.000 1.211 Labyrinth Wall
+67316075 1.000 1.018 Darklord Nurse Reficule
+67371383 0.969 0.913 Amphibian Beast
+67494157 0.988 1.060 Crawling Dragon
+67629977 1.635 5.429 Hoshiningen
+67724379 0.737 0.762 Koumori Dragon
+68049471 0.998 0.590 The Gross Ghost of Fled Dreams
+68171737 0.962 0.619 Stone Dragon
+68339286 0.998 1.071 Metal Guardian
+68401546 0.948 0.636 Fairys Gift
+68516705 0.977 0.432 Mystic Horseman
+68638985 1.181 1.414 Slime Toad
+68658728 0.940 1.502 Little Chimera
+68846917 1.007 1.249 Rock Ogre Grotto #1
+69015963 0.965 0.692 Cyber-Stein
+69123138 0.984 0.829 Zera the Mant
+69140098 1.006 0.525 Gemini Elf
+69455834 0.998 0.767 King of Yamimakai
+69572024 1.954 2.364 Tongyo
+69750536 0.956 0.635 Wow Warrior
+70074904 1.000 0.649 D.D. Assailant
+70095154 1.000 0.842 Cyber Dragon
+70138455 1.149 1.041 Blast Juggler
+70307656 1.020 0.981 Mucus Yolk
+70345785 0.988 0.868 Yamadron
+70681994 0.741 0.874 Dragoness the Wicked Knight
+70781052 1.000 0.580 Summoned Skull
+70797118 0.986 0.804 Thunder Nyan Nyan
+70902743 1.000 0.575 Red Dragon Archfiend
+70903634 0.871 1.071 Right Arm of the Forbidden One
+71068263 1.003 0.661 Stuffed Animal
+71107816 0.984 0.538 The Bistro Butcher
+71280811 1.059 0.813 Yaranzo
+71407486 1.023 1.204 Fireyarou
+71625222 1.031 1.086 Time Wizard
+71829750 0.987 0.883 Serpentine Princess
+71950093 0.882 1.015 Shovel Crusher
+72053645 1.013 0.869 Weather Report
+72842870 0.784 1.741 Tyhone
+72929454 1.313 1.811 Turtle Bird
+73051941 1.061 1.277 Sand Stone
+73081602 0.993 1.135 Queen Bird
+73125233 1.000 0.910 Raiza the Storm Monarch
+73216412 1.039 0.435 Worm Drake
+73481154 1.004 0.762 Destroyer Golem
+73580471 1.000 0.911 Black Rose Dragon
+73915052 1.000 1.040 Sheep Token
+73915053 1.000 1.040 Sheep Token
+73915054 1.000 1.040 Sheep Token
+73915055 1.000 1.040 Sheep Token
+74637266 0.971 1.039 Octoberser
+74677422 1.000 0.672 Red-Eyes Black Dragon
+74703140 1.163 2.195 Punished Eagle
+75347539 1.004 0.577 Valkyrion the Magna Warrior
+75356564 0.829 0.998 Petit Dragon
+75376965 0.987 0.374 Enchanting Mermaid
+75499502 0.977 0.768 Master & Expert
+75559356 1.005 0.987 Cyber Soldier of Darkworld
+75582395 0.885 0.851 Faith Bird
+75889523 0.971 1.311 Archfiend Marmot of Nefariousness
+76184692 0.963 0.726 Hitotsu-Me Giant
+76211194 1.066 0.633 Meda Bat
+76232340 0.985 1.806 Sengenjin
+76446915 1.001 1.144 Disk Magician
+76775123 0.964 1.008 Patrol Robo
+76812113 0.986 0.762 Harpie Lady
+77044671 1.000 1.240 Pyramid Turtle
+77585513 1.001 0.285 Jinzo
+77827521 1.023 0.484 Trial of Nightmare
+78010363 1.001 0.457 Witch of the Black Forest
+78193831 1.000 0.447 Buster Blader
+78423643 0.979 0.850 Three-Headed Geedo
+78636495 1.063 0.382 Slate Warrior
+78658564 0.658 0.735 Goblin Attack Force
+78700060 1.000 0.428 Doomcaliber Knight
+78780140 0.969 0.897 Trent
+79106360 0.996 1.012 Morphing Jar #2
+79229522 1.000 1.136 Chimeratech Fortress Dragon
+79335209 1.000 0.530 Ojama Black
+79409334 1.000 0.862 Black Stego
+79575620 0.983 0.999 Injection Fairy Lily
+79629370 0.855 1.072 Maiden of the Moonlight
+79870141 0.971 0.988 Mad Sword Beast
+80141480 1.019 0.909 Hunter Spider
+80234301 0.980 0.487 Prisman
+80741828 0.866 0.991 Witchs Apprentice
+80770678 0.999 0.470 Spirit of the Harp
+81057959 0.948 0.940 D. Human
+81383947 1.000 0.790 White Magician Pikeru
+81386177 0.944 1.056 Bottom Dweller
+81480461 1.000 1.160 Barrel Dragon
+81843628 1.016 1.083 Needle Worm
+81863068 1.000 0.505 Hiros Shadow Scout
+82065276 1.041 0.700 Oscillo Hero
+82085619 1.013 1.353 Shining Friendship
+82642348 1.272 1.259 Kryuel
+82693042 1.000 1.067 Sphere of Chaos
+83011278 1.168 1.234 Mystic Tomato
+83464209 1.022 0.626 Mystical Sheep #2
+83764996 0.991 0.403 The Illusory Gentleman
+83986578 0.977 0.972 King Tiger Wanghu
+84080939 1.000 0.223 The Forgiving Maiden
+84243274 1.000 0.904 VWXYZ-Dragon Catapult Cannon
+84285623 1.031 1.380 Haniwa
+84686841 0.996 0.900 King Fog
+84834865 0.983 0.797 Flying Kamakiri #1
+84926738 1.038 0.483 The Immortal of Thunder
+84990171 1.122 0.749 Bean Soldier
+85087012 1.000 0.863 Card Trooper
+85309439 1.130 1.048 Ray & Temperature
+85326399 1.033 0.566 Spike Seadra
+85448931 0.964 0.639 Sentinel of the Seas
+85639257 1.000 0.296 Aqua Madoor
+85705804 1.243 1.346 Kurama
+86088138 1.000 1.014 Ocubeam
+86100785 1.094 1.655 Zone Eater
+86164529 0.958 0.653 Aqua Dragon
+86281779 1.005 0.625 Gadget Soldier
+86325596 1.009 0.835 Baron of the Fiend Sword
+86498013 1.000 1.113 D.D. Trainer
+86569121 1.000 0.939 Melchid the Four-Face Beast
+87303357 1.000 0.983 Shining Abyss
+87322377 1.024 1.323 Launcher Spider
+87564352 1.076 1.419 Blackland Fire Dragon
+87621407 1.000 0.701 Dekoichi the Battlechanted Locomotive
+87751584 1.000 0.923 Gatling Dragon
+87756343 1.016 1.083 Larvae Moth
+87796900 1.164 1.527 Winged Dragon, Guardian of the Fortress #1
+88472456 0.993 0.279 Zombyra the Dark
+88671720 1.000 0.746 Black Salvo
+88733579 1.043 0.898 Drill Bug
+88819587 1.000 0.908 Baby Dragon
+88979991 1.038 0.596 Killer Needle
+89091579 0.931 1.218 Basic Insect
+89112729 0.954 0.849 Cyber Saurus
+89272878 0.959 0.677 Guardian of the Labyrinth
+89494469 0.983 1.067 Dark Titan of Terror
+89631139 1.000 1.178 Blue-Eyes White Dragon
+89943723 1.000 0.530 Elemental HERO Neos
+90020065 1.009 0.803 Jigen Bakudan
+90140980 1.000 0.970 Ojama King
+90357090 1.010 0.641 Silver Fang
+90844184 0.971 0.676 Garma Sword
+90908427 0.987 1.624 Steel Ogre Grotto #2
+90925163 1.000 1.048 Dancing Fairy
+90960358 1.042 0.998 Toon Dark Magician Girl
+90963488 1.003 0.540 Nemuriko
+90980792 1.000 0.794 Dark Jeroid
+91133740 1.000 1.122 Snowman Eater
+91152256 1.000 0.980 Celtic Guardian
+91512835 0.760 0.754 Insect Queen
+91782219 1.073 0.966 Crab Turtle
+91842653 0.933 0.892 Toon Summoned Skull
+91869203 1.013 0.788 Amazoness Archer
+91939608 0.971 1.027 Rogue Doll
+91996584 1.243 1.346 Whiptail Crow
+91998119 1.000 1.150 XYZ-Dragon Cannon
+92377303 1.005 0.757 Dark Sage
+92667214 1.004 0.808 Clown Zombie
+92720564 1.000 0.730 Morphtronic Boomboxen
+92731455 0.989 0.332 M-Warrior #2
+93013676 1.037 1.017 Maha Vailo
+93108297 1.026 0.784 Liquid Beast
+93221206 0.987 0.366 Ancient Elf
+93343894 0.914 0.426 Water Magician
+93553943 1.077 1.528 Man Eater
+93889755 1.000 0.448 Crass Clown
+93900406 0.998 1.247 Mushroom Man #2
+93920745 0.976 0.944 Penguin Soldier
+94022093 1.019 0.691 Behegon
+94042337 1.014 0.923 Violent Rain
+94119974 0.955 0.961 Two-Headed King Rex
+94566432 0.823 0.780 Kaiser Dragon
+94664694 1.000 0.670 Mad Archfiend
+94675535 0.955 2.064 Larvas
+94773007 0.990 1.115 Jirai Gumo
+94905343 1.010 0.523 Rabid Horseman
+95144193 1.081 1.470 Kwagar Hercules
+95174353 1.032 1.797 Ameba
+95178994 1.000 0.863 Giant Germ
+95288024 0.883 1.616 Sky Dragon
+95727991 0.990 1.098 Catapult Turtle
+95744531 1.078 0.922 Griggle
+95952802 0.957 0.912 Flower Wolf
+95956346 0.857 0.963 Shining Angel
+96300057 1.000 1.705 W-Wing Catapult
+96851799 0.989 0.827 Hinotama Soul
+96967123 1.013 0.777 Dharma Cannon
+96981563 0.986 1.376 Giant Turtle Who Feeds on Flames
+97017120 0.996 0.690 Giant Rat
+97021916 1.000 0.903 Dark Resonator
+97023549 1.000 0.440 Blade Skater
+97360116 0.995 0.573 Unknown Warrior of Fiend
+97590747 1.060 0.738 La Jinn the Mystical Genie of the Lamp
+98049915 1.027 0.896 Mystic Lamp
+98434877 0.966 0.767 Suijin
+98502113 1.000 0.497 Dark Paladin
+98818516 0.984 1.162 Frenzied Panda
+99030164 1.046 1.942 Happy Lover
+99177923 1.000 1.130 Infernity Archfiend
+99261403 0.938 0.463 Dark Rabbit
+99414168 1.000 0.480 Elemental Mistress Doriado
+99426834 0.949 1.265 Beastking of the Swamps
+99510761 0.986 0.555 Lord of the Lamp
+99551425 0.995 1.371 Labyrinth Tank
+99721536 1.000 0.613 Dokurorider
+99785935 0.990 0.727 Alpha The Magnet Warrior

@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------------------
+# Duell (Pico-Duell / Quest-Duell) - .gitignore
+# Im Repo liegen nur die vier Projektordner mit Quelltext, Assets,
+# Projekt-Settings, Anleitung und den beiden fertigen APKs.
+# Unity-Caches, importierte Modelle/Artworks und die grossen ZIPs bleiben lokal.
+# ---------------------------------------------------------------------------
+
+# Root: nur diese Ordner und Dateien ----------------------------------------
+/*
+!.gitignore
+!README.md
+!README.de.md
+!LICENSE
+!/Pico-Duell/
+!/Quest-Duell/
+!/Duell-Kern/
+!/Duell-Fertig/
+
+# Unity-generierte Ordner -----------------------------------------------------
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Ll]ogs/
+**/[Uu]serSettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+**/.utmp/
+**/_buildlogs/
+**/.vs/
+**/.vscode/
+
+# Automatisch erzeugte Projekt-/Solution-Dateien ------------------------------
+**/*.csproj
+**/*.sln
+**/*.suo
+**/*.user
+**/*.userprefs
+**/*.pidb
+**/*.pdb
+**/*.mdb
+**/*.tmp
+**/*.opendb
+**/*.VC.db
+**/*.booproj
+**/*.svd
+
+# Modell-/Artwork-Pakete (nicht im Repo) -------------------------------------
+# Inhalt der Duell-Models-*.zip / Duell-Artworks-Edison.zip:
+**/Assets/[Ii]mporte/
+/Duell-Fertig/*.zip
+# Blender-Werkstatt der Effektmodelle (~491 MB):
+/Duell-Kern/[Ww]erkstatt~/
+/Duell-Kern/[Ww]erkstatt~/.meta
+
+# Build-Artefakte ------------------------------------------------------------
+/Quest-Duell/build/
+**/*.aab
+**/*.obb
+**/*.unitypackage
+**/*.keystore
+**/*.jks
+*.apk
+!/Duell-Fertig/Pico-Duell.apk
+!/Duell-Fertig/Quest-Duell.apk
+
+# Betriebssystem --------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,202 @@
+# Fertige Decks fuer das Goat-Format (Sommer 2005), nach den damals ueblichen Bauplaenen.
+[Goat Control]
+1 Black Luster Soldier - Envoy of the Beginning
+1 Airknight Parshath
+1 Jinzo
+1 Sangan
+1 Sinister Serpent
+1 Tribe-Infecting Virus
+1 Breaker the Magical Warrior
+2 Magician of Faith
+2 Magical Merchant
+1 Dekoichi the Battlechanted Locomotive
+1 Spirit Reaper
+1 Tsukuyomi
+1 Exiled Force
+2 Thunder Dragon
+1 Pot of Greed
+1 Graceful Charity
+1 Delinquent Duo
+1 Snatch Steal
+1 Premature Burial
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Swords of Revealing Light
+1 Nobleman of Crossout
+2 Book of Moon
+2 Metamorphosis
+2 Scapegoat
+1 Mirror Force
+1 Torrential Tribute
+1 Ring of Destruction
+1 Call of the Haunted
+2 Sakuretsu Armor
+2 Dust Tornado
+3 Thousand-Eyes Restrict
+1 Dark Balter the Terrible
+1 Ryu Senshi
+1 Gatling Dragon
+1 King Dragun
+1 Dragoness the Wicked Knight
+1 Fiend Skull Dragon
+[Chaos]
+1 Black Luster Soldier - Envoy of the Beginning
+2 Chaos Sorcerer
+1 Airknight Parshath
+1 Jinzo
+1 D.D. Warrior Lady
+1 Tsukuyomi
+1 Breaker the Magical Warrior
+1 Tribe-Infecting Virus
+1 Sangan
+1 Sinister Serpent
+2 Magician of Faith
+1 Spirit Reaper
+2 Shining Angel
+2 Mystic Tomato
+1 Don Zaloog
+1 Asura Priest
+1 Pot of Greed
+1 Graceful Charity
+1 Delinquent Duo
+1 Snatch Steal
+1 Premature Burial
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Nobleman of Crossout
+2 Smashing Ground
+1 Creature Swap
+2 Book of Moon
+1 Mirror Force
+1 Torrential Tribute
+1 Ring of Destruction
+1 Call of the Haunted
+2 Sakuretsu Armor
+1 Bottomless Trap Hole
+[Warrior Toolbox]
+2 Blade Knight
+1 D.D. Warrior Lady
+2 D.D. Assailant
+1 Don Zaloog
+1 Exiled Force
+2 Mystic Swordsman LV2
+1 Mystic Swordsman LV4
+1 Command Knight
+1 Tribe-Infecting Virus
+1 Breaker the Magical Warrior
+1 Sangan
+1 Sinister Serpent
+1 Jinzo
+2 Magician of Faith
+2 Reinforcement of the Army
+1 Pot of Greed
+1 Graceful Charity
+1 Delinquent Duo
+1 Snatch Steal
+1 Premature Burial
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Nobleman of Crossout
+2 Smashing Ground
+2 Book of Moon
+1 The Warrior Returning Alive
+1 Bottomless Trap Hole
+1 Mirror Force
+1 Torrential Tribute
+1 Ring of Destruction
+1 Call of the Haunted
+2 Sakuretsu Armor
+[Zoo]
+3 Berserk Gorilla
+2 Enraged Battle Ox
+3 Giant Rat
+2 Chiron the Mage
+2 King Tiger Wanghu
+2 Pyramid Turtle
+1 Exiled Force
+1 Tribe-Infecting Virus
+1 Breaker the Magical Warrior
+1 Sangan
+1 Sinister Serpent
+2 Magician of Faith
+1 Pot of Greed
+1 Graceful Charity
+1 Delinquent Duo
+1 Snatch Steal
+1 Premature Burial
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Nobleman of Crossout
+2 Smashing Ground
+1 Creature Swap
+2 Book of Moon
+1 Mirror Force
+1 Torrential Tribute
+1 Ring of Destruction
+1 Call of the Haunted
+2 Sakuretsu Armor
+1 Bottomless Trap Hole
+[Burn]
+3 Stealth Bird
+1 Magician of Faith
+2 Giant Germ
+1 Spirit Reaper
+1 Sinister Serpent
+2 Lava Golem
+2 Des Koala
+1 Morphing Jar
+1 Sangan
+2 Wave-Motion Cannon
+2 Level Limit - Area B
+1 Swords of Revealing Light
+2 Messenger of Peace
+1 Pot of Greed
+1 Graceful Charity
+1 Heavy Storm
+1 Mystical Space Typhoon
+2 Book of Moon
+1 Gravity Bind
+3 Ojama Trio
+3 Just Desserts
+2 Secret Barrel
+1 Ceasefire
+1 Magic Cylinder
+1 Ring of Destruction
+1 Torrential Tribute
+1 Mirror Force
+2 Dust Tornado
+[Dunkler Magier]
+2 Dark Magician
+1 Dark Magician Girl
+2 Skilled Dark Magician
+2 Apprentice Magician
+2 Magician of Faith
+1 Breaker the Magical Warrior
+1 Tsukuyomi
+1 Old Vindictive Magician
+1 Tribe-Infecting Virus
+1 Sangan
+1 Sinister Serpent
+2 Mystic Tomato
+1 Spirit Reaper
+1 Jinzo
+2 Dark Magic Attack
+1 Diffusion Wave-Motion
+1 Pot of Greed
+1 Graceful Charity
+1 Delinquent Duo
+1 Snatch Steal
+1 Premature Burial
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Nobleman of Crossout
+2 Book of Moon
+1 Bottomless Trap Hole
+1 Creature Swap
+1 Swords of Revealing Light
+1 Mirror Force
+1 Torrential Tribute
+1 Ring of Destruction
+1 Call of the Haunted
+2 Sakuretsu Armor
+1 Magic Cylinder

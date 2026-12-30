@@ -1,0 +1,169 @@
+# Vier Decks: [Starter-Deck] fuer den Spieler, die drei anderen spielt die KI. Regeln: jede Karte hoechstens einmal, kein normales Monster,
+# jedes Monster mit 3D-Modell, jede Zauber- und Fallenkarte mit eigener Animation. Geprueft in SelfTest.
+[Starter-Deck]
+1 Buster Blader
+1 Dark Magician Girl
+1 Mobius the Frost Monarch
+1 Zaborg the Thunder Monarch
+1 Airknight Parshath
+1 Goblin Attack Force
+1 Slate Warrior
+1 Gearfried the Iron Knight
+1 D.D. Assailant
+1 Blade Knight
+1 Maha Vailo
+1 Mystic Tomato
+1 Shining Angel
+1 Dekoichi the Battlechanted Locomotive
+1 Sangan
+1 Cyber Jar
+1 Injection Fairy Lily
+1 Spirit Reaper
+1 Morphing Jar
+1 Magician of Faith
+1 Sinister Serpent
+1 Pot of Greed
+1 Graceful Charity
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Book of Moon
+1 Snatch Steal
+1 Premature Burial
+1 Metamorphosis
+1 Scapegoat
+1 Swords of Revealing Light
+1 Lightning Vortex
+1 Mage Power
+1 Mirror Force
+1 Torrential Tribute
+1 Ring of Destruction
+1 Call of the Haunted
+1 Magic Cylinder
+1 Sakuretsu Armor
+1 Bottomless Trap Hole
+1 Thousand-Eyes Restrict
+1 Ojama King
+[Schattenreich]
+1 Dark Magician of Chaos
+1 Dark Necrofear
+1 Archfiend of Gilfer
+1 Jinzo
+1 Dark Magician Girl
+1 Byser Shock
+1 The Fiend Megacyber
+1 Slate Warrior
+1 Dark Elf
+1 The Bistro Butcher
+1 Double Coston
+1 Mystic Tomato
+1 Newdoria
+1 Dark Jeroid
+1 Shadow Ghoul
+1 Masked Sorcerer
+1 Sangan
+1 Cyber Jar
+1 Spirit Reaper
+1 Giant Germ
+1 Mask of Darkness
+1 Kuriboh
+1 Pot of Greed
+1 Graceful Charity
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Snatch Steal
+1 Premature Burial
+1 Smashing Ground
+1 Axe of Despair
+1 Tribute to the Doomed
+1 Soul Exchange
+1 Nobleman of Crossout
+1 Mirror Force
+1 Torrential Tribute
+1 Ring of Destruction
+1 Call of the Haunted
+1 Trap Hole
+1 Dust Tornado
+1 Widespread Ruin
+[Maschinenhalle]
+1 Barrel Dragon
+1 Jinzo
+1 Blowback Dragon
+1 Machine King
+1 Zaborg the Thunder Monarch
+1 Goblin Attack Force
+1 Zombyra the Dark
+1 Reflect Bounder
+1 Blade Knight
+1 Z-Metal Tank
+1 Golem Sentry
+1 Cannon Soldier
+1 UFO Turtle
+1 Dekoichi the Battlechanted Locomotive
+1 Moai Interceptor Cannons
+1 Bowganian
+1 Catapult Turtle
+1 D.D. Assailant
+1 Sangan
+1 D.D. Scout Plane
+1 Morphing Jar
+1 Limiter Removal
+1 Pot of Greed
+1 Graceful Charity
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Snatch Steal
+1 Premature Burial
+1 Polymerization
+1 Lightning Vortex
+1 Swords of Revealing Light
+1 Hammer Shot
+1 Fissure
+1 Megamorph
+1 Mirror Force
+1 Torrential Tribute
+1 Magic Cylinder
+1 Ring of Destruction
+1 Sakuretsu Armor
+1 Call of the Haunted
+1 Gatling Dragon
+[Naturgewalten]
+1 Mobius the Frost Monarch
+1 Thestalos the Firestorm Monarch
+1 Granmarg the Rock Monarch
+1 Zaborg the Thunder Monarch
+1 Airknight Parshath
+1 Goblin Attack Force
+1 Zombyra the Dark
+1 Gearfried the Iron Knight
+1 Abyss Soldier
+1 D.D. Assailant
+1 Amazoness Archer
+1 Mother Grizzly
+1 Flying Kamakiri #1
+1 Giant Rat
+1 Shining Angel
+1 Mad Sword Beast
+1 Gilasaurus
+1 Twin-Headed Behemoth
+1 Injection Fairy Lily
+1 Sinister Serpent
+1 Magician of Faith
+1 Man-Eater Bug
+1 Pot of Greed
+1 Graceful Charity
+1 Heavy Storm
+1 Mystical Space Typhoon
+1 Soul Exchange
+1 Scapegoat
+1 Reinforcement of the Army
+1 United We Stand
+1 Creature Swap
+1 Swords of Revealing Light
+1 Premature Burial
+1 Horn of the Unicorn
+1 Mirror Force
+1 Torrential Tribute
+1 Waboku
+1 Windstorm of Etaqua
+1 Trap Hole
+1 Negate Attack

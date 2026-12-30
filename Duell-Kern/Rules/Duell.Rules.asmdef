@@ -1,0 +1,7 @@
+{
+    "name": "Duell.Rules",
+    "rootNamespace": "Duell.Rules",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}

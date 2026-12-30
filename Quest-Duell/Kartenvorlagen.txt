@@ -1,0 +1,16 @@
+EIGENE KARTENVORLAGEN
+Rahmen, Symbole und Rückseite des Spiels sind ein eigener Entwurf. Deine Bilder ersetzen sie, wenn sie so heißen
+(.jpg oder .png, jede Datei ist freiwillig):
+
+rueckseite                       Kartenrückseite
+rahmen-normal, -effect, -fusion, -ritual, -synchro, -spell, -trap, -token
+                                 leerer Kartenrahmen, Seitenverhältnis 59 : 86. Ist das Bildfenster durchsichtig (.png),
+                                 liegt das Kartenbild dahinter, sonst darauf.
+zeichen-dark, -light, -earth, -water, -fire, -wind, -divine, -spell, -trap
+symbol-counter, -continuous, -equip, -field, -quick, -ritual
+stern
+
+So kommen sie ins Spiel: Ordner "Karten" mit deinen Dateien als "Duell-Artworks-Vorlagen.zip" packen und in den
+Download-Ordner legen. Die Kartenbilder, die schon da sind, bleiben erhalten.
+Wo Name, Bild und Text auf deinem Rahmen stehen, regelt Duell-Kern/Resources/Kartenvorlage.txt (in Prozent der Karte;
+danach die APK neu bauen).

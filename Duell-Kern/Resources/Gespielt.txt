@@ -1,0 +1,362 @@
+# Edison: Karten, die in Turnierdecks wirklich gespielt werden
+Stardust Dragon
+Heavy Storm
+Mystical Space Typhoon
+Black Rose Dragon
+Brionac, Dragon of the Ice Barrier
+Goyo Guardian
+Mirror Force
+Ally of Justice Catastor
+Cyber Dragon
+Chimeratech Fortress Dragon
+Colossal Fighter
+Brain Control
+Torrential Tribute
+Bottomless Trap Hole
+D.D. Crow
+Solemn Judgment
+Thought Ruler Archfiend
+Gorz the Emissary of Darkness
+Dust Tornado
+Trap Dustshoot
+Magical Android
+Starlight Road
+Mist Wurm
+Dark End Dragon
+Book of Moon
+Armory Arm
+Caius the Shadow Monarch
+Red Dragon Archfiend
+Lightning Vortex
+Ryko, Lightsworn Hunter
+Plaguespreader Zombie
+Dark Armed Dragon
+Allure of Darkness
+Royal Oppression
+Dimensional Prison
+Reinforcement of the Army
+Pot of Avarice
+Foolish Burial
+Card Trooper
+Kycoo the Ghost Destroyer
+Giant Trunade
+Blackwing - Gale the Whirlwind
+Ancient Fairy Dragon
+Blackwing Armor Master
+Call of the Haunted
+Pulling the Rug
+Necro Gardna
+Soul Release
+Fossil Dyna Pachycephalo
+Compulsory Evacuation Device
+Charge of the Light Brigade
+Royal Decree
+Flamvell Uruquizas
+Smashing Ground
+Mind Control
+Trap Stun
+Gold Sarcophagus
+Sangan
+Future Fusion
+Lyla, Lightsworn Sorceress
+Blackwing - Sirocco the Dawn
+Deck Devastation Virus
+Honest
+Blackwing Armed Wing
+Light-Imprisoning Mirror
+Nobleman of Crossout
+Consecrated Light
+Blackwing - Vayu the Emblem of Honor
+My Body as a Shield
+Breaker the Magical Warrior
+Mask of Restrict
+Super-Nimble Mega Hamster
+Chaos Sorcerer
+Tragoedia
+Elemental HERO Stratos
+Return from the Different Dimension
+Upstart Goblin
+Blackwing - Silverwind the Ascendant
+X-Saber Urbellum
+Vanity's Fiend
+Dandylion
+Battle Fader
+Cold Wave
+Elemental HERO Absolute Zero
+Iron Chain Dragon
+Solar Recharge
+Celestia, Lightsworn Angel
+Icarus Attack
+Wulf, Lightsworn Beast
+Ehren, Lightsworn Monk
+Treeborn Frog
+Armageddon Knight
+Dark Grepher
+Jain, Lightsworn Paladin
+Threatening Roar
+Raigeki Break
+One for One
+Soul Exchange
+Legacy of Yata-Garasu
+Alien Shocktrooper
+Alien Ammonite
+Alien Dog
+Alien Grey
+Alien Overlord
+Alien Telepath
+Alien Warrior
+Evil Dragon Ananta
+Gale Lizard
+Gladiator Beast Secutor
+Oshaleon
+Sinister Serpent
+Ancient Gear Beast
+Black Salvo
+Blowback Dragon
+Cyber Eltanin
+Cyber Valley
+Dekoichi the Battlechanted Locomotive
+Jinzo
+Koa'ki Meiru Powerhand
+Machina Fortress
+Machina Gearframe
+Machina Peacekeeper
+Quickdraw Synchron
+Sphere of Chaos
+UFO Turtle
+Abyss Soldier
+Mobius the Frost Monarch
+Snowman Eater
+Bazoo the Soul-Eater
+Des Koala
+Flamvell Firedog
+Giant Rat
+Gladiator Beast Samnite
+Rescue Cat
+Test Tiger
+X-Saber Airbellum
+Apprentice Magician
+Chaos Command Magician
+Crystal Seer
+Dark Magician of Chaos
+Eccentric Boy
+Flamvell Magician
+Gravekeeper's Assailant
+Gravekeeper's Commandant
+Gravekeeper's Descendant
+Gravekeeper's Guard
+Gravekeeper's Spy
+Hand of Nephthys
+Lumina, Lightsworn Summoner
+Magical Exemplar
+Magician of Faith
+Night's End Sorcerer
+Old Vindictive Magician
+Summoner Monk
+Tsukuyomi
+Witch of the Black Forest
+D.D. Warrior Lady
+Destiny HERO - Dasher
+Destiny HERO - Diamond Dude
+Destiny HERO - Malicious
+Destiny HERO - Plasma
+Elemental HERO Neos Alius
+Elemental HERO Ocean
+Elemental HERO Prisma
+Elemental HERO Wildheart
+Exiled Force
+Junk Synchron
+Kuraz the Light Monarch
+Ninja Grandmaster Sasuke
+Strike Ninja
+XX-Saber Faultroll
+XX-Saber Fulhelmknight
+Doomcaliber Knight
+Evil HERO Infernal Prodigy
+Lava Golem
+Mask of Darkness
+Night Assailant
+Phantom of Chaos
+Blackwing - Blizzard the Far North
+Blackwing - Bora the Spear
+Blackwing - Elphin the Raven
+Blackwing - Kalut the Moon Shadow
+Blackwing - Shura the Blue Flame
+Dark Nephthys
+Dark Simorgh
+Gladiator Beast Bestiari
+Mist Valley Soldier
+Raiza the Storm Monarch
+Sacred Phoenix of Nephthys
+Botanical Girl
+Botanical Lion
+Cactus Bouncer
+Gigaplant
+Koa'ki Meiru Gravirose
+Lonefire Blossom
+Mystic Tomato
+Tytannial, Princess of Camellias
+Dimensional Alchemist
+Shining Angel
+Soul of Purity and Light
+Debris Dragon
+Judgment Dragon
+Prime Material Dragon
+White Night Dragon
+Dark Dust Spirit
+Goblin Zombie
+Il Blud
+Malevolent Mech - Goku En
+Paladin of the Cursed Dragon
+Pyramid Turtle
+Red-Eyes Zombie Dragon
+Ryu Kokki
+Vampire Lord
+Zombie Master
+Deep Sea Diva
+Mermaid Archer
+Spined Gillman
+Destructotron
+Doctor Cranium
+Krebons
+Mind Master
+Overdrive Teleporter
+Psychic Commander
+Psychic Jumper
+Psychic Snail
+Thestalos the Firestorm Monarch
+Volcanic Queen
+Volcanic Rocket
+Volcanic Shell
+Flying Kamakiri #1
+Magical Merchant
+XX-Saber Emmersblade
+Gigantes
+Gladiator Beast Hoplomus
+Granmarg the Rock Monarch
+Neo-Spacian Grand Mole
+Gladiator Beast Laquari
+Manticore of Darkness
+Mother Grizzly
+XX-Saber Ragigura
+Gladiator Beast Murmillo
+The Dark Creator
+Thunder King Rai-Oh
+Emergency Teleport
+Enemy Controller
+Limiter Removal
+Magical Dimension
+Scapegoat
+Shrink
+Telekinetic Power Well
+Back to Square One
+Book of Life
+Creature Swap
+Gladiator Proving Ground
+Miracle Fusion
+Monster Reincarnation
+Nobleman of Extermination
+Psychokinesis
+Rekindling
+Shield Crush
+Swords of Revealing Light
+Terraforming
+The Warrior Returning Alive
+Tribute to the Doomed
+Ancient Forest
+Black Garden
+Mausoleum of the Emperor
+Necrovalley
+Skyscraper
+Skyscraper 2 - Hero City
+Zombie World
+Black Whirlwind
+Blaze Accelerator
+Code A Ancient Ruins
+Messenger of Peace
+Miracle Fertilizer
+Super Solar Nutrient
+Swords of Concealing Light
+Wave-Motion Cannon
+D.D.R. - Different Dimension Reincarnation
+Mage Power
+Megamorph
+Premature Burial
+Snatch Steal
+United We Stand
+Alien Brain
+Ceasefire
+Magician's Circle
+Malevolent Catastrophe
+Needle Ceiling
+Offering to the Snake Deity
+Phoenix Wing Wind Blast
+Planet Pollutant Virus
+Psychic Overload
+Ring of Destruction
+Sakuretsu Armor
+Trap Hole
+Waboku
+Windstorm of Etaqua
+Damage = Reptile
+Fiendish Chain
+Limit Reverse
+Mirror Wall
+Ninjitsu Art of Transformation
+Ultimate Offering
+Black Horn of Heaven
+Gladiator Beast War Chariot
+Horn of Heaven
+Elemental HERO Gaia
+Gladiator Beast Gyzarus
+Gladiator Beast Heraklinos
+Cosmic Fortress Gol'gar
+Power Tool Dragon
+Arcanite Magician
+Tempest Magician
+Drill Warrior
+Gaia Knight, the Force of Earth
+Junk Archer
+Junk Warrior
+Nitro Warrior
+XX-Saber Hyunlei
+Ancient Sacred Wyvern
+Avenging Knight Parshath
+Doomkaiser Dragon
+Revived King Ha Des
+Hyper Psychic Blaster
+Psychic Lifetrancer
+# Bekannte Karten aus den frueheren Beispieldecks
+Ancient Rules
+Baby Dragon
+Blade Knight
+Blue-Eyes Ultimate Dragon
+Blue-Eyes White Dragon
+Burst Stream of Destruction
+Card Destruction
+Celtic Guardian
+Dark Magic Attack
+Dark Magician
+Dark Magician Girl
+Dark Resonator
+Elemental HERO Neos
+Giant Soldier of Stone
+Kaiser Sea Horse
+Kuriboh
+Magic Cylinder
+Morphing Jar
+Polymerization
+Quillbolt Hedgehog
+Red-Eyes Black Dragon
+Sage's Stone
+Skilled Dark Magician
+Speed Warrior
+Spirit Reaper
+Summoned Skull
+Thousand Knives
+Trade-In
+Twilight Rose Knight
+Vice Dragon
+Vorse Raider
+Witch of the Black Rose
+Zaborg the Thunder Monarch

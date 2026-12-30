@@ -1,0 +1,272 @@
+DUELL - WAS WOHIN KOMMT
+
+                              Quest 3                      PICO 4
+App installieren              Quest-Duell.apk              Pico-Duell.apk
+In den Ordner "Download"      Duell-Artworks-Edison.zip    Duell-Artworks-Edison.zip
+                              Duell-Models-Quest.zip       Duell-Models-Pico.zip
+
+NEU IN DIESER FASSUNG: nur die App. Das Modell-ZIP ist seit dem 26.12.2026 dasselbe.
+Nehmt auf beiden Brillen die neue App (Quest 1.0.43, Pico 1.0.49), sonst fangen sie kein gemeinsames Duell an.
+Das Artwork-ZIP ist dasselbe wie vorher: Wer es schon auf der Brille hat, braucht es nicht noch einmal.
+- Neu am 29.12.: Holt ein Effekt ein Monster aufs Feld, greifst du die Karte und legst sie auf die Disk. Bestätigen musst du nichts mehr.
+  Kommt eine Karte auf die Hand, bleibt sie nach dem Bestätigen gleich in deiner Hand (beides siehe KARTEN SPIELEN).
+  Siegel auf gewählten Tributen, Deck frei anordnen, Knopf "Sortieren", Deck kopieren, flüssigerer Reißender Tribut.
+- Neu am 28.12.: Licht aus den Schlitzen und um die Felder der Disk, kurzer Hinweis über Monstern in der Hand, Fallen drehen sich von selbst verdeckt,
+  Spezialbeschwörung aus der Hand (siehe KARTEN SPIELEN), jede Karte ziehst du selbst, neue Bodenlose Fallgrube.
+- 162 neue 3D-Modelle für Edison. Im Deckbau erst "3D & Animation" antippen, dann darunter "Modelle: alle": dort kannst du nach Herkunft filtern (Eigene, Cross Duel, Dawn of Destiny, Saikyo, Von Claude).
+- Neuer Modus 5D's: Duell auf dem Motorrad (siehe unten).
+- Dein Gegner ist immer vorn: Monster und Effekte hinter ihm werden dort weich ausgeblendet, wo er steht. Das gilt in jedem Modus.
+- Optionen, nur im Duell: "Spielfeld neu ausrichten", falls das Feld einmal falsch steht. Zweimal drücken.
+- Tribut in einer Bewegung, Beschwörung aus dem Extra-Deck genauso (siehe KARTEN SPIELEN).
+- Den Gegner zielst du direkt an, egal wie weit weg er steht, auch wenn er höher oder tiefer steht als das Feld.
+- Neue Effekte: Bodenlose Fallgrube, Reißender Tribut, Schwarzer Garten. Effekte an der Duel Disk sind nicht mehr größer als die Disk.
+- Schaden steht immer über den Life Points des Gegners. Viele Spielmarken haben jetzt eine 3D-Figur.
+- Sitz der Disk: Die bisherigen Werte sind jetzt 0 mm, 0 Grad und 100 %. Was du selbst verstellt hattest, wird dabei einmal zurückgesetzt.
+- PICO: Die Disk deines Gegners sitzt von Anfang an an seinem Arm.
+
+ERSTER START
+- Zugriff auf die Dateien erlauben. Das Spiel entpackt die ZIPs und löscht sie danach aus "Download",
+  aber erst, wenn alles vollständig angekommen ist. Andere Dateien rührt es nie an.
+- PICO: Die App beim allerersten Mal zu Hause mit WLAN starten. PICO prüft neue Apps einmal, danach geht es ohne Netz.
+- PICO: Den Standort einschalten, sonst findet sie über Bluetooth niemanden (Android 10 verlangt das).
+- PICO: Solange die echte Umgebung zu sehen ist, ist die Spielfeldgrenze der Brille aus. Achte auf deine Umgebung.
+
+ZU ZWEIT ANFANGEN (nur Bluetooth, kein WLAN, nichts zum Ausdrucken)
+1. Beide drücken "Multiplayer". Die Brillen finden sich von selbst.
+   Einer wird dabei automatisch zum Host. Sein Format gilt: Steht der andere auf dem falschen, wechselt sein Spiel
+   von selbst, und in seiner Duel Disk liegt dann sein Deck für dieses Format.
+2. Geht zusammen und haltet beide Fäuste an die Fäuste des anderen. Dann drückt ihr beide die Trigger
+   (Taste unter dem Zeigefinger) und haltet kurz still. Danach sehen beide die Arena an derselben Stelle.
+   Anderer Weg: auf der Disk "Zwei Punkte". Jeder Trigger setzt einen Punkt dorthin, wo die Spitze des Controllers ist,
+   einer blau, einer rot. Die Farben sind bei euch vertauscht wie beim Faustgruß: deine rechte Hand und seine linke haben
+   dieselbe Farbe. Beide setzen Blau an dieselbe Stelle und Rot an dieselbe Stelle, am Boden, am Tisch oder in der Luft,
+   gleichzeitig oder nacheinander. Je weiter die Punkte auseinanderliegen, desto genauer wird es (mindestens 20 cm).
+   Nochmal drücken versetzt den Punkt. Das geht auch noch, wenn das Spielfeld schon da ist, bis du deinen Platz bestätigst.
+3. Geht auseinander. Das Spielfeld wächst als Linien mit. Steht ihr richtig: "Platz bestätigen" (Controller: A).
+4. Haben beide bestätigt, erscheint "DUELL!", und die Duel Disk klappt auf.
+   Ab jetzt stehen Plätze und Raum fest. Neu ausrichten geht erst wieder, wenn ihr den Raum verlasst.
+
+GEGEN DIE KI
+- Menü > "VS KI": Der Gegner steht sofort vor dir, knapp 5 Meter entfernt und etwas größer als ein Mensch.
+  Je weiter du zurückgehst, desto größer wird das ganze Spielfeld. Der Abstand vor deinen Füßen wächst im selben Verhältnis mit.
+- "Duell starten" legt die Größe fest, "Abbrechen" lässt ihn verschwinden. Steht er falsch: abbrechen und noch einmal "VS KI".
+- Er spielt jedes Mal zufällig eins seiner drei Decks (je drei für Edison und Goat).
+
+5D'S: DUELL AUF DEM MOTORRAD
+- Optionen > Format > 5D's. Es gelten Karten, Decks und Regeln von Edison, nur Spielfeldzauber aus der Hand gehen nicht.
+- Anfang wie immer: Fäuste, auseinandergehen, Platz bestätigen. Das Duell beginnt sofort, und die Motorräder kommen angefahren.
+- Aufsteigen musst du nicht. Willst du: Stell dich kurz auf dein Motorrad, dann kommt es mit dir und dein Spielfeld auch.
+- Dein erstes Monster steht immer links vor dir, das zweite rechts, außen links drei Plätze und rechts zwei wie auf der Disk, die verdeckten Karten in einer Reihe vor dem Motorrad.
+- Sobald du dich bewegst, bewegen sich auch deine Monster. Ab etwa 10 km/h wechselt ab und zu eins auf einen freien Platz.
+  Fährt dein Gegner dir davon, musst du aufholen, um sein Monster zu treffen.
+- Fahrt ihr nebeneinander, rücken beide Spielfelder nach außen.
+- Fährst du in ein Monster deines Gegners hinein, wird es für dich durchsichtig.
+- Gehst du langsam rückwärts, rollt das Motorrad rückwärts mit. Erst wenn du schneller wirst oder weiter zurückgehst, dreht es sich um.
+- Lava Golem (mit Käfig) und Obelisk stehen hinter dem Motorrad ihres Spielers.
+- Bergauf und bergab geht dein Spielfeld mit, und deinen Gegner siehst du auf der Höhe, auf der er wirklich fährt.
+- Die KI bleibt stehen, du kannst um sie herumfahren.
+- Beide fahren dasselbe Motorrad, der Host in Rot, der andere in Schwarz.
+- Motorrad an dein Fahrrad anpassen: Optionen > "Motorrad anpassen" (nur bei Format 5D's zu sehen). Setz dich auf dein Fahrrad und schau nach vorn, bevor du die Seite öffnest.
+  Das Motorrad steht dann unter dir. Verschieb es vor oder zurück und ändere die Größe, bis der Lenker passt. Die Räder bleiben immer am Boden.
+- Wer verliert, dessen Motorrad stürzt: im Stand kippt es um, in Fahrt überschlägt es sich, je schneller, desto weiter.
+
+RAUS AUS DEM DUELL
+- Menü drücken, dann den roten Knopf ganz oben: "Raum verlassen" (zu zweit) oder "Duell beenden" (gegen die KI).
+  Du bist sofort raus, ohne Nachfrage. "Aufgeben" beendet nur das Duell, der Raum bleibt für ein Rematch offen.
+
+REGELN
+- Alle Karten laufen nach den Regeln von EDOPro, in Edison und in Goat. Der Regelkern steckt in der App, es braucht kein Internet.
+
+KARTEN SPIELEN
+- Ziehen mit Controller: über dem Deck den Trigger halten und die Karte herausziehen, oder auf das Deck zeigen und den Trigger drücken. Mit bloßer Hand: am Deck Daumen und Zeigefinger zusammenhalten und herausziehen.
+  Die gezogene Karte liegt in deiner Hand so, wie sie auf dem Deck lag, und dreht sich mit der Hand. Loslassen: sie geht zu den Handkarten.
+- Handkarte nehmen: darauf zeigen und Trigger halten, mit bloßer Hand Daumen und Zeigefinger zusammenhalten.
+  Die Karte kommt immer offen und groß in deine Hand.
+- Deine Handkarten stehen fest rechts neben dir im Raum, auf Höhe der Duel Disk. Die Mitte bleibt frei.
+  Kopf drehen oder Arm bewegen ändert daran nichts. Sie kommen erst mit, wenn du wirklich woanders hingehst,
+  dich länger umdrehst oder die Disk länger auf einer anderen Höhe hältst.
+- Karten wählst du immer selbst, auch wenn nur eine passt. Über der Hand steht, was gesucht ist
+  ("Wirf 1 Monster der Stufe 8 ab"). Was passt, hat einen leuchtenden Rand, der Rest ist grau.
+- Beim Greifen steht die Karte gerade vor dir. Ab da klebt sie am Controller und macht jede Bewegung genau mit. Umdrehen musst du sie immer selbst.
+  Kommt sie über die Disk, rastet sie so ein, wie du sie gerade hältst: Rückseite zu dir = verdeckt, quer = Spezialbeschwörung
+  in Verteidigung (wenn die Karte das kann). Ab da wählst du mit links und rechts nur noch den Platz, Drehen ändert nichts mehr.
+  Anders legen: hochnehmen, drehen, wieder hinhalten. Zauber drehst du genauso um, sie rasten hochkant ein.
+  Gibt es noch mehr Möglichkeiten: einmal umdrehen und wieder zurück, dann kommt die nächste.
+- Ausspielen: Halte sie dicht über einen Platz der Duel Disk (unter etwa 8 cm). Sie rastet dort so ein, wie sie gespielt würde.
+  Erst das Loslassen entscheidet. Mögliche Plätze leuchten. Geht es so nicht, sagt dir das Spiel den Grund, und die Karte geht zurück.
+- Zauber und Fallen: Sobald du eine in der Hand hast, kommt weißes Licht aus allen freien Schlitzen. Fallen drehen sich beim Einrasten von selbst verdeckt.
+- Monster: Um die Felder, auf die es kann, strahlt blaues Licht aus der Kante. Braucht es Tribute oder Synchro-Material, leuchten zuerst
+  orange die Monster, die du nehmen kannst. Streichst du darüber, bekommt jedes gewählte ein Siegel, auf der Disk und auf dem Feld.
+  Reicht es, leuchten blau die Plätze, auf die das Monster kann, auch die der Tribute. Die Siegel bleiben bis zum Ablegen.
+- Monster in der Hand: Darüber steht kurz, ob es geht, z.B. "Beschwören" oder "Nicht beschwörbar". Aus dem Extra-Deck genauso,
+  aber erst, wenn du die Karte herausgenommen hast. Vorher leuchtet und steht dort nichts.
+- Doch nicht: irgendwo anders loslassen, und die Karte rutscht zurück in die Hand.
+- Tribut: die Karte über das eigene Monster ziehen, es ist sofort vorgemerkt. Braucht es zwei: einfach auch über das zweite ziehen.
+  Dann loslassen, auf einem der Tribute oder auf einem freien Platz. Vom Feld der Disk wegziehen wählt alles wieder ab.
+- Spezialbeschwörung aus der Hand ohne Aktivierung (z.B. Cyber Drache): Geht gerade nur sie, einfach ablegen.
+  Geht auch eine normale Beschwörung oder Setzen, zählt beim Ablegen die normale. Spezial: Karte halten und A drücken, sie leuchtet golden.
+  A noch einmal nimmt es zurück. Dein Gegner merkt davon nichts, bis die Karte auf der Disk liegt. Bloße Hand: Handfläche nach oben statt A.
+- Effekte von Monstern in der Hand, die man aktivieren muss: Karte halten und A. Ablegen aktiviert sie in deinem Zug nicht.
+- Was nur offen kommen kann (z.B. Synchro), deckt sich beim Einrasten von selbst auf: umgedreht oder quer gehalten = offene Verteidigung.
+- Aus dem Extra-Deck (Synchro, Fusion): Karte herausnehmen, das Extra-Deck klappt zu. Dann wie beim Tribut über deine Monster ziehen.
+  Nur was du berührst, zählt. Was nicht passt, wird übergangen. Passt später etwas besser, weicht das zuletzt berührte.
+  Loslassen auf einem freien Platz oder auf einem der Monster. Hochkant = Angriff, quer = offene Verteidigung.
+  Anders losgelassen: Das Extra-Deck klappt an derselben Karte wieder auf.
+- Ein Effekt beschwört ein Monster (z.B. Ruf der Gejagten), egal ob aus Friedhof, Deck, Extra-Deck, Verbannung oder Hand:
+  Karte greifen, der Stapel verschwindet und du kannst sie lesen. Loslassen = zurück, du wählst neu.
+  Auf ein freies Monsterfeld der Disk legen = gewählt, genau auf diesem Platz. Hochkant = Angriff, quer oder umgedreht = Verteidigung.
+  A oder die Handfläche bestätigen hier nichts. B lehnt ab, wenn die Karte das erlaubt. Mit Controller und bloßer Hand gleich.
+- Eine Karte kommt auf die Hand (z.B. aus dem Deck gesucht): Karte greifen, dann A, mit bloßer Hand die Handfläche nach oben drehen.
+  Der Stapel verschwindet und die Karte bleibt in deiner Hand. Loslassen steckt sie zu den anderen Handkarten.
+- Quest: Es ist immer nur eine Steuerung aktiv. Controller in der Hand = nur Controller, Controller weggelegt = nur Hände.
+  Pico: nur Controller.
+- Controller, alle Tasten: Trigger = nehmen, lesen, zielen.  A oder X = Ja, und die Karte in der Hand aktivieren.
+  A oder X halten = bluffen.  B oder Y = Nein.  B oder Y halten = jede Reaktionsabfrage ablehnen.  Griff-Taste = Karte lesen.  Rechter Stick = blättern, in deiner Battle Phase Angreifer und Ziel wählen.  Menütaste = Menü.
+  Die Phasen und Menü, Log, "Gegner Friedhof" sind Tasten auf der Fläche, die von unten aus der Duel Disk zu dir hin aufklappt.
+- Spiel ganz schließen: Optionen > Spiel beenden (roter Knopf). Läuft gerade ein Duell, musst du zweimal drücken.
+- Linkshänder: Optionen > Duel Disk > Rechts, dann ist alles seitenverkehrt.
+
+KARTEN LESEN
+- Es zählt das Feld am Boden, auf das du zeigst, nicht das Monster selbst. So wählst du auch Karten, die hinter einem großen Monster liegen.
+  Was gewählt ist, bekommt einen hellen Rahmen (Monster: einen Ring), auch durch Monster davor sichtbar.
+- Trigger halten (Hände: Daumen und Zeigefinger): Die Karte kommt in deine Hand, vor dem Gesicht wird sie groß.
+  Loslassen: Sie geht zurück aufs Feld. Lesen aktiviert nie etwas. Geht auch mit den Karten auf der Duel Disk.
+- In deiner Battle Phase steht dein Monster auf dem Feld für den Angriff. Lesen und Effekt aktivieren
+  gehen dann über die Duel Disk: Karte dort mit dem Trigger nehmen, dann lesen oder A.
+- Mintgrünes Band: Du liest. Rotes Band: Dein Gegner liest, und du siehst, welche Karte.
+- Beide können gleichzeitig lesen, auch dieselbe Karte. Das Duell pausiert so lange und geht kurz danach weiter.
+- Wirkt eine Karte aus Friedhof oder Hand, steigt sie dort klein auf. Karten deines Gegners stehen dann auch im Infobereich.
+- Infobereich, über deinen Handkarten: Ein farbiger Rahmen zeigt, was mit Karten passiert ist, die Zeile darüber sagt es.
+  Violett = Friedhof, Rot = verbannt, Türkis = auf die Hand, Blau = ins Deck, Weiß = aufgedeckt oder verdeckt gelegt, Gelb = Effekt.
+  Du musst nichts bestätigen, er geht von selbst weg. Zum Lesen kannst du jede Karte greifen.
+- Verdeckte Karten des Gegners kannst du nicht lesen, deine eigenen schon.
+- Hellblaue Spitze über dem Gegner: Er ist am Zug. Rotes Ausrufezeichen: Er hält das Spiel an. Nichts: Es wartet auf dich.
+- Karten des Gegners: auf den Gegner zeigen und Trigger drücken, oder Taste "Gegner Friedhof" an der Duel Disk. Oben liegt sein Friedhof, darunter das Verbannte, links oben
+  sein Deck mit Kartenzahl. Der Stapel, auf den du zeigst, fächert sich auf. Beim Wischen wird
+  er rechts dünner und links dicker. Zum Lesen nimmst du eine Karte in die Hand. "Fertig" oder B schließt.
+- Eigene Stapel: auf der Duel Disk antippen, sie fächern sich genauso vor dir auf.
+- Was ist passiert: Taste LOG an der Duel Disk. Eine Zeile antippen holt die Karte in die Hand.
+
+FARBEN DER TASTEN
+- Grün = los, ja, fertig. Rot = beenden, verlassen, abbrechen. Blau = eine von mehreren Möglichkeiten. Gelb = Battle Phase und VS KI.
+  Dunkelblau = alles andere.
+
+TASTEN AN DER DUEL DISK
+- Außerhalb eines Duells steht "Menü" dort, wo im Duell die Life Points stehen. Die Menütaste am Controller geht auch.
+- Beginnt das Duell, schwenkt die zweite Klinge nach vorn und die Fläche mit den Tasten klappt von der Unterseite der Disk zu dir hin auf.
+  Groß links: die nächste Phase (BP = Battle Phase, M2 = Main Phase 2). Groß rechts: immer EP = End Phase.
+  Darunter klein: Gegner Friedhof, Menü, Log. Was gerade nicht geht, ist blass.
+- Sitz der Disk: Optionen > Duel Disk > Anpassen. Fein oder grob verstellen, mit Controllern auch die Disk mit der freien Hand greifen
+  (Griff-Taste) und hinschieben. Bloße Hände: Die Werte sind ein fester Abstand zu deinem Handgelenk, und nur die Tasten ändern sie.
+  Auf der Quest gilt die Einstellung getrennt für Controller und Handtracking: Verstellt wird immer
+  das, was du gerade benutzt. Auf der Seite steht nur, wie weit du vom Standard weg bist.
+- PICO: Schwebt die Disk deines Gegners über oder unter seinem Arm, stell dort "Disk des Gegners" nach.
+
+KARTEN ABWERFEN
+- Um deine Handkarten erscheint ein leuchtender Rahmen mit dem Grund. Karte antippen, fertig.
+  Sind es mehrere, bleiben die gewählten markiert, bis genug zusammen sind.
+
+ZIELE WÄHLEN
+- Fragt ein Effekt nach einem Ziel auf dem Feld, wählst du es immer selbst, auch wenn es nur eins gibt.
+  Steht das Ziel schon im Kartentext (das angreifende Monster bei Sakuretsu-Rüstung), fragt das Spiel nicht.
+- Ein Ziel: draufzeigen und A oder X, fertig (Hände: Handfläche nach oben).
+  Oder Trigger auf eine Karte: gewählt, halten = lesen. Dann A oder X: bestätigt. B oder Y: zurück.
+
+ANGREIFEN
+- In der Battle Phase auf dein Monster auf dem Feld zeigen und den Trigger halten (Hände: Daumen und Zeigefinger).
+  Es wird halb durchsichtig, und ein Bogen mit laufenden Pfeilen führt dahin, wo du hinzeigst. Er rastet nur an dem ein, was du wirklich angreifen kannst.
+- Auf dem Feld des Ziels loslassen: Angriff. Woanders loslassen: kein Angriff.
+- Direkter Angriff: auf dem Gegner selbst loslassen, da, wo er gerade wirklich steht, oder knapp neben ihm. Steht er höher, zeig zu ihm hinauf.
+  Unter seinen Füßen erscheint ein Kreis. Zeigst du auf den Platz einer Karte, ist die Karte gemeint, auch wenn er darauf steht.
+- Oder mit dem rechten Stick: links oder rechts wählt eins deiner Monster, die angreifen können (mit Kreis darum), und schaltet weiter.
+  A nimmt es. Dann schaltet der Stick durch alles, was es angreifen kann, auch durch den Gegner selbst. A greift an.
+  B bricht die ganze Auswahl ab. Der Trigger auch, damit geht der Weg mit dem Ziehen jederzeit.
+
+EINGREIFEN
+- Kannst du reagieren, erscheint seitlich eine kleine Notiz: "Möchtest du reagieren?" Dort gibt es nur Nein (auch B oder Y).
+  Willst du reagieren, tust du es einfach, ein Ja davor gibt es nicht:
+  Karte auf dem Feld: draufzeigen und A oder X. Karte auf der Duel Disk oder im Friedhof: erst nehmen, dann A oder X.
+  Handkarte: auf die Duel Disk legen, oder nehmen und A oder X.
+  Bloße Hände: Handfläche nach oben statt A. Handkarten gehen nur über die Duel Disk. Warst du schon vor der Frage auf der Karte,
+  steht da "Nochmal bestätigen": Handfläche nach unten und wieder nach oben.
+- Beschwörst du ein Monster mit einem Effekt, den du sofort nutzen kannst, kommt "Effekt aktivieren?". Ja startet ihn direkt.
+  Bei Nein kannst du ihn später in der Main Phase noch nutzen, wenn die Karte es erlaubt.
+- Jede Auswahl geht mit zwei Tasten (Linkshänder: X und Y). Zwei Möglichkeiten: A die erste, B die zweite.
+  Listen: A nimmt die grüne Zeile, B geht eine Zeile nach unten, nach der letzten wieder nach oben.
+  Bloße Hände: Handfläche nach oben = A, Daumen und Mittelfinger kurz zusammen = B.
+  Ist die Handfläche schon oben, wenn die Frage kommt, zählt das nicht: erst nach unten drehen, dann wieder nach oben.
+  Was du drückst, bevor die Frage da ist oder in ihrem ersten Moment, zählt nicht.
+- Wann gefragt wird, entscheidet EDOPro, auch in deinem eigenen Zug (z.B. beim eigenen Angriff). Beschwört dein Gegner,
+  wirst du immer gefragt, wenn du etwas aktivieren kannst.
+- B oder Y halten: Du reagierst auf nichts. Es kommt keine Notiz, das Duell läuft einfach weiter, auch bei deinen eigenen
+  freiwilligen Effekten. Loslassen: Du wirst wieder gefragt. Bloße Hände: Daumen und Mittelfinger zusammenhalten.
+- Welche Karten gehen, verrät das Spiel nicht. Passt eine nicht, sagt es dir das, und du kannst die nächste ansehen.
+- Genauso aktivierst du im eigenen Zug Karten auf dem Feld. Bei der Position eines Monsters fragt eine kleine Notiz nach.
+  Ein verdecktes Monster in der Hand und A: Es kommt sofort in den Angriff.
+- Bluffen: A oder X halten, bloße Hände die leere Handfläche nach oben halten. Das Spiel läuft weiter bis zum nächsten Moment,
+  in dem man reagieren könnte (z.B. ein Angriff), und wartet dann. Hast du nichts, steht da "Du kannst gerade nichts machen", bis du loslässt.
+  Loslassen: es geht sofort weiter. Wieder drücken: der nächste Schritt hält an, im Angriff jeder einzelne.
+  Dein Gegner merkt in beiden Fällen nur, dass du überlegst.
+- Antwortet dein Gegner in deinem Zug, bleibt alles stehen, bis der Effekt ganz zu sehen war.
+
+DAS FELD
+- Die Quest misst vor jedem Duell den echten Boden. Beim ersten Mal fragt sie dafür nach Raumdaten: erlauben.
+  Zu zweit übernimmt die Pico diesen Boden. Allein kann die Pico 4 ihn nicht messen.
+- Sitzt du an einem Tisch, legt die Quest das Feld auf die Tischplatte. Du siehst es vor dem Start. Im Stehen bleibt es am Boden.
+- Monster kommen aus ihrer Karte heraus. Gibt es kein 3D-Modell, steht dort ein Hologramm.
+- Alle gespielten Monster haben ihren eigenen Angriff, alle gespielten Zauber und Fallen einen eigenen Effekt.
+- Spielmarken haben eigene Bilder und Figuren.
+- Lava Golem: Die Karte bleibt liegen. Wer ihn kontrolliert, steht in einem Käfig, und der Golem ragt halb durchsichtig hinter ihm auf.
+  Liegt ein zweiter da, steht der als normales Monster auf dem Feld.
+- Obelisk: Auch seine Karte bleibt liegen. Er steht als Riese hinter dem, der ihn kontrolliert, doppelt so hoch wie der Lava Golem,
+  und geht mit. Er hat Vorrang: Liegen beide, steht der Lava Golem als normales Monster auf dem Feld, und der Käfig ist offen.
+- Relinquished und Verwandte zeigen das Monster, das sie verschluckt haben.
+- Verteidigung: Hat ein 3D-Modell eine eigene Abwehr-Haltung (alle 162 neuen und 28 andere), nimmt es die ein. Alle anderen drehen sich
+  90 Grad zur Seite. Hologramme ducken sich, drehen sich etwas weg und schimmern kühl blau.
+- ATK und DEF liegen am Boden. Grün = verstärkt, rot = geschwächt.
+- Deine Life Points stehen auf deiner Duel Disk, die des Gegners über seinem Kopf.
+
+ENDE
+- Nach einem Sieg gibt es ein Feuerwerk, das nur du siehst. Deine Monster bleiben stehen, auch dein Obelisk. Geh herum: Sie sehen dich an. Zeigen und wählen macht eins groß.
+- Wer mitten im Duell geht, verliert, und der andere gewinnt sofort: Raum verlassen, Spiel beenden oder App schließen.
+  Das gilt auch, wenn gerade keine Verbindung besteht.
+  Reißt die Verbindung ab, bleiben 90 Sekunden zum Wiederkommen, die Zeit läuft sichtbar mit. Danach gewinnt, wer noch da ist.
+  Legt einer die Brille weg, sind es 3 Minuten.
+- Verliert der Gegner, stürzt er mit dem Boden in die Tiefe.
+- Verlierst du, lösen sich nacheinander deine Monster, deine Handkarten und deine Duel Disk auf. Dann bricht der Boden auf,
+  auf dem du stehst, und Nebel kriecht über den Boden. Er folgt dir und bleibt bis zum nächsten Duell. Schau genau hin.
+  Der Abgrund bleibt an dieser Stelle offen, bis das nächste Duell beginnt.
+  ACHTUNG, das macht Höhenangst. Der echte Boden ist noch da, du kannst einfach weitergehen.
+- Am Ende: A = Rematch, B = Beenden. Nach einem Sieg öffnet der erste Druck das Fenster. Beides steht auch auf der Duel Disk. Für eine Revanche reicht auch ein Handschlag.
+  Gegen die KI ist nach "Beenden" alles vorbei: Die KI ist weg, und die Menütaste zeigt das normale Menü.
+
+DECK BAUEN
+- Deine Decks öffnest du, indem du das Deck in der Duel Disk drückst. Auch der leere Platz geht.
+- Edison, Goat oder 5D's stellst du unter Optionen > Format um. In der Duel Disk liegt dann sofort dein Deck für dieses Format.
+- Links die Kartenwand, rechts dein Deck, alles einzelne Karten in der Luft.
+- Dein Deck liegt so, wie du es hinlegst: Karte greifen, auf eine andere Stelle zeigen, loslassen. Die anderen machen Platz.
+  "Sortieren" unter dem Deck ordnet alles sofort nach Art und Stufe.
+- Karte mit dem Trigger greifen: Sie wird groß und macht jede Drehung der Hand mit. Nach vorne kippen: Das Monster steht auf ihr.
+- Aufs Deck zeigen und loslassen: drin. Auf die Kartenwand zeigen und loslassen: wieder raus. Sonst rutscht sie zurück.
+- Die Kartenwand zeigt nur Karten, die im gewählten Format erlaubt sind: Monster, Zauber, Fallen, jeweils nach Art sortiert.
+  Monster stehen darin nach Stufe und ATK.
+- Filter links außen: Monster, Zauber und Fallen klappen ihre Unterarten auf. Darunter: nur Karten mit 3D-Modell oder Animation.
+- "Mehr" unter dem Deck: Deck kopieren, YDK laden, Leeren. Die Kopie heißt wie das Deck mit einer Zahl dahinter und ist danach offen. Eine YDK-Datei kommt auf einen eigenen Deckplatz, dein offenes Deck bleibt.
+  Nochmal drücken: die nächste Datei ersetzt die eben geladene.
+- Umbenennen: oben auf den Decknamen drücken, schreiben, OK. Der erste Buchstabe ersetzt den alten Namen, "<" kürzt ihn.
+  B nimmt den neuen Namen zurück.
+- Änderungen speichern sich von selbst. Jedes Deck lässt sich ausrüsten, auch ein unfertiges.
+  Ist es nicht turnierlegal, sieht der Deckplatz leer aus, bis du ein Duell gegen die KI startest.
+- Multiplayer braucht je ein turnierlegales Deck für Edison und für Goat, denn der Host wählt das Format.
+  Gegen die KI geht jedes Deck, auch ein nicht turnierlegales.
+- Das Starter-Deck ist absichtlich nicht perfekt: jede Karte einmal, Extra-Deck halb leer. Verbessern lohnt sich.
+- Es ist ein normales Deck und bleibt bei einem Update so, wie du es umgebaut hast. Löschst du alle Decks eines Formats
+  ("Leeren") und startest das Spiel neu, bekommst du das aktuelle Starter-Deck.
+- Die Decks liegen im Ordner des Spiels unter "Decks/Edison" und "Decks/Goat".
+- Hülle der Deckbox wählen: eine Karte aus deinem Deck auf die Deckbox legen. Sie bleibt im Deck.
+- Blättern: Griff-Taste halten und die Wand hoch- oder runterziehen, rechter Stick, oder mit dem Finger wischen.
+
+DANK
+- Die Duel Disk ist nachgebaut nach "battle city duel disk" von Kiwis Cant Fly (Printables), Lizenz CC BY 4.0, verändert.
+- Der Regelkern (ocgcore) und die Skripte der Karten kommen von Project Ignis / EDOPro, Lizenz AGPL. Privat ist das egal.
+  Gibst du die App an andere weiter, musst du ihnen auf Wunsch auch den Quellcode der App geben.

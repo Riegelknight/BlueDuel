@@ -1,0 +1,3 @@
+# Texte, die 2005 anders lauteten als 2010. Gelten nur im Goat-Format und gehen den Lesarten.txt vor.
+Sinister Serpent = During your Standby Phase, if this card is in your GY: You can add this card to your hand.
+Brain Control = Pay 800 LP, then target 1 face-up monster your opponent controls; take control of that target until the End Phase.

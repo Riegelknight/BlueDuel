@@ -1,0 +1,9 @@
+# Wo auf einem EIGENEN Kartenrahmen (rahmen-....png) was steht.
+# Angaben in Prozent der Karte: links, oben, Breite, Hoehe. Gilt nur, wenn ein eigener Rahmen vorhanden ist.
+name    8.0   4.8  73.0   6.2
+zeichen 83.4  4.7   9.4   6.5
+sterne  9.5  12.2  81.0   4.2
+art     9.5  12.2  81.0   4.2
+bild   12.1  18.4  75.8  52.1
+text    8.0  75.4  84.0  16.6
+werte   8.0  92.3  84.0   2.9

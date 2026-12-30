@@ -1,0 +1,13 @@
+{
+    "name": "Duell.Kern.Editor",
+    "rootNamespace": "Duell.EditorTools",
+    "references": [
+        "Duell.Rules",
+        "Duell.Kern",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "autoReferenced": true
+}

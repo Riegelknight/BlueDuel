@@ -1,0 +1,153 @@
+32864 0.240 0.000 0.000 Das 13. Grab
+1784619 0.000 0.000 -0.426 Uraby
+3643300 0.000 0.185 -0.383 Legendärer Fischer
+5600127 0.000 0.932 0.000 Menschlicher Drachenwurm
+6740720 0.000 -0.034 0.000 Seiyaryu
+7562372 0.000 -0.086 0.000 Megaschall-Auge
+10189126 0.000 -0.023 -0.304 Maskierter Hexenmeister
+10538007 0.000 0.000 -0.446 Leogun
+12206212 0.000 -0.042 0.000 Harpyien-Schwestern
+12953226 0.000 0.000 -0.255 Nuvia, die Böse
+13723605 0.000 -0.280 0.000 Menschenfresser-Schatztruhe
+14943837 0.000 -0.033 0.000 Trümmerdrache
+15401633 -0.309 0.000 0.000 Kagemusha der blauen Flamme
+16899564 0.254 0.000 0.000 Schöne Kopfjägerin
+17968114 0.000 -0.040 0.000 Amazone der Meere
+18246479 0.000 0.000 0.251 Kampfstier
+23771716 0.000 0.342 0.000 Siebenfarbiger Fisch
+24611934 0.000 -0.127 0.000 Ryu-Kishin-Macht
+25551951 0.000 0.000 -0.281 Rückstoß-Drache
+26378150 0.000 0.000 -0.319 Wilder Kaiser
+28563545 0.000 -0.067 0.000 Drachensucher
+30243636 0.000 -0.032 0.000 Hungriger Burger
+33066139 0.166 -0.086 0.000 Sensenmann der Karten
+33508719 0.000 -0.114 0.000 Verwandlungskrug
+34124316 0.000 -0.041 0.000 Cyberdose
+35809262 -0.160 0.000 -0.468 Elementar-HELD Flammenflügelmann
+38369349 0.000 0.000 -0.318 Manga Ryu-Ran
+41762634 0.000 -0.101 0.000 Riesenfloh
+44436472 0.000 -0.029 0.000 Doppelter Coston
+45909477 0.000 -0.066 0.000 Mond-Bote
+46474915 0.000 0.000 -0.357 Magischer Geist
+50287060 0.000 0.000 -0.278 Erzunterweltler von Gilfer
+52040216 0.000 0.000 -0.545 Spieldrache der Harpyien
+55763552 0.000 -0.160 0.000 Drachenpfeifer
+57405307 0.000 0.000 -0.423 Geflügelter Drache, Festungswächter #2
+58831685 0.153 0.000 -0.467 Riesige rote Seeschlange
+58861941 0.000 0.000 -0.661 Ooguchi
+60800381 0.000 0.000 -0.440 Gerümpelkrieger
+61802346 0.000 0.000 -0.754 Blizzarddrache
+62337487 0.000 0.064 0.000 Festungswal
+63519819 0.000 -0.237 0.000 Tausendäugiges Opfer
+65622692 0.000 0.000 -0.262 Y-Drachenkopf
+66672569 0.000 0.000 -0.841 Zombiedrache
+67494157 0.000 0.000 -0.484 Kriechdrache
+71625222 -0.164 -0.178 0.000 Zeitzauberer
+72842870 0.000 0.000 -0.259 Tyhone
+74703140 0.000 -0.047 0.000 Gestrafter Adler
+75499502 0.000 0.000 -0.429 Meister & Experte
+75582395 0.000 0.081 0.000 Glaubensvogel
+76232340 0.317 0.000 0.000 Sengenjin
+79870141 0.000 0.000 -0.402 Verrückte Schwertbestie
+81480461 0.000 0.000 -0.383 Pistolendrache
+82085619 0.000 -0.049 0.000 Leuchtende Freundschaft
+83011278 0.000 -0.220 0.000 Mystische Tomate
+85326399 -0.191 -0.026 0.000 Stachelseedra
+86164529 0.000 0.000 -0.416 Aqua Drache
+86569121 0.000 -0.032 0.000 Melchid, Bestie mit vier Gesichtern
+87796900 0.000 0.000 -0.417 Geflügelter Drache, Festungswächter #1
+88733579 0.151 0.000 0.000 Bohrkäfer
+89112729 0.000 0.000 -0.309 Cybersaurier
+90844184 0.000 -0.039 0.000 Garma-Schwert
+90963488 0.000 -0.054 0.000 Nemuriko
+91996584 0.000 0.000 -0.407 Peitschenschwanz-Krähe
+92377303 -0.211 0.000 0.000 Dunkler Gelehrter
+93221206 0.000 -0.238 0.000 Antiker Elf
+93900406 0.000 0.056 0.000 Pilzmann #2
+94022093 0.000 0.000 -0.368 Behegon
+94119974 0.000 0.000 -0.384 Zweiköpfiger König Rex
+95288024 0.000 0.136 0.000 Himmelsdrache
+98049915 0.000 -0.060 0.000 Mystische Lampe
+1761063 0.000 0.000 -0.331 Nekogal #1
+2403771 0.000 0.000 -1.308 Werkzeugdrache
+2964201 0.000 0.000 -0.512 Ryu-Ran
+3056267 0.000 -0.030 0.000 Thronangreifer
+3170832 0.000 0.084 0.000 Takuhee
+6368038 0.000 0.000 -0.309 Gaia, zorniger Ritter
+7089711 0.000 -0.117 0.000 Hane-Hane
+7902349 0.000 0.000 -0.372 Linker Arm der Verbotenen
+8131171 0.000 0.050 0.000 Unheil verkündende Schlange
+8471389 0.000 0.000 -0.370 Gigatech-Wolf
+10202894 0.000 -0.036 0.000 Roter Totenkopfvogel
+10262698 0.000 0.059 0.000 Statue der Osterinsel
+11901678 0.000 -0.021 -0.391 Schw. Totenkopfdrache
+15367030 0.000 -0.029 0.000 Gokibore
+16353197 0.000 0.000 -0.628 Schleimechse
+17881964 0.000 0.000 0.321 Dunkler Feuerdrache
+19066538 0.000 -0.286 0.000 Brüllende Seeschnecke
+24311372 0.000 0.000 -0.533 Zoa
+25109950 0.000 0.000 -0.515 Kleiner Schwertkämpfer von Aile
+25655502 0.000 -0.024 0.000 Bickuribox
+25955164 0.000 -0.020 0.000 Sanga des Donners
+27911549 0.000 -0.064 0.000 Parasiten-Parazid
+28279543 0.000 -0.031 0.000 Drachenfluch
+28933734 0.000 0.000 -0.273 Maske der Finsternis
+30208479 0.000 -0.042 0.000 Magier des Schwarzen Chaos
+31242786 0.000 -0.060 0.000 Seelenfresser
+32012841 0.000 -0.138 0.000 Millenniumsschild
+32452818 -0.276 0.000 0.000 Biberkrieger
+34290067 -0.157 0.000 0.000 Zombie-Hai
+37313348 0.000 0.000 -0.441 Turtle-Tiger
+38142739 0.000 -0.044 0.000 Kleiner Engel
+39004808 0.000 -0.069 0.000 Tiefenwasser
+40826495 0.000 0.070 0.000 Steinschmelzer
+41392891 0.000 -0.142 0.000 Wilder Kobold
+41462083 0.000 0.000 -0.603 Tausenddrache
+42348802 0.000 0.000 -0.549 Trakodon
+43352213 0.000 0.000 -0.348 Nekogal #2
+44508094 0.000 0.000 -0.269 Sternenstaubdrache
+50259460 0.000 -0.193 0.000 Versago, Zerstörer
+51638941 0.000 0.000 -0.643 V-Tigerflieger
+52090844 0.000 -0.055 0.255 Bowganian
+52675689 0.000 -0.085 0.000 Aufforderung zum dunklen Schlaf
+54579801 0.000 -0.081 0.000 Hohe Flut Gyojin
+55784832 0.000 0.088 0.000 Morinphen
+56413937 0.254 0.000 0.000 Krieger der Überlieferung
+59383041 0.000 0.000 -0.302 Toon-Alligator
+60161788 0.000 0.000 -0.918 Blizzed, Verteidiger der Eisbarriere
+60694662 0.000 0.051 0.000 Skelengel
+62340868 0.000 -0.103 0.000 Kazejin
+63308047 0.000 -0.027 0.000 Schrecklicher Terra
+63977008 0.000 0.000 -0.280 Gerümpelsynchronisierer
+64500000 0.000 0.000 0.252 Z-Metallpanzer
+64631466 0.000 -0.085 0.000 Aufgegeben
+66889139 0.000 0.054 0.000 Drachenmeister Gaia
+67284908 0.000 -0.025 0.000 Labyrinthmauern
+67629977 0.000 0.000 -0.374 Hoshiningen
+69572024 0.000 0.423 -0.575 Tongyo
+70074904 0.000 0.000 -0.310 D.D. Angreifer
+70903634 0.000 -0.033 -0.311 Rechter Arm der Verbotenen
+71829750 0.169 0.000 0.000 Schlangenhafte Prinzessin
+72929454 0.000 0.059 -0.333 Schildkrötenvogel
+73580471 0.000 0.000 -0.416 Schwarzer Rosendrache
+75376965 0.000 -0.062 0.000 Bezaubernde Nixe
+75889523 0.000 0.000 -0.254 Erzunterweltler Murmeltier der Ruchlosigkeit
+79106360 -0.279 0.060 0.000 Verwandlungskrug #2
+81057959 0.219 0.000 0.000 Drachenmensch
+81386177 0.000 -0.128 0.000 Meeresgrundbewohner
+81843628 0.000 0.000 0.344 Nadelwurm
+83986578 -0.151 0.000 0.000 Königstiger Wanghu
+84686841 0.000 0.098 0.000 König Nebel
+85705804 0.000 0.000 -0.403 Kurama
+86498013 0.000 0.000 -0.414 D.D. Trainer
+87756343 0.000 0.000 0.345 Mottenlarve
+88819587 0.000 -0.042 -0.286 Babydrache
+90960358 0.187 -0.047 0.000 Toon-Dunkles Magier-Mädchen
+91512835 -0.221 0.382 0.000 Insektenkönigin
+91939608 0.000 -0.020 0.000 Höllenwesenpuppe
+94042337 0.000 0.088 0.000 Gewalttätiger Regen
+94566432 0.000 -0.044 0.000 Kaiserdrache
+94675535 0.000 -0.022 0.000 Larvas
+95174353 0.000 0.047 0.000 Ameba
+98434877 0.000 -0.169 0.000 Suijin
+99177923 0.000 -0.102 0.000 Ewig infernaler Erzunterweltler
