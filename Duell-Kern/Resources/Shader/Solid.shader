@@ -61,7 +61,7 @@ Shader "Duell/Solid"
                 }
                 else c = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb;
                 // the back of a card turns to glass: its picture shines through, the pattern of the back stays on top of it
-                if (_Peek > .001) c = lerp(c, SAMPLE_TEXTURE2D_BIAS(_Under, sampler_BaseMap, i.uv, -.5).rgb, _Peek * .68);
+                if (_Peek > .001) c = lerp(c, SAMPLE_TEXTURE2D_BIAS(_Under, sampler_BaseMap, i.uv, -.5).rgb, _Peek * .6);
                 c *= _BaseColor.rgb;
                 float3 n = normalize(i.n) * IS_FRONT_VFACE(front, 1, -1);
                 float l = saturate(dot(n, normalize(float3(.35, .85, -.4)))) * .55 + n.y * .12 + .55;

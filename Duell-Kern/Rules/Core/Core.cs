@@ -92,12 +92,16 @@ namespace Duell.Rules
         }
         static int Digit(char c) => c <= '9' ? c - '0' : c - 'a' + 10;
 
+        /// <summary>Keeps the ways of Synchro Summoning that the scripts give to a card (duell_syn), for Duel.Materials_. Card.IsSynchroSummonable must never be called from outside of an effect: the core then takes the player "nobody" (2)
+        /// and reads behind the end of its list for two, where the cards used once per turn are noted: that crashed the whole game after Instant Fusion.</summary>
+        const string Remember = "duell_syn=setmetatable({},{__mode='k'}) local old=Card.RegisterEffect Card.RegisterEffect=function(c,e,...) if e:GetCode()==EFFECT_SPSUMMON_PROC and e:GetValue()==SUMMON_TYPE_SYNCHRO then local t=duell_syn[c] or {} t[#t+1]=e duell_syn[c]=t end return old(c,e,...) end";
         public void Create(ulong[] seed, ulong flags, uint lp, uint hand, uint draw)
         {
             var t = new Team { lp = lp, hand = hand, draw = draw }; var id = (IntPtr)key; var o = new Options { s0 = seed[0], s1 = seed[1], s2 = seed[2], s3 = seed[3], flags = flags, a = t, b = t, cardReader = Marshal.GetFunctionPointerForDelegate(onCard), p1 = id, scriptReader = Marshal.GetFunctionPointerForDelegate(onScript), p2 = id, log = Marshal.GetFunctionPointerForDelegate(onLog), p3 = id, done = IntPtr.Zero, p4 = id };
             int r = byValue ? CreateByValue(out duel, o) : CreateByRef(out duel, ref o); if (r != 0 || duel == IntPtr.Zero) throw new Exception("Regelkern: " + r);
             if (quick) Run("if collectgarbage then collectgarbage('setpause',400) end");      // it lives for a moment only, tidying up seldom pays; never at all would let a long search eat all the memory
             foreach (var f in new[] { "constant.lua", "utility.lua" }) if (Load(duel, f) == 0) throw new Exception("Regelkern: " + f + " " + string.Join(" ", errors));
+            if (!quick) Run(Remember);
         }
         public void Add(int team, uint code, int player, uint loc, uint seq, uint pos) { var c = new NewCard { team = (byte)team, code = code, con = (byte)player, loc = loc, seq = seq, pos = pos }; if (byValue) NewCardByValue(duel, c); else NewCardByRef(duel, ref c); }
         public void Start() => OCG_StartDuel(duel);
