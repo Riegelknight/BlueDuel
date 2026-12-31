@@ -117,7 +117,7 @@ namespace Duell
             {
                 if (models != null) return models;
                 models = new HashSet<int>();
-                if (Directory.Exists(ModelDir)) foreach (var f in Directory.GetFiles(ModelDir, "*.bundle")) if (int.TryParse(Path.GetFileNameWithoutExtension(f), out int id)) models.Add(id);
+                if (Directory.Exists(ModelDir)) foreach (var f in Directory.GetFiles(ModelDir)) if ((f.EndsWith(".bundle") || f.EndsWith(RawModel.Ext)) && int.TryParse(Path.GetFileNameWithoutExtension(f), out int id)) models.Add(id);
                 return models;
             }
         }
@@ -168,8 +168,10 @@ namespace Duell
                 shapes = new Dictionary<int, Vector2>(); var t = Resources.Load<TextAsset>("Masse"); var c = System.Globalization.CultureInfo.InvariantCulture;
                 if (t) foreach (var l in t.text.Split('\n')) { var p = l.Split(' '); if (p.Length > 2 && int.TryParse(p[0], out int n)) shapes[n] = new Vector2(float.Parse(p[1], c), float.Parse(p[2], c)); }
             }
-            int b = Body(id); return shapes.TryGetValue(b, out var s) || Local.TryGetValue(b, out s) ? s : Vector2.zero;
+            int b = Body(id); if (Other(b)) return Local[b]; return shapes.TryGetValue(b, out var s) || Local.TryGetValue(b, out s) ? s : Vector2.zero;
         }
+        /// <summary>A model of the player's own choice from the PC program: what was measured on the usual one does not fit it.</summary>
+        static bool Other(int body) => Local.ContainsKey(body) && IsRaw(body);
         static Dictionary<int, Vector3> stands;
         /// <summary>Some models sink, float or lean away in their own movement. How far each has to be moved back, in heights of the model: Resources/Stand.txt, measured by "-nur stand".</summary>
         public static Vector3 Stand(int id)
@@ -179,7 +181,7 @@ namespace Duell
                 stands = new Dictionary<int, Vector3>(); var t = Resources.Load<TextAsset>("Stand"); var c = System.Globalization.CultureInfo.InvariantCulture;
                 if (t) foreach (var l in t.text.Split('\n')) { var p = l.Split(' '); if (p.Length > 3 && int.TryParse(p[0], out int n)) stands[n] = new Vector3(float.Parse(p[1], c), float.Parse(p[2], c), float.Parse(p[3], c)); }
             }
-            return stands.TryGetValue(Body(id), out var s) ? s : Vector3.zero;
+            if (Other(Body(id))) return Vector3.zero; return stands.TryGetValue(Body(id), out var s) ? s : Vector3.zero;
         }
         static HashSet<int> holos;
         /// <summary>Monsters of which there is a picture cut out along the figure (holo_ and form_ in the picture pack).</summary>
@@ -223,7 +225,7 @@ namespace Duell
         }
 
         // ------------------------------------------------------------------ models
-        class Model { public AssetBundle bundle; public GameObject prefab; public AnimationClip[] clips; public bool busy; public int users; public float used; }
+        class Model { public AssetBundle bundle; public RawModel raw; public GameObject prefab; public AnimationClip[] clips; public bool busy; public int users; public float used; }
         static readonly Dictionary<int, Model> loaded = new Dictionary<int, Model>();
         const int Keep = 10;
 
@@ -237,8 +239,11 @@ namespace Duell
             m.users++; m.used = Time.time;
             done(m.prefab, m.clips);
         }
+        /// <summary>The model comes from the PC program and not out of a Unity pack.</summary>
+        public static bool IsRaw(int id) => File.Exists(Path.Combine(ModelDir, id + RawModel.Ext));
         static IEnumerator Fetch(int id, Model m)
         {
+            if (IsRaw(id)) { yield return RawModel.Load(Path.Combine(ModelDir, id + RawModel.Ext), x => m.raw = x); m.prefab = m.raw?.root; m.clips = new AnimationClip[0]; m.busy = false; yield break; }
             var file = AssetBundle.LoadFromFileAsync(Path.Combine(ModelDir, id + ".bundle")); yield return file; m.bundle = file.assetBundle;
             if (m.bundle) { var a = m.bundle.LoadAllAssetsAsync(); yield return a; m.prefab = a.allAssets.OfType<GameObject>().FirstOrDefault(); m.clips = a.allAssets.OfType<AnimationClip>().ToArray(); }
             m.busy = false;
@@ -248,7 +253,7 @@ namespace Duell
             id = Body(id); if (loaded.TryGetValue(id, out var m)) { m.users--; m.used = Time.time; }
             foreach (var k in loaded.Where(k => k.Value.users <= 0 && !k.Value.busy).OrderBy(k => k.Value.used).Take(Mathf.Max(0, loaded.Count - Keep)).ToList())
             {
-                if (k.Value.bundle) k.Value.bundle.Unload(true);
+                if (k.Value.bundle) k.Value.bundle.Unload(true); k.Value.raw?.Unload();
                 loaded.Remove(k.Key);
             }
         }

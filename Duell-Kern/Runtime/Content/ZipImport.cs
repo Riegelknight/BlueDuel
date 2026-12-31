@@ -17,8 +17,8 @@ namespace Duell
     {
         public class Pack { public string title, folder, what; public string[] names, ext; }
         public static readonly Pack Artworks = new Pack { title = "Duell-Artworks", what = "files.pics", names = new[] { "duell-artworks", "riftduel-artworks" }, folder = "Karten/", ext = new[] { ".jpg", ".png" } };
-        /// <summary>Quest and Pico are built with different Unity versions, so each has its own model pack.</summary>
-        public static readonly Pack Models = new Pack { title = "Duell-Models-" + Headset.Kind, what = "files.mons", names = new[] { "duell-models-" + Headset.Kind.ToLowerInvariant() }, folder = "Modelle/", ext = new[] { ".bundle", ".txt" } };
+        /// <summary>Packs made by Unity: Quest and Pico have different versions, so each has its own. The one of the PC program (Packer~, Duell-Models-BlueDuel) fits both.</summary>
+        public static readonly Pack Models = new Pack { title = "Duell-Models-" + Headset.Kind, what = "files.mons", names = new[] { "duell-models-" + Headset.Kind.ToLowerInvariant(), "duell-models-blueduel" }, folder = "Modelle/", ext = new[] { ".bundle", RawModel.Ext, ".txt" } };
 
         public static IEnumerable<string> Folders()
         {
@@ -135,7 +135,7 @@ namespace Duell
                 foreach (var f in Directory.GetFiles(side))
                 {
                     var to = Path.Combine(goal, Path.GetFileName(f));
-                    if (File.Exists(to)) File.Delete(to);
+                    if (File.Exists(to)) File.Delete(to); string other = to.EndsWith(".bundle") ? Path.ChangeExtension(to, RawModel.Ext) : to.EndsWith(RawModel.Ext) ? Path.ChangeExtension(to, ".bundle") : null; if (other != null && File.Exists(other)) File.Delete(other);      // a card has one model: the one that came last
                     File.Move(f, to);
                 }
             }
@@ -145,7 +145,7 @@ namespace Duell
         static void Merge(string side, string goal)
         {
             string a = Path.Combine(goal, "lokal.txt"), b = Path.Combine(side, "lokal.txt"); if (!File.Exists(a)) return;
-            var fresh = File.Exists(b) ? File.ReadAllLines(b) : new string[0]; bool New(string l) { var n = l.Split(' ')[0]; return File.Exists(Path.Combine(side, n + ".bundle")) || fresh.Any(x => x.Split(' ')[0] == n); }
+            var fresh = File.Exists(b) ? File.ReadAllLines(b) : new string[0]; bool New(string l) { var n = l.Split(' ')[0]; return File.Exists(Path.Combine(side, n + ".bundle")) || File.Exists(Path.Combine(side, n + RawModel.Ext)) || fresh.Any(x => x.Split(' ')[0] == n); }
             File.WriteAllLines(b, File.ReadAllLines(a).Where(l => l != "" && !New(l)).Concat(fresh).ToArray());
         }
         static long FreeBytes(string dir)

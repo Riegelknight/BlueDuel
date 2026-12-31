@@ -17,7 +17,7 @@ Gemeinsamer Code von `Quest-Duell` und `Pico-Duell`, eingebunden als lokales Pak
 | `Editor` | APK, Modellpaket, Tests |
 | `Werkstatt~` | baut die Effektmodelle in Blender (`machen.sh` schreibt `Resources/Teile.bytes`) |
 | `Tests~/RegelTest` | Regeltests ohne Unity |
-| `Bilder-Paket~` | das PC-Programm für Artworks und Hologramme (`BlueDuel-Bilder-Paket.zip`) |
+| `Packer~` | das PC-Programm für Artworks, Hologramme und 3D-Modelle (`BlueDuel-Packer.zip`) |
 
 Einfach zu ändern:
 - `Resources/Limits-Edison.txt`: Verbotsliste

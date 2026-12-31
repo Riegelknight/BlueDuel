@@ -12,4 +12,4 @@ if not exist .venv\ok .venv\Scripts\python -m pip install -r requirements.txt &&
 if not exist .venv\ok echo Einrichtung fehlgeschlagen / setup failed. Python 3.11?
 if not exist .venv\ok pause
 if not exist .venv\ok exit /b 1
-start "" .venv\Scripts\pythonw paket.py
+start "" .venv\Scripts\pythonw packer.py
