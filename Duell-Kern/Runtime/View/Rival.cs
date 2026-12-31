@@ -12,8 +12,8 @@ namespace Duell
     /// </summary>
     public class Rival
     {
-        /// <summary>How much larger than a person it is.</summary>
-        public const float Size = 1.3f; const float Away = 4.8f, Upper = .285f, Fore = .25f, Thigh = .44f, Shin = .41f; readonly Rig rig; readonly ArmDevice arm; readonly Transform root; readonly List<Part> parts = new List<Part>(); readonly List<Mesh> meshes = new List<Mesh>(); readonly Color glow;
+        /// <summary>How tall it stands in metres, up to the tip of its crest, and what its parts are enlarged by for that: as they are built they reach up to Built.</summary>
+        public const float Tall = 2.43f, Built = 1.868f, Size = Tall / Built; const float Away = 4.8f, Upper = .285f, Fore = .25f, Thigh = .44f, Shin = .41f; readonly Rig rig; readonly ArmDevice arm; readonly Transform root; readonly List<Part> parts = new List<Part>(); readonly List<Mesh> meshes = new List<Mesh>(); readonly Color glow;
         readonly Transform hips, chest, head; readonly Transform[] upper = new Transform[2], fore = new Transform[2], hand = new Transform[2], thigh = new Transform[2], shin = new Transform[2], foot = new Transform[2], coat = new Transform[2]; Part flatHand, pointHand;
         DuelView view; float gone = 1, wantGone, yaw, wantYaw, seed = Random.value * 20; bool leaving; CardObj card;
         // what the body does right now, 0..1 each, and where the free hand goes

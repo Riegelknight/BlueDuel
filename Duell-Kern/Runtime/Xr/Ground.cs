@@ -42,13 +42,14 @@ namespace Duell
         void Floor(Vector3 eye)
         {
             var l = new List<Vector3>(spots.Count); foreach (var s in spots) if (Around is not Vector3 m || new Vector2(s.p.x - m.x, s.p.z - m.z).sqrMagnitude < Close * Close) l.Add(s.p); float? at = FloorOf(l, eye.y); if (at == null) { guess = 99; return; }
-            bool same = Mathf.Abs(at.Value - guess) < .02f; guess = at.Value; seenSo = same ? seenSo + 1 : 0; if (!same || Sure && Mathf.Abs(guess) > .05f && seenSo < 5) return;      // a floor that was already right does not move for one hasty look if (Mathf.Abs(guess) < .02f) { Sure = true; return; }      // twice the same
+            bool same = Mathf.Abs(at.Value - guess) < .02f; guess = at.Value; seenSo = same ? seenSo + 1 : 0; if (!same || Sure && Mathf.Abs(guess) > .05f && seenSo < 5) return;      // a floor that was already right does not move for one hasty look
+            if (Mathf.Abs(guess) < .02f) { Sure = true; return; }      // twice the same
             float down = guess; rig.Level(down); Shift(down); Sure = true; Log?.Invoke($"Boden gemessen: um {down * 100:0} cm berichtigt, insgesamt {Rig.Floor * 100:0} cm"); Moved?.Invoke(down);
         }
         /// <summary>The lowest height at which much is level: a floor lies under everything else. What is seen near the height of the eyes is furniture. null = not enough seen.</summary>
         public static float? FloorOf(List<Vector3> seen, float eye)
         {
-            const float bin = .01f; const int n = 300; var h = new int[n]; float top = eye - .95f, low = top - n * bin; foreach (var p in seen) { int k = (int)((p.y - low) / bin); if (p.y >= low && k >= 0 && k < n) h[k]++; }
+            const float bin = .01f; const int n = 300; var h = new int[n]; float top = Mathf.Max(eye - .95f, .12f), low = top - n * bin; foreach (var p in seen) { int k = (int)((p.y - low) / bin); if (p.y >= low && k >= 0 && k < n) h[k]++; }
             int Near(int k) { int s = 0; for (int i = Mathf.Max(0, k - 2); i <= Mathf.Min(n - 1, k + 2); i++) s += h[i]; return s; }
             int most = 0; for (int k = 0; k < n; k++) most = Mathf.Max(most, Near(k)); if (most < 60) return null; int need = Mathf.Max(60, most / 5);
             for (int k = 0; k < n; k++)
@@ -72,10 +73,12 @@ namespace Duell
         /// <summary>A level top of the height of a table, large enough for a field, right in front of the player. held: it was one already, then a glance to the side does not take it away.</summary>
         public static Slab TableOf(List<Vector3> seen, Vector3 eye, Vector3 front, bool held = false)
         {
-            const float bin = .01f; const int n = 50; const float low = .5f; var h = new int[n]; var near = new List<Vector3>();
+            const float bin = .01f; const int n = 36; const float low = .64f;      /* tables are 70 to 78 cm high; a bed with its blanket and a sofa lie below that */ var h = new int[n]; var near = new List<Vector3>();
             foreach (var p in seen) { if (p.y < low || p.y >= low + n * bin || p.y > eye.y - .2f || new Vector2(p.x - eye.x, p.z - eye.z).magnitude > 2.4f) continue; near.Add(p); h[Mathf.Min(n - 1, (int)((p.y - low) / bin))]++; }
             int best = -1, most = 79; for (int k = 0; k < n; k++) { int s = 0; for (int i = Mathf.Max(0, k - 2); i <= Mathf.Min(n - 1, k + 2); i++) s += h[i]; if (s > most) { most = s; best = k; } } if (best < 0) return null;
-            float y = low + (best + .5f) * bin, sum = 0; int m = 0; var cells = new HashSet<Vector2Int>(); foreach (var p in near) if (Mathf.Abs(p.y - y) < .03f) { sum += p.y; m++; cells.Add(new Vector2Int(Mathf.RoundToInt(p.x / Step), Mathf.RoundToInt(p.z / Step))); } y = sum / m;
+            float y = low + (best + .5f) * bin, sum = 0; int m = 0;
+            // a blanket, a sofa, a bed: soft and wavy, much lies a little above or below. A table top is one plane with little close to it
+            int flat = 0, about = 0; foreach (var p in seen) { if (new Vector2(p.x - eye.x, p.z - eye.z).magnitude > 2.4f) continue; float d = Mathf.Abs(p.y - y); if (d < .03f) flat++; else if (d < .15f) about++; } if (about > flat * .6f) return null; var cells = new HashSet<Vector2Int>(); foreach (var p in near) if (Mathf.Abs(p.y - y) < .03f) { sum += p.y; m++; cells.Add(new Vector2Int(Mathf.RoundToInt(p.x / Step), Mathf.RoundToInt(p.z / Step))); } y = sum / m;
             // one piece: from the seen place nearest to the player on
             var me = new Vector2(eye.x, eye.z); Vector2 At(Vector2Int c) => new Vector2(c.x, c.y) * Step; Vector2Int first = default; float least = 99; foreach (var c in cells) { float d = (At(c) - me).magnitude; if (d < least) { least = d; first = c; } }
             var one = new List<Vector2>(); var todo = new Queue<Vector2Int>(); todo.Enqueue(first); cells.Remove(first);
@@ -90,8 +93,11 @@ namespace Duell
                 got = new Slab { mid = new Vector3(um * c + vm * s, y, -um * s + vm * c), yaw = a, wide = w, deep = d };
             }
             if (Mathf.Min(got.wide, got.deep) < .5f || one.Count * Step * Step < small * .4f) return null;
+            if (Within(got, eye) > .2f || small > 3.2f) return null;      // who lies in the middle of it is in bed
             var to = got.mid - eye; to.y = 0; front.y = 0; if (Off(got, eye) > (held ? .9f : .6f) || !held && Vector3.Dot(to, front) <= 0) return null; return got;
         }
+        /// <summary>How far somebody is over it, counted from the nearest edge, 0 beside it.</summary>
+        public static float Within(Slab t, Vector3 p) { var l = Quaternion.Inverse(t.Turn) * (p - t.mid); return Mathf.Max(0, Mathf.Min(t.wide / 2 - Mathf.Abs(l.x), t.deep / 2 - Mathf.Abs(l.z))); }
         /// <summary>Metres from somebody to the edge of the table, 0 above it.</summary>
         public static float Off(Slab t, Vector3 p) { var l = Quaternion.Inverse(t.Turn) * (p - t.mid); return new Vector2(Mathf.Max(0, Mathf.Abs(l.x) - t.wide / 2), Mathf.Max(0, Mathf.Abs(l.z) - t.deep / 2)).magnitude; }
 
@@ -102,11 +108,11 @@ namespace Duell
             float unit = Mathf.Min(deep / 2.3f, wide / 3.2f, way.magnitude * FieldView.Share, .6f); if (unit < .15f) return null; var q = Quaternion.Euler(0, t.yaw + turn, 0);
             var want = Quaternion.Inverse(q) * ((middle ? (me + other) / 2 : me) - t.mid); float x = wide / 2 - 1.6f * unit, z = deep / 2 - 1.15f * unit; return (new Pose(t.mid + q * new Vector3(Mathf.Clamp(want.x, -x, x), 0, Mathf.Clamp(want.z, -z, z)), q), unit);
         }
-        /// <summary>Where the opponent of the computer stands: behind the table.</summary>
-        public static Vector3 Across(Slab t, Vector3 me, Vector3 front)
+        /// <summary>Where the opponent of the computer stands: behind the table, and never right in front of the player: so close it looks like a giant.</summary>
+        const float Apart = 2.8f; public static Vector3 Across(Slab t, Vector3 me, Vector3 front)
         {
             float turn = Mathf.Round(Mathf.DeltaAngle(t.yaw, Quaternion.LookRotation(new Vector3(front.x, 0, front.z)).eulerAngles.y) / 90) * 90; var q = Quaternion.Euler(0, t.yaw + turn, 0); bool cross = Mathf.Abs(Mathf.Abs(turn) - 90) < 1; float wide = cross ? t.deep : t.wide, deep = cross ? t.wide : t.deep;
-            float x = (Quaternion.Inverse(q) * (me - t.mid)).x; var p = t.mid + q * new Vector3(Mathf.Clamp(x, -wide / 2, wide / 2), 0, deep / 2 + .55f); p.y = 0; return p;
+            float x = (Quaternion.Inverse(q) * (me - t.mid)).x; var p = t.mid + q * new Vector3(Mathf.Clamp(x, -wide / 2, wide / 2), 0, deep / 2 + .55f); p.y = 0; var way = p - me; way.y = 0; if (way.magnitude < Apart) p += q * Vector3.forward * (Apart - way.magnitude); return p;
         }
     }
 }

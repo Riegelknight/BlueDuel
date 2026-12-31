@@ -20,7 +20,7 @@ namespace Duell
             Color a = Hex("5fe3d6", 1.6f), b = Hex("ff6a4a", 1.6f); Color Of(int p) => p == me ? a : b; s.Dim(.55f); s.Sound("charge", Vector3.zero);
             yield return s.Over(.55f, t => { for (int p = 0; p < 2; p++) { var x = Feet(s, p) * (1 - t * t) + Up * .04f; s.Sparks(x, Of(p), 5, .18f, .05f, .03f, .5f); } });
             var big = s.Flat(Sheet.Circle, Vector3.zero, 1.1f, Gold, Gold, new Vector4(8, .6f, 0, 0)); s.Go(s.Open(big, .6f)); s.Sound("power", Vector3.zero); s.Ring(Up * .02f, 1.2f, Light, .6f); s.Sparks(Up * .1f, Light, 40, 1.2f); var dome = s.Dome(Vector3.zero, 1.5f, a, b); s.Go(s.Open(dome, .4f)); s.Go(s.Shut(dome, .5f, .5f));
-            yield return Letters(s, word, V(0, 1.6f / s.U, 0), .34f, Gold, .085f, true, 1.5f, stands); s.Go(s.Shut(big, .4f, .6f)); s.Dim(0); yield return s.Wait(.35f);
+            yield return Letters(s, word, V(0, (Cockpit.On ? 2.5f : 1.6f) / s.U, 0), .34f, Gold, .085f, true, 1.5f, stands); s.Go(s.Shut(big, .4f, .6f)); s.Dim(0); yield return s.Wait(.35f);
         }
         /// <summary>A word out of single letters that fall into their places, readable for the player at this headset. The last one strikes like a hammer.</summary>
         static IEnumerator Letters(Stage s, string word, Vector3 at, float h, Color c, float gap, bool slam, float stay = .55f, Action stands = null)

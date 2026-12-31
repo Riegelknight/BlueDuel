@@ -61,7 +61,7 @@ namespace Duell
             float low = -.19f, tall = 0; foreach (var g in groups)
             {
                 int n = g.items.Count; var (cols, wide) = Fit(n); int rows = (n + cols - 1) / cols; float gx = wide * .907f, gy = wide * .97f, w = (cols - 1) * gx + wide + Rand * 2, h = (rows - 1) * gy + wide * CardObj.Ratio + Rand * 2, room = Mathf.Max(w, .125f);
-                if (used > 0 && used + room > Row) { row++; used = 0; low += tall + .04f; tall = 0; } tall = Mathf.Max(tall, h); if (row > 0 && low + h > Top) foreach (var i in groups[0].items) if (i.end == 0 || i.end > now) i.end = now;      // no more room: the oldest news makes way
+                if (used > 0 && used + room > Row) { row++; used = 0; low += tall + .04f; tall = 0; } tall = Mathf.Max(tall, h); if (row > 0 && low + h > (Cockpit.On ? .02f : Top)) foreach (var i in groups[0].items) if (i.end == 0 || i.end > now) i.end = now;      // no more room: the oldest news makes way
                 var to = hand.Outside(side, 7 - (used + room / 2) / Far * Mathf.Rad2Deg, low + h / 2, Far); used += room + .012f; if (window is float front) { var d = to - eye; to = eye + d.normalized * Mathf.Max(d.magnitude, front + .07f); }
                 float glide = 1 - Mathf.Exp(-dt * 9), seen = 0; g.pos = g.placed ? Vector3.Lerp(g.pos, to, glide) : to; g.wide = g.placed ? Mathf.Lerp(g.wide, w, glide) : w; g.high = g.placed ? Mathf.Lerp(g.high, h, glide) : h; g.placed = true; var rot = Quaternion.LookRotation(g.pos - eye); g.root.SetPositionAndRotation(g.pos, rot);
                 for (int k = 0; k < n; k++)

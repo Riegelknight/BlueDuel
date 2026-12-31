@@ -1,19 +1,19 @@
 # Wie gross ein Monster in seiner Welt ist, in Metern: Kartennummer, Hoehe, Name. Gilt fuer 3D-Modelle und Hologramme.
 # Auf dem Feld wird das gestaucht (Monster.Tall): Junk Synchron .21, Krieger .42, grosser Drache 1.
-23995346 35.00 Blue-Eyes Ultimate Dragon
-66889139 35.00 Gaia the Dragon Champion
-70902743 21.46 Red Dragon Archfiend
-94566432 20.65 Kaiser Dragon
-54752875 20.24 Twin-Headed Thunder Dragon
+23995346 34.18 Blue-Eyes Ultimate Dragon
+66889139 9.38 Gaia the Dragon Champion
+70902743 22.09 Red Dragon Archfiend
+94566432 12.92 Kaiser Dragon
+54752875 11.69 Twin-Headed Thunder Dragon
 99267150 15.00 Five-Headed Dragon
-10000000 15.00 Obelisk the Tormentor
-44508094 14.95 Stardust Dragon
-11901678 14.73 Black Skull Dragon
-33396948 14.28 Exodia the Forbidden One
-57774843 13.27 Judgment Dragon
-91998119 12.57 XYZ-Dragon Cannon
-46263076 12.25 Earthbound Immortal Ccapac Apu
-33093439 12.10 Cyber Eltanin
+10000000 14.99 Obelisk the Tormentor
+44508094 14.37 Stardust Dragon
+11901678 12.54 Black Skull Dragon
+33396948 14.35 Exodia the Forbidden One
+57774843 11.93 Judgment Dragon
+91998119 8.30 XYZ-Dragon Cannon
+46263076 14.88 Earthbound Immortal Ccapac Apu
+33093439 11.39 Cyber Eltanin
 62873545 12.00 Dragon Master Knight
 10875327 12.00 Earthbound Immortal Aslla piscu
 79798060 12.00 Earthbound Immortal Ccarayhua
@@ -27,32 +27,32 @@
 62180201 12.00 The Wicked Dreadroot
 57793869 12.00 The Wicked Eraser
 6007213 12.00 Uria, Lord of Searing Flames
-73580471 11.44 Black Rose Dragon
+73580471 16.40 Black Rose Dragon
 64599569 11.00 Chimeratech Overdragon
 1546123 11.00 Cyber End Dragon
 7841112 11.00 Majestic Star Dragon
 79856792 11.00 Rainbow Dragon
-84243274 10.80 VWXYZ-Dragon Catapult Cannon
-25833572 10.55 Gate Guardian
+84243274 9.10 VWXYZ-Dragon Catapult Cannon
+25833572 12.01 Gate Guardian
 10485110 10.31 Ocean Dragon Lord - Neo-Daedalus
 53347303 10.00 Blue-Eyes Shining Dragon
 63120904 10.00 Orca Mega-Fortress of Darkness
 77336644 10.00 Red Dragon Archfiend/Assault Mode
 61257789 10.00 Stardust Dragon/Assault Mode
-27315304 9.97 Mist Wurm
-66516792 9.97 Serpent Night Dragon
-74677422 9.77 Red-Eyes Black Dragon
-48579379 9.74 Perfectly Ultimate Great Moth
-79229522 9.57 Chimeratech Fortress Dragon
-19066538 9.46 Roaring Ocean Snake
-98434877 9.14 Suijin
-6740720 9.06 Seiyaryu
+27315304 7.02 Mist Wurm
+66516792 10.09 Serpent Night Dragon
+74677422 11.93 Red-Eyes Black Dragon
+48579379 11.97 Perfectly Ultimate Great Moth
+79229522 7.84 Chimeratech Fortress Dragon
+19066538 7.10 Roaring Ocean Snake
+98434877 4.86 Suijin
+6740720 9.07 Seiyaryu
 96029574 9.00 Black Brutdrago
 82301904 9.00 Chaos Emperor Dragon - Envoy of the End
 97811903 9.00 Clear Vice Dragon
-68319538 9.00 Cosmic Fortress Gol'gar
+68319538 4.36 Cosmic Fortress Gol'gar
 74157028 9.00 Cyber Twin Dragon
-88643579 9.00 Dark End Dragon
+88643579 8.50 Dark End Dragon
 66214679 9.00 Dark Horus
 3954901 9.00 Felgrand Dragon
 64681432 9.00 Gandora the Dragon of Destruction
@@ -73,24 +73,24 @@
 94568601 9.00 Tyrant Dragon
 24857466 9.00 Van'Dalgyon the Dark Dragon Lord
 44910027 9.00 Victory Dragon
-79473793 9.00 White Night Dragon
+79473793 12.26 White Night Dragon
 37721209 8.56 Levia-Dragon - Daedalus
-25862681 8.54 Ancient Fairy Dragon
+25862681 8.29 Ancient Fairy Dragon
 36931229 8.00 Castle Gate
 16898077 8.00 Flying Fortress SKY FIRE
 85520851 8.00 Super Conductor Tyranno
 83235263 8.00 Tyranno Infinity
 15894048 8.00 Ultimate Tyranno
-52040216 7.84 Harpie's Pet Dragon
+52040216 7.04 Harpie's Pet Dragon
 39343610 7.63 Darkblaze Dragon
 29424328 7.63 Diabolos, King of the Abyss
 40529384 7.63 Exploder Dragonwing
 62397231 7.63 Hyozanryu
-65192027 7.40 Dark Armed Dragon
+65192027 6.62 Dark Armed Dragon
 41753322 7.36 Sauropod Brachion
 6849042 7.36 Super-Ancient Dinobeast
-89631139 7.34 Blue-Eyes White Dragon
-39111158 7.11 Tri-Horned Dragon
+89631139 7.29 Blue-Eyes White Dragon
+39111158 7.28 Tri-Horned Dragon
 59464593 7.00 Armed Dragon LV10
 73879377 7.00 Armed Dragon LV7
 43378048 7.00 Armityle the Chaos Phantasm
@@ -100,18 +100,18 @@
 58054262 7.00 Machina Force
 12652643 7.00 Ultimate Ancient Gear Golem
 31764700 7.00 Yubel - The Ultimate Nightmare
-14141448 6.89 Great Moth
+14141448 6.90 Great Moth
 32626733 6.87 Spiral Serpent
 85066822 6.87 Water Dragon
-26593852 6.69 Ally of Justice Catastor
-5556499 6.63 Machina Fortress
-64271667 6.51 Meteor Dragon
+26593852 5.24 Ally of Justice Catastor
+5556499 6.20 Machina Fortress
+64271667 3.54 Meteor Dragon
 50933533 6.50 Ancient Gear Gadjiltron Dragon
 62337487 6.40 Fortress Whale
-75347539 6.33 Valkyrion the Magna Warrior
-87751584 6.32 Gatling Dragon
-98777036 6.29 Tragoedia
-57305373 6.23 Two-Mouth Darkruler
+75347539 6.86 Valkyrion the Magna Warrior
+87751584 6.85 Gatling Dragon
+98777036 8.95 Tragoedia
+57305373 4.58 Two-Mouth Darkruler
 95888876 6.10 Chthonian Emperor Dragon
 81059524 6.10 Des Volstgalph
 80513550 6.10 Dragon Queen of Tragic Endings
@@ -126,93 +126,93 @@
 23770284 6.10 Strong Wind Dragon
 10097168 6.10 Tiger Dragon
 73891874 6.10 White-Horned Dragon
-51945556 6.03 Zaborg the Thunder Monarch
+51945556 5.29 Zaborg the Thunder Monarch
 83104731 6.00 Ancient Gear Golem
 14148099 6.00 B.E.S. Big Core
 75937826 6.00 B.E.S. Big Core MK-2
 15317640 6.00 B.E.S. Covered Core
 13893596 6.00 Exodius the Ultimate Forbidden Lord
 30190809 6.00 Gear Golem the Moving Fortress
-9293977 5.94 Metal Dragon
-99721536 5.91 Dokurorider
-50321796 5.81 Brionac, Dragon of the Ice Barrier
-41462083 5.78 Thousand Dragon
-86164529 5.76 Aqua Dragon
-61441708 5.74 Sacred Phoenix of Nephthys
+9293977 5.15 Metal Dragon
+99721536 3.39 Dokurorider
+50321796 4.61 Brionac, Dragon of the Ice Barrier
+41462083 3.56 Thousand Dragon
+86164529 6.17 Aqua Dragon
+61441708 5.75 Sacred Phoenix of Nephthys
 85605684 5.68 Berserk Dragon
-74703140 5.68 Punished Eagle
-70780151 5.61 Thought Ruler Archfiend
-95288024 5.54 Sky Dragon
-91512835 5.53 Insect Queen
+74703140 3.70 Punished Eagle
+70780151 4.83 Thought Ruler Archfiend
+95288024 4.37 Sky Dragon
+91512835 4.85 Insect Queen
 22790789 5.50 B.E.S. Crystal Core
 44954628 5.50 B.E.S. Tetran
 88307361 5.50 Superancient Deepsea King Coelacanth
 34004470 5.50 The Big Saturn
-63519819 5.46 Thousand-Eyes Restrict
-9748752 5.41 Caius the Shadow Monarch
-4929256 5.30 Mobius the Frost Monarch
+63519819 2.76 Thousand-Eyes Restrict
+9748752 4.81 Caius the Shadow Monarch
+4929256 5.87 Mobius the Frost Monarch
 7634581 5.23 Orichalcos Shunoros
 32752319 5.23 UFOroid Fighter
 5373478 5.00 Cyber Dragon Zwei
-11366199 5.00 Dark Simorgh
-25955164 5.00 Sanga of the Thunder
-26205777 4.99 Thestalos the Firestorm Monarch
+11366199 4.36 Dark Simorgh
+25955164 4.47 Sanga of the Thunder
+26205777 5.71 Thestalos the Firestorm Monarch
 65287621 4.95 Dark Driceratops
 6631034 4.95 Frostosaurus
-54343893 4.94 Vice Dragon
-57666212 4.90 Kuraz the Light Monarch
-60229110 4.89 Granmarg the Rock Monarch
+54343893 5.14 Vice Dragon
+57666212 5.80 Kuraz the Light Monarch
+60229110 3.76 Granmarg the Rock Monarch
 50939127 4.88 Different Dimension Dragon
 10032958 4.88 Divine Dragon - Excelion
 64262809 4.88 Dragon Ice
 97904474 4.88 Handcuffs Dragon
 84814897 4.88 Kiryu
-78700060 4.82 Doomcaliber Knight
-25958491 4.80 Ancient Sacred Wyvern
+78700060 4.50 Doomcaliber Knight
+25958491 5.04 Ancient Sacred Wyvern
 22996376 4.80 Behemoth the King of All Animals
 38670435 4.80 Black Tyranno
-38107923 4.80 Dark Nephthys
-8400623 4.80 Evil Dragon Ananta
+38107923 5.17 Dark Nephthys
+8400623 9.40 Evil Dragon Ananta
 56931015 4.80 Gravity Behemoth
 102380 4.80 Lava Golem
-46700124 4.80 Machine King
+46700124 5.55 Machine King
 71544954 4.80 Megarock Dragon
 71628381 4.80 Multiple Piece Golem
-12298909 4.80 Prime Material Dragon
-5186893 4.80 Red-Eyes Zombie Dragon
+12298909 13.72 Prime Material Dragon
+5186893 5.52 Red-Eyes Zombie Dragon
 50400231 4.80 Satellite Cannon
 86489182 4.80 Simorgh, Bird of Ancestry
 76862289 4.80 Yamata Dragon
 4779091 4.80 Yubel - Terror Incarnate
 11224103 4.75 Horus the Black Flame Dragon LV6
-33691040 4.72 Pragtical
-67724379 4.71 Koumori Dragon
-73125233 4.71 Raiza the Storm Monarch
-13039848 4.61 Giant Soldier of Stone
-76232340 4.61 Sengenjin
+33691040 1.96 Pragtical
+67724379 4.04 Koumori Dragon
+73125233 4.08 Raiza the Storm Monarch
+13039848 4.42 Giant Soldier of Stone
+76232340 5.01 Sengenjin
 18891691 4.60 Perfect Machine King
-61802346 4.59 Blizzard Dragon
-55784832 4.52 Morinphen
-64631466 4.52 Relinquished
-48156348 4.50 Gladiator Beast Gyzarus
-19974580 4.50 Iron Chain Dragon
+61802346 3.31 Blizzard Dragon
+55784832 2.41 Morinphen
+64631466 3.73 Relinquished
+48156348 2.95 Gladiator Beast Gyzarus
+19974580 3.81 Iron Chain Dragon
 13756293 4.50 King Dragun
 26439287 4.50 Proto-Cyber Dragon
 19877898 4.50 Ultimate Insect LV7
-99177923 4.47 Infernity Archfiend
+99177923 4.14 Infernity Archfiend
 3897065 4.44 Super Vehicroid - Stealth Union
-49064413 4.43 The Masked Beast
-24311372 4.39 Zoa
-81480461 4.35 Barrel Dragon
+49064413 4.98 The Masked Beast
+24311372 4.57 Zoa
+81480461 5.44 Barrel Dragon
 15013468 4.33 Andro Sphinx
 51402177 4.33 Sphinx Teleia
 87997872 4.33 Theinen the Great Sphinx
-46534755 4.32 Fire Kraken
-70095154 4.18 Cyber Dragon
-52323207 4.13 Golem Sentry
-11549357 4.11 Gamma the Magnet Warrior
-58831685 4.06 Giant Red Seasnake
-70781052 4.00 Summoned Skull
+46534755 3.98 Fire Kraken
+70095154 4.68 Cyber Dragon
+52323207 2.94 Golem Sentry
+11549357 2.36 Gamma the Magnet Warrior
+58831685 2.38 Giant Red Seasnake
+70781052 6.74 Summoned Skull
 93220472 3.91 Cave Dragon
 62113340 3.91 Divine Dragon Ragnarok
 68473226 3.91 Hardened Armed Dragon
@@ -225,31 +225,31 @@
 67300516 3.91 Red-Eyes Wyvern
 67957315 3.91 Spirit Ryu
 93346024 3.91 The Dragon Dwelling in the Cave
-25551951 3.90 Blowback Dragon
-66672569 3.83 Dragon Zombie
-92731455 3.80 M-Warrior #2
+25551951 4.19 Blowback Dragon
+66672569 1.56 Dragon Zombie
+92731455 5.99 M-Warrior #2
 61370518 3.80 Skull Archfiend of Lightning
 67964209 3.78 Divine Dragon Aquabizarre
 76891401 3.78 Sea Dragon Lord Gishilnodon
-79409334 3.78 Black Stego
-54541900 3.77 Karbonala Warrior
+79409334 3.11 Black Stego
+54541900 4.74 Karbonala Warrior
 73333463 3.76 Armoroid
 40418351 3.76 Cyberdark Dragon
 82556058 3.76 Fiendish Engine Omega
 64335805 3.76 Red-Eyes Black Metal Dragon
 36256625 3.76 Super Vehicroid Jumbo Drill
-2403771 3.74 Power Tool Dragon
-28279543 3.67 Curse of Dragon
-56789759 3.67 Tyhone #2
-68171737 3.64 Stone Dragon
-23693634 3.60 Colossal Fighter
-87621407 3.60 Dekoichi the Battlechanted Locomotive
+2403771 6.52 Power Tool Dragon
+28279543 5.75 Curse of Dragon
+56789759 2.54 Tyhone #2
+68171737 7.48 Stone Dragon
+23693634 3.13 Colossal Fighter
+87621407 1.60 Dekoichi the Battlechanted Locomotive
 97697678 3.60 Flying Saucer Muusik'i
 28143906 3.60 Roc from the Valley of Haze
 14989021 3.60 Simorgh, Bird of Divinity
-47606319 3.59 Gigantes
-14943837 3.54 Debris Dragon
-98502113 3.52 Dark Paladin
+47606319 3.98 Gigantes
+14943837 3.25 Debris Dragon
+98502113 3.03 Dark Paladin
 69831560 3.50 Arcana Force EX - The Dark Ruler
 5861892 3.50 Arcana Force EX - The Light Ruler
 23846921 3.50 Arcana Force XXI - The World
@@ -274,111 +274,111 @@
 72634965 3.50 Vanity's Ruler
 20951752 3.50 Voltanis the Adjudicator
 51534754 3.50 Yomi Ship
-93221206 3.49 Ancient Elf
-70681994 3.49 Dragoness the Wicked Knight
-50287060 3.47 Archfiend of Gilfer
-69123138 3.43 Zera the Mant
-87796900 3.42 Winged Dragon, Guardian of the Fortress #1
-57405307 3.42 Winged Dragon, Guardian of the Fortress #2
-10509340 3.40 Ancient Gear Beast
+93221206 2.29 Ancient Elf
+70681994 2.13 Dragoness the Wicked Knight
+50287060 3.58 Archfiend of Gilfer
+69123138 2.77 Zera the Mant
+87796900 3.39 Winged Dragon, Guardian of the Fortress #1
+57405307 3.23 Winged Dragon, Guardian of the Fortress #2
+10509340 3.56 Ancient Gear Beast
 46384672 3.40 Armed Dragon LV5
 25247218 3.40 Big Piece Golem
 59380081 3.40 Big-Tusked Mammoth
 17313545 3.40 Brain Golem
-6021033 3.40 Doomkaiser Dragon
+6021033 3.64 Doomkaiser Dragon
 66235877 3.40 Fiend Skull Dragon
 51632798 3.40 Fusilier Dragon, the Dual-Mode Beast
 51355346 3.40 Gaia Soul the Combustible Collective
 78266168 3.40 Giant Axe Mummy
 58185394 3.40 Giant Kozaky
 73698349 3.40 Giant Orc
-27346636 3.40 Gladiator Beast Heraklinos
+27346636 3.47 Gladiator Beast Heraklinos
 21155323 3.40 Goggle Golem
 40659562 3.40 Guardian Sphinx
 75745607 3.40 Hino-Kagu-Tsuchi
-92719314 3.40 The Dark Creator
-63014935 3.40 Volcanic Queen
+92719314 3.56 The Dark Creator
+63014935 3.51 Volcanic Queen
 2111707 3.40 XY-Dragon Cannon
 99724761 3.40 XZ-Tank Cannon
 43642620 3.40 Zombie Mammoth
-7562372 3.36 Megasonic Eye
-38999506 3.34 Cosmo Queen
-7359741 3.34 Mechanicalchaser
+7562372 3.20 Megasonic Eye
+38999506 3.29 Cosmo Queen
+7359741 2.04 Mechanicalchaser
 22587018 3.32 Hydrogeddon
 58071123 3.32 Oxygeddon
-67284908 3.30 Labyrinth Wall
-91782219 3.29 Crab Turtle
-62340868 3.28 Kazejin
-95144193 3.25 Kwagar Hercules
-42035044 3.22 Panther Warrior
-44203504 3.22 Robotic Knight
-30208479 3.21 Magician of Black Chaos
+67284908 2.98 Labyrinth Wall
+91782219 3.48 Crab Turtle
+62340868 2.46 Kazejin
+95144193 1.85 Kwagar Hercules
+42035044 2.51 Panther Warrior
+44203504 3.18 Robotic Knight
+30208479 3.06 Magician of Black Chaos
 1596508 3.20 Dimension Fortress Weapon
 79080761 3.20 Gigastone Omega
 90957527 3.20 Gladiator Beast Gaiodiaz
 35514096 3.20 Lord British Space Fighter
 17021204 3.20 Mother Spider
-18013090 3.20 Nitro Warrior
+18013090 3.55 Nitro Warrior
 66927994 3.20 Oni Tank T-34
 60634565 3.20 Reptilianne Hydra
 16886617 3.20 Reptilianne Vaskii
 78984772 3.20 Twin-Headed Fire Dragon
 63465535 3.20 Underground Arachnid
-47084486 3.20 Vanity's Fiend
+47084486 3.12 Vanity's Fiend
 93130021 3.20 Victory Viper XX03
-41949033 3.19 Dark Assailant
+41949033 3.24 Dark Assailant
 39439590 3.19 Cyber Dinosaur
 4162088 3.19 Cyber Laser Dragon
 37057012 3.19 Cyber Ogre 2
 32646477 3.19 Dark Strike Fighter
 43580269 3.19 Emes the Infinity
 22512237 3.19 Mechanical Hound
-43586926 3.18 Twin-Headed Behemoth
-5600127 3.16 Humanoid Worm Drake
-47986555 3.14 Millennium Golem
+43586926 2.84 Twin-Headed Behemoth
+5600127 4.20 Humanoid Worm Drake
+47986555 2.90 Millennium Golem
 65496056 3.10 Codarus
 74576482 3.10 Koa'ki Meiru Sea Panther
 4404099 3.10 The Dragon Dwelling in the Deep
-76184692 3.10 Hitotsu-Me Giant
-86088138 3.09 Ocubeam
-58859575 3.08 VW-Tiger Catapult
-5434080 3.04 Headless Knight
-85326399 3.04 Spike Seadra
-10262698 3.04 The Statue of Easter Island
-17597059 3.01 Byser Shock
+76184692 3.95 Hitotsu-Me Giant
+86088138 3.32 Ocubeam
+58859575 5.97 VW-Tiger Catapult
+5434080 2.74 Headless Knight
+85326399 3.67 Spike Seadra
+10262698 2.58 The Statue of Easter Island
+17597059 2.93 Byser Shock
 8483333 3.01 Mosaic Manticore
 19847532 3.00 Infernal Flame Emperor
 78651105 3.00 Beast King Barbaros
 47829960 3.00 Chaosrider Gustaph
-97204936 3.00 Gaia Knight, the Force of Earth
+97204936 3.29 Gaia Knight, the Force of Earth
 16589042 3.00 Swift Gaia the Fierce Knight
 18654201 2.99 Criosphinx
 82260502 2.99 Hieracosphinx
-18318842 2.95 Abyss Soldier
-50259460 2.95 Versago the Destroyer
-62651957 2.95 X-Head Cannon
+18318842 3.35 Abyss Soldier
+50259460 1.49 Versago the Destroyer
+62651957 2.50 X-Head Cannon
 76039636 2.94 Doom Dozer
 66973070 2.94 Dreadscythe Harvester
 65957473 2.94 Metal Armored Bug
-78193831 2.93 Buster Blader
-732302 2.93 Temple of Skulls
-31786629 2.93 Thunder Dragon
-72842870 2.89 Tyhone
-19737320 2.88 Gatekeeper
-44519536 2.88 Left Leg of the Forbidden One
-3627449 2.88 Skull Guardian
-67494157 2.86 Crawling Dragon
-46474915 2.83 Magical Ghost
-93013676 2.83 Maha Vailo
+78193831 4.59 Buster Blader
+732302 1.72 Temple of Skulls
+31786629 3.64 Thunder Dragon
+72842870 3.59 Tyhone
+19737320 2.85 Gatekeeper
+44519536 2.49 Left Leg of the Forbidden One
+3627449 3.47 Skull Guardian
+67494157 3.26 Crawling Dragon
+46474915 1.88 Magical Ghost
+93013676 2.53 Maha Vailo
 32240937 2.83 Ultimate Obedient Fiend
-99785935 2.82 Alpha The Magnet Warrior
-87564352 2.82 Blackland Fire Dragon
-60800381 2.82 Junk Warrior
-69455834 2.82 King of Yamimakai
-99551425 2.82 Labyrinth Tank
-32012841 2.82 Millennium Shield
-77827521 2.82 Trial of Nightmare
-63162310 2.82 Wall Shadow
+99785935 2.80 Alpha The Magnet Warrior
+87564352 3.13 Blackland Fire Dragon
+60800381 3.17 Junk Warrior
+69455834 3.22 King of Yamimakai
+99551425 1.67 Labyrinth Tank
+32012841 1.84 Millennium Shield
+77827521 1.93 Trial of Nightmare
+63162310 2.77 Wall Shadow
 44223284 2.80 Abyssal Kingshark
 98927491 2.80 Ambulance Rescueroid
 14089428 2.80 Blue Thunder T-45
@@ -413,23 +413,23 @@
 61538782 2.80 Truckroid
 70050374 2.80 Twin-Barrel Dragon
 64382839 2.80 Zeta Reticulant
-38277918 2.78 Mikazukinoyaiba
-38289717 2.76 Crawling Dragon #2
-44436472 2.76 Double Coston
-90844184 2.76 Garma Sword
-79870141 2.76 Mad Sword Beast
-40374923 2.76 Mammoth Graveyard
-68339286 2.76 Metal Guardian
-45159319 2.76 Moai Interceptor Cannons
-68670547 2.76 Paladin of the Cursed Dragon
-30312361 2.76 Phantom of Chaos
-8124921 2.76 Right Leg of the Forbidden One
-33951077 2.76 Super War-Lion
+38277918 4.33 Mikazukinoyaiba
+38289717 3.29 Crawling Dragon #2
+44436472 1.90 Double Coston
+90844184 3.03 Garma Sword
+79870141 1.58 Mad Sword Beast
+40374923 2.80 Mammoth Graveyard
+68339286 1.76 Metal Guardian
+45159319 1.83 Moai Interceptor Cannons
+68670547 3.73 Paladin of the Cursed Dragon
+30312361 1.31 Phantom of Chaos
+8124921 2.32 Right Leg of the Forbidden One
+33951077 3.51 Super War-Lion
 39674352 2.75 Gogiga Gagagigo
 72677437 2.75 Vennominon the King of Poisonous Snakes
-7391448 2.75 Goyo Guardian
-40737112 2.71 Dark Magician of Chaos
-73481154 2.71 Destroyer Golem
+7391448 2.13 Goyo Guardian
+40737112 3.09 Dark Magician of Chaos
+73481154 2.46 Destroyer Golem
 8715625 2.70 Bokoichi the Freightening Car
 38898779 2.70 Colossal Fighter/Assault Mode
 69937550 2.70 Crystal Beast Amber Mammoth
@@ -437,10 +437,10 @@
 984114 2.70 Expressroid
 35803249 2.70 Jinzo - Lord
 50705071 2.70 Metalzoa
-45909477 2.70 Moon Envoy
-62762898 2.70 Parrot Dragon
+45909477 3.50 Moon Envoy
+62762898 2.21 Parrot Dragon
 44729197 2.70 Steamroid
-90908427 2.70 Steel Ogre Grotto #2
+90908427 1.59 Steel Ogre Grotto #2
 99861526 2.70 Submarineroid
 89386122 2.70 Ally of Justice Clausolas
 86321248 2.70 Ancient Gear Gadjiltron Chimera
@@ -449,36 +449,36 @@
 5368615 2.70 Steam Gyroid
 7602840 2.70 UFOroid
 25119460 2.70 YZ-Tank Dragon
-16353197 2.69 Drooling Lizard
-84834865 2.69 Flying Kamakiri #1
-87756343 2.68 Larvae Moth
-95727991 2.66 Catapult Turtle
-87322377 2.66 Launcher Spider
+16353197 1.94 Drooling Lizard
+84834865 2.58 Flying Kamakiri #1
+87756343 0.88 Larvae Moth
+95727991 2.32 Catapult Turtle
+87322377 2.08 Launcher Spider
 68745629 2.66 Elemental HERO Inferno
 17286057 2.66 Helios Trice Megistus
 32543380 2.66 Volcanic Doomfire
-5405694 2.65 Black Luster Soldier
-53183600 2.64 Blue-Eyes Toon Dragon
-13429800 2.64 Great White
-12206212 2.64 Harpie Lady Sisters
-59983499 2.63 Dancing Elf
-90960358 2.62 Toon Dark Magician Girl
-63253763 2.60 Alien Overlord
-69031175 2.60 Blackwing Armor Master
+5405694 3.17 Black Luster Soldier
+53183600 2.39 Blue-Eyes Toon Dragon
+13429800 3.24 Great White
+12206212 2.13 Harpie Lady Sisters
+59983499 2.00 Dancing Elf
+90960358 2.05 Toon Dark Magician Girl
+63253763 3.36 Alien Overlord
+69031175 2.77 Blackwing Armor Master
 53982768 2.60 Dark Ruler Ha Des
 71200730 2.60 Despair from the Dark
-3429238 2.60 Drill Warrior
+3429238 2.62 Drill Warrior
 30314994 2.60 Element Dragon
 61204971 2.60 Elemental HERO Thunder Giant
 34193084 2.60 Fear from the Dark
-53257892 2.60 Gigaplant
-44330098 2.60 Gorz the Emissary of Darkness
+53257892 4.29 Gigaplant
+44330098 2.66 Gorz the Emissary of Darkness
 75830094 2.60 Horus the Black Flame Dragon LV4
 56647086 2.60 Invader of Darkness
 11091375 2.60 Luster Dragon
 27134689 2.60 Master of Oz
-94905343 2.60 Rabid Horseman
-57281778 2.60 Ryu Kokki
+94905343 3.28 Rabid Horseman
+57281778 2.15 Ryu Kokki
 45985838 2.60 Solar Flare Dragon
 31553716 2.60 Spear Dragon
 75732623 2.60 Spielmarke zu Grinder Golem
@@ -486,59 +486,59 @@
 69890968 2.60 Spielmarke zu Raviel, Lord of Phantasms
 64382840 2.60 Spielmarke zu Zeta Reticulant
 35975813 2.60 Terrorking Archfiend
-48766543 2.59 Cyber-Tech Alligator
-46986414 2.59 Dark Magician
-31829185 2.59 Dark Necrofear
-92377303 2.59 Dark Sage
-24611934 2.59 Ryu-Kishin Powered
-50005633 2.59 Swordstalker
-49791927 2.59 Tiger Axe
-65240384 2.58 Big Shield Gardna
-76812113 2.58 Harpie Lady
-73051941 2.58 Sand Stone
-18710707 2.57 The Furious Sea King
-77585513 2.56 Jinzo
-2504891 2.56 Skull Knight
-6368038 2.51 Gaia The Fierce Knight
-70345785 2.51 Yamadron
+48766543 2.65 Cyber-Tech Alligator
+46986414 2.89 Dark Magician
+31829185 2.73 Dark Necrofear
+92377303 2.75 Dark Sage
+24611934 2.68 Ryu-Kishin Powered
+50005633 3.12 Swordstalker
+49791927 2.43 Tiger Axe
+65240384 1.86 Big Shield Gardna
+76812113 1.93 Harpie Lady
+73051941 2.23 Sand Stone
+18710707 3.35 The Furious Sea King
+77585513 3.38 Jinzo
+2504891 3.42 Skull Knight
+6368038 2.80 Gaia The Fierce Knight
+70345785 4.38 Yamadron
 50781944 2.51 Ancient Crimson Ape
 42129512 2.51 Big Koala
 67757079 2.51 King of the Beasts
 65303664 2.51 Yellow Baboon, Archer of the Forest
 22858242 2.51 Zeman the Ape King
-23771716 2.50 7 Colored Fish
+23771716 0.66 7 Colored Fish
 72989439 2.50 Black Luster Soldier - Envoy of the Beginning
-89494469 2.50 Dark Titan of Terror
-51228280 2.50 Dungeon Worm
-33066139 2.50 Reaper of the Cards
-66362965 2.50 The Fiend Megacyber
-94042337 2.50 Violent Rain
-14015067 2.49 Ancient One of the Deep Forest
-5053103 2.49 Battle Ox
+89494469 2.99 Dark Titan of Terror
+51228280 2.44 Dungeon Worm
+33066139 1.84 Reaper of the Cards
+66362965 2.80 The Fiend Megacyber
+94042337 1.92 Violent Rain
+14015067 1.92 Ancient One of the Deep Forest
+5053103 3.08 Battle Ox
 91862578 2.49 Enraged Muka Muka
 49814180 2.49 Master Monk
-78636495 2.48 Slate Warrior
-52675689 2.47 Invitation to a Dark Sleep
-89112729 2.46 Cyber Saurus
-35809262 2.46 Elemental HERO Flame Wingman
-6150044 2.45 Arcana Knight Joker
-51828629 2.45 Giltia the D. Knight
-88979991 2.45 Killer Needle
-91996584 2.45 Whiptail Crow
-26932788 2.44 Javelin Beetle
-78780140 2.44 Trent
-28593363 2.43 Deepsea Shark
-12493482 2.43 Dunames Dark Witch
-60862676 2.43 Flame Cerebrus
-26378150 2.43 Rude Kaiser
-17968114 2.42 Amazon of the Seas
-83965310 2.42 Destiny HERO - Plasma
-28563545 2.42 Dragon Seeker
-25655502 2.41 Bickuribox
-17881964 2.41 Darkfire Dragon
-16972957 2.41 Doma The Angel of Silence
-87303357 2.41 Shining Abyss
-48649353 2.41 Ushi Oni
+78636495 3.20 Slate Warrior
+52675689 2.31 Invitation to a Dark Sleep
+89112729 2.38 Cyber Saurus
+35809262 3.00 Elemental HERO Flame Wingman
+6150044 2.76 Arcana Knight Joker
+51828629 2.97 Giltia the D. Knight
+88979991 1.94 Killer Needle
+91996584 3.90 Whiptail Crow
+26932788 2.28 Javelin Beetle
+78780140 3.86 Trent
+28593363 1.69 Deepsea Shark
+12493482 2.09 Dunames Dark Witch
+60862676 1.65 Flame Cerebrus
+26378150 2.80 Rude Kaiser
+17968114 2.31 Amazon of the Seas
+83965310 3.48 Destiny HERO - Plasma
+28563545 5.46 Dragon Seeker
+25655502 2.19 Bickuribox
+17881964 2.79 Darkfire Dragon
+16972957 2.31 Doma The Angel of Silence
+87303357 1.95 Shining Abyss
+48649353 3.07 Ushi Oni
 33655493 2.40 Belial - Marquis of Darkness
 58206034 2.40 Dark Lucius LV8
 86676862 2.40 Evil HERO Malicious Fiend
@@ -553,13 +553,13 @@
 4796100 2.40 Chimera the Flying Mythical Beast
 96428622 2.40 Cybernetic Cyclopean
 9910360 2.40 D.3.S. Frog
-90980792 2.40 Dark Jeroid
+90980792 3.34 Dark Jeroid
 40921744 2.40 Darklord Zerato
 12965761 2.40 Des Dendle
-40854197 2.40 Elemental HERO Absolute Zero
+40854197 2.37 Elemental HERO Absolute Zero
 59793705 2.40 Elemental HERO Bladedge
 84327329 2.40 Elemental HERO Clayman
-16304628 2.40 Elemental HERO Gaia
+16304628 2.52 Elemental HERO Gaia
 52031567 2.40 Elemental HERO Mudballman
 47737087 2.40 Elemental HERO Rampart Blaster
 21947653 2.40 Evil HERO Lightning Golem
@@ -578,7 +578,7 @@
 62327910 2.40 Mighty Guard
 71717923 2.40 Mormolith
 18842395 2.40 Power Invader
-70903634 2.40 Right Arm of the Forbidden One
+70903634 2.12 Right Arm of the Forbidden One
 5265750 2.40 Skull Mariner
 75524093 2.40 Spielmarke zu Vicious Claw
 31812496 2.40 Stone Statue of the Aztecs
@@ -591,34 +591,34 @@
 50957346 2.39 Raging Earth
 86442081 2.39 Silent Abyss
 86229493 2.39 Umbral Soul
-19642889 2.39 Koa'ki Meiru Powerhand
+19642889 2.98 Koa'ki Meiru Powerhand
 18828179 2.39 Cranium Fish
-42364374 2.38 Arsenal Bug
-31987274 2.38 Flying Fish
-68049471 2.38 The Gross Ghost of Fled Dreams
-14898066 2.38 Vorse Raider
-81386177 2.37 Bottom Dweller
-20721928 2.36 Elemental HERO Sparkman
+42364374 1.60 Arsenal Bug
+31987274 0.97 Flying Fish
+68049471 1.84 The Gross Ghost of Fled Dreams
+14898066 2.79 Vorse Raider
+81386177 2.01 Bottom Dweller
+20721928 2.93 Elemental HERO Sparkman
 29590752 2.35 Gladiator Beast Octavius
 39188539 2.35 Storm Shooter
-67316075 2.35 Darklord Nurse Reficule
-97590747 2.35 La Jinn the Mystical Genie of the Lamp
-10189126 2.35 Masked Sorcerer
-39256679 2.33 Beta The Magnet Warrior
-2851070 2.33 Reflect Bounder
-11460577 2.32 Etoile Cyber
-45231177 2.32 Flame Swordsman
-30113682 2.32 Judge Man
-17192817 2.32 Molten Behemoth
-94119974 2.32 Two-Headed King Rex
-7902349 2.31 Left Arm of the Forbidden One
-76913983 2.30 Blackwing Armed Wing
-72929454 2.30 Turtle Bird
-75559356 2.29 Cyber Soldier of Darkworld
-45425051 2.29 Fairy King Truesdale
-42940404 2.29 Machina Gearframe
-57839750 2.29 Mother Grizzly
-73216412 2.29 Worm Drake
+67316075 2.15 Darklord Nurse Reficule
+97590747 2.57 La Jinn the Mystical Genie of the Lamp
+10189126 2.43 Masked Sorcerer
+39256679 1.73 Beta The Magnet Warrior
+2851070 2.02 Reflect Bounder
+11460577 1.98 Etoile Cyber
+45231177 3.30 Flame Swordsman
+30113682 2.78 Judge Man
+17192817 2.66 Molten Behemoth
+94119974 3.21 Two-Headed King Rex
+7902349 2.16 Left Arm of the Forbidden One
+76913983 3.72 Blackwing Armed Wing
+72929454 1.78 Turtle Bird
+75559356 2.23 Cyber Soldier of Darkworld
+45425051 1.82 Fairy King Truesdale
+42940404 2.10 Machina Gearframe
+57839750 1.83 Mother Grizzly
+73216412 2.69 Worm Drake
 52265835 2.29 Ally of Justice Rudra
 1953925 2.29 Ancient Gear Engineer
 14702066 2.29 Cannon Soldier MK-2
@@ -628,24 +628,24 @@
 84636823 2.29 Spell Canceller
 87511987 2.29 Spikebot
 23265594 2.27 Heavy Mech Support Platform
-50930991 2.27 Neo the Magic Swordsman
-71950093 2.27 Shovel Crusher
-55444629 2.26 Lesser Dragon
-16135253 2.25 Agido
-57579381 2.25 Darklord Marie
-56342351 2.25 M-Warrior #1
-89943723 2.24 Elemental HERO Neos
-13676474 2.24 Grand Tiki Elder
-10071456 2.24 Protector of the Throne
-66989694 2.24 The Earl of Demise
-1784619 2.24 Uraby
-10248389 2.23 Cyber Blader
-99510761 2.23 Lord of the Lamp
+50930991 2.48 Neo the Magic Swordsman
+71950093 1.00 Shovel Crusher
+55444629 3.72 Lesser Dragon
+16135253 1.28 Agido
+57579381 1.69 Darklord Marie
+56342351 3.18 M-Warrior #1
+89943723 3.29 Elemental HERO Neos
+13676474 2.47 Grand Tiki Elder
+10071456 1.83 Protector of the Throne
+66989694 2.21 The Earl of Demise
+1784619 2.26 Uraby
+10248389 1.99 Cyber Blader
+99510761 2.74 Lord of the Lamp
 69456283 2.22 Koitsu
-35565537 2.22 Dark Witch
-96981563 2.22 Giant Turtle Who Feeds on Flames
-79575620 2.22 Injection Fairy Lily
-2964201 2.22 Ryu-Ran
+35565537 1.86 Dark Witch
+96981563 2.01 Giant Turtle Who Feeds on Flames
+79575620 1.72 Injection Fairy Lily
+2964201 2.06 Ryu-Ran
 52352005 2.22 XX-Saber Gottoms
 93709215 2.21 Darkness Destroyer
 42685062 2.21 Emissary from Pandemonium
@@ -655,35 +655,35 @@
 8794435 2.21 Maju Garzett
 99458769 2.21 Reign-Beaux, Overlord of Dark World
 2158562 2.20 Cyber Prima
-12953226 2.20 Nuvia the Wicked
-74637266 2.20 Octoberser
-3797883 2.19 Slot Machine
-31242786 2.19 Souleater
-80234301 2.18 Prisman
-71564252 2.18 Thunder King Rai-Oh
-94675535 2.17 Larvas
-31709826 2.17 Revival Jam
-91939608 2.17 Rogue Doll
-71829750 2.17 Serpentine Princess
-44073668 2.17 Takriminos
-36304921 2.17 Witty Phantom
-20315854 2.16 Fairy Dragon
+12953226 1.26 Nuvia the Wicked
+74637266 1.98 Octoberser
+3797883 2.51 Slot Machine
+31242786 1.55 Souleater
+80234301 2.73 Prisman
+71564252 2.63 Thunder King Rai-Oh
+94675535 1.53 Larvas
+31709826 2.02 Revival Jam
+91939608 1.75 Rogue Doll
+71829750 1.69 Serpentine Princess
+44073668 3.35 Takriminos
+36304921 2.14 Witty Phantom
+20315854 2.11 Fairy Dragon
 19028307 2.15 Beast Machine King Barbaros Ür
-38033121 2.15 Dark Magician Girl
-75376965 2.15 Enchanting Mermaid
-23205979 2.15 Spirit Reaper
-64501875 2.14 Hibikime
-29654737 2.13 Amazoness Chain Master
-55291359 2.13 Succubus Knight
-56907389 2.12 Musician King
-40453765 2.12 Swamp Battleguard
-26976414 2.11 Atlantean Pikeman
-9653271 2.11 Kaminari Attack
-17214465 2.11 Maiden of the Aqua
-97127906 2.10 Alien Shocktrooper
-98719226 2.10 Alien Warrior
+38033121 2.57 Dark Magician Girl
+75376965 2.14 Enchanting Mermaid
+23205979 1.63 Spirit Reaper
+64501875 2.20 Hibikime
+29654737 2.51 Amazoness Chain Master
+55291359 2.77 Succubus Knight
+56907389 2.43 Musician King
+40453765 2.38 Swamp Battleguard
+26976414 2.16 Atlantean Pikeman
+9653271 2.62 Kaminari Attack
+17214465 2.76 Maiden of the Aqua
+97127906 2.36 Alien Shocktrooper
+98719226 1.75 Alien Warrior
 49881766 2.10 Archfiend Soldier
-69514125 2.10 Avenging Knight Parshath
+69514125 3.41 Avenging Knight Parshath
 84478195 2.10 Barrier Statue of the Abyss
 19740112 2.10 Barrier Statue of the Drought
 46145256 2.10 Barrier Statue of the Heavens
@@ -693,9 +693,9 @@
 77207191 2.10 Berfomet
 39168895 2.10 Berserk Gorilla
 52319752 2.10 Black Veloci
-11613567 2.10 Blackwing - Elphin the Raven
-33236860 2.10 Blackwing - Silverwind the Ascendant
-75498415 2.10 Blackwing - Sirocco the Dawn
+11613567 2.36 Blackwing - Elphin the Raven
+33236860 2.54 Blackwing - Silverwind the Ascendant
+75498415 2.34 Blackwing - Sirocco the Dawn
 4694209 2.10 Card Guard
 16956455 2.10 Chiron the Mage
 7093411 2.10 Crystal Beast Sapphire Pegasus
@@ -711,27 +711,27 @@
 76909279 2.10 Enraged Battle Ox
 63749102 2.10 Exarion Universe
 82116191 2.10 Gigantic Cephalotus
-4253484 2.10 Gladiator Beast Hoplomus
-78868776 2.10 Gladiator Beast Laquari
-5975022 2.10 Gladiator Beast Murmillo
-2619149 2.10 Gladiator Beast Samnite
-77642288 2.10 Gladiator Beast Secutor
+4253484 2.26 Gladiator Beast Hoplomus
+78868776 2.51 Gladiator Beast Laquari
+5975022 2.38 Gladiator Beast Murmillo
+2619149 2.40 Gladiator Beast Samnite
+77642288 2.09 Gladiator Beast Secutor
 11813953 2.10 Great Angus
 63176202 2.10 Great Shogun Shien
 92736188 2.10 Great Spirit
 75732622 2.10 Grinder Golem
 82994509 2.10 Horseytail
 2671330 2.10 Hyper Hammerhead
-70595331 2.10 Il Blud
+70595331 2.26 Il Blud
 51934376 2.10 Kabazauls
-41201555 2.10 Koa'ki Meiru Gravirose
+41201555 2.69 Koa'ki Meiru Gravirose
 89222931 2.10 Machine King Prototype
-77121851 2.10 Manticore of Darkness
+77121851 2.75 Manticore of Darkness
 58843503 2.10 Medium Piece Golem
 92826944 2.10 Mezuki
 43708640 2.10 Minoan Centaur
 55424270 2.10 Mythical Beast Cerberus
-4906301 2.10 Necro Gardna
+4906301 2.35 Necro Gardna
 12510878 2.10 Neo-Parshath, the Sky Paladin
 59290628 2.10 Nightmare Horse
 14531242 2.10 Opticlops
@@ -745,30 +745,30 @@
 34830502 2.10 Ultimate Insect LV5
 93151201 2.10 Voltic Kong
 13945283 2.10 Wall of Illusion
-58996430 2.10 Wulf, Lightsworn Beast
+58996430 2.67 Wulf, Lightsworn Beast
 98745000 2.09 Mystical Knight of Jackal
 70969517 2.09 Phantom Beast Rock-Lizard
 42592719 2.09 Gladiator Beast Alexander
 82035781 2.09 Twinheaded Beast
-39507162 2.09 Blade Knight
-34290067 2.09 Corroding Shark
-93889755 2.09 Crass Clown
-70074904 2.09 D.D. Assailant
-15237615 2.09 Empress Judge
-42810973 2.09 Junk Archer
-90140980 2.09 Ojama King
-97360116 2.09 Unknown Warrior of Fiend
-64500000 2.09 Z-Metal Tank
+39507162 2.76 Blade Knight
+34290067 1.42 Corroding Shark
+93889755 2.31 Crass Clown
+70074904 2.87 D.D. Assailant
+15237615 2.43 Empress Judge
+42810973 2.96 Junk Archer
+90140980 1.60 Ojama King
+97360116 2.31 Unknown Warrior of Fiend
+64500000 1.03 Z-Metal Tank
 40189917 2.08 Flamvell Commando
-53714009 2.08 Flamvell Uruquizas
+53714009 2.57 Flamvell Uruquizas
 80887952 2.08 Helios Duo Megistus
 81896370 2.08 Swift Birdman Joe
 24104865 2.08 Alien Mother
 44702857 2.08 Bitelon
 89810518 2.08 Reptilianne Medusa
 14936691 2.08 Worm Erokin
-10992251 2.08 Gradius
-21263083 2.08 Pale Beast
+10992251 1.44 Gradius
+21263083 2.69 Pale Beast
 37169670 2.08 Hyper Psychic Blaster/Assault Mode
 76263644 2.07 Destiny End Dragoon
 29343734 2.07 Elemental HERO Electrum
@@ -780,21 +780,21 @@
 90464188 2.07 Obsidian Dragon
 73648243 2.07 Sand Moth
 76305638 2.07 The Rock Spirit
-58820853 2.07 Blackwing - Shura the Blue Flame
-94664694 2.07 Mad Archfiend
-15023985 2.07 Stone Ogre Grotto
-18036057 2.06 Airknight Parshath
-98818516 2.06 Frenzied Panda
+58820853 1.97 Blackwing - Shura the Blue Flame
+94664694 2.51 Mad Archfiend
+15023985 3.28 Stone Ogre Grotto
+18036057 2.52 Airknight Parshath
+98818516 1.59 Frenzied Panda
 1764972 2.05 Doomkaiser Dragon/Assault Mode
 52512994 2.05 Kasha
 99899504 2.05 Skull Flame
 22056710 2.05 Vampire Genesis
-89272878 2.05 Guardian of the Labyrinth
-40240595 2.04 Cocoon of Evolution
-20394040 2.04 Lava Battleguard
-45121025 2.04 Ogre of the Black Shadow
-30778711 2.04 Shadow Ghoul
-71107816 2.04 The Bistro Butcher
+89272878 2.79 Guardian of the Labyrinth
+40240595 1.48 Cocoon of Evolution
+20394040 2.91 Lava Battleguard
+45121025 2.56 Ogre of the Black Shadow
+30778711 3.36 Shadow Ghoul
+71107816 2.44 The Bistro Butcher
 11761845 2.04 Beast of Talwar
 12817939 2.04 Dark Lucius LV6
 81977953 2.04 Desert Twister
@@ -807,24 +807,24 @@
 41442341 2.04 Puppet Master
 65403020 2.04 The End of Anubis
 91250514 2.04 Tongue Twister
-45894482 2.03 Gilasaurus
+45894482 1.96 Gilasaurus
 53388413 2.03 Commander Gottoms, Swordmaster
 84385264 2.03 Lycanthrope
 17032740 2.02 Elemental HERO Chaos Neos
 78512663 2.02 Elemental HERO Magma Neos
 49352945 2.02 Elemental HERO Storm Neos
-15303296 2.02 Ryu-Kishin
-40173854 2.01 Amphibious Bugroth
-28546905 2.01 Illusionist Faceless Mage
+15303296 1.73 Ryu-Kishin
+40173854 1.28 Amphibious Bugroth
+28546905 2.53 Illusionist Faceless Mage
 7369217 2.00 Metallizing Parasite - Lunatite
-15480588 2.00 Armored Lizard
-58932615 2.00 Elemental HERO Burstinatrix
-75582395 2.00 Faith Bird
-42009836 2.00 Fossil Dyna Pachycephalo
+15480588 2.24 Armored Lizard
+58932615 2.37 Elemental HERO Burstinatrix
+75582395 1.65 Faith Bird
+42009836 2.06 Fossil Dyna Pachycephalo
 8581705 2.00 Infernalqueen Archfiend
-85705804 2.00 Kurama
+85705804 1.74 Kurama
 51987572 2.00 Spielmarke zu Rockstone Warrior
-56369281 2.00 Wolf Axwielder
+56369281 1.92 Wolf Axwielder
 59509952 2.00 Archlord Kristya
 34022290 2.00 Guardian Eatos
 46427957 2.00 Ruin, Queen of Oblivion
@@ -832,11 +832,11 @@
 5645210 2.00 Splendid Venus
 27769400 2.00 Tualatin
 81434470 1.99 Thousand-Eyes Jellyfish
-54579801 1.99 High Tide Gyojin
-13723605 1.99 Man-Eating Treasure Chest
-38942059 1.99 Sonic Maid
-32864 1.99 The 13th Grave
-91842653 1.98 Toon Summoned Skull
+54579801 1.94 High Tide Gyojin
+13723605 0.98 Man-Eating Treasure Chest
+38942059 2.37 Sonic Maid
+32864 2.31 The 13th Grave
+91842653 2.03 Toon Summoned Skull
 58818411 1.98 Empress Mantis
 49645921 1.98 Saber Beetle
 68087897 1.98 Scary Moth
@@ -860,23 +860,23 @@
 2322421 1.97 Road Warrior
 13386503 1.97 Ghost Knight of Jackal
 42024143 1.97 XX-Saber Gardestrike
-67371383 1.97 Amphibian Beast
-45547649 1.97 Birdface
+67371383 3.28 Amphibian Beast
+45547649 2.13 Birdface
 23558733 1.97 Phoenixian Cluster Amaryllis
-91152256 1.96 Celtic Guardian
-61454890 1.96 Necrolancer the Time-lord
-95526884 1.96 Hyper Psychic Blaster
-86325596 1.95 Baron of the Fiend Sword
+91152256 2.08 Celtic Guardian
+61454890 2.26 Necrolancer the Time-lord
+95526884 2.57 Hyper Psychic Blaster
+86325596 2.06 Baron of the Fiend Sword
 90654356 1.95 Black Ptera
-81057959 1.95 D. Human
+81057959 2.43 D. Human
 78009994 1.95 Dragonic Guard
-423705 1.95 Gearfried the Iron Knight
-58314394 1.95 Ground Attacker Bugroth
+423705 2.40 Gearfried the Iron Knight
+58314394 1.25 Ground Attacker Bugroth
 20831168 1.95 Lizard Soldier
 47415292 1.95 Pitch-Dark Dragon
 51987571 1.95 Rockstone Warrior
 77135531 1.95 Vanguard of the Dragon
-93343894 1.95 Water Magician
+93343894 2.29 Water Magician
 78371393 1.95 Yubel
 25771826 1.94 Ally of Justice Garadholg
 64342551 1.94 Amphibious Bugroth MK-3
@@ -904,10 +904,10 @@
 71971554 1.94 Road Synchron
 46303688 1.94 Roulette Barrel
 3603242 1.94 Shreddder
-43230671 1.93 Ancient Lizard Warrior
-58528964 1.93 Flame Ghost
-3056267 1.93 Invader of the Throne
-78423643 1.93 Three-Headed Geedo
+43230671 1.81 Ancient Lizard Warrior
+58528964 2.23 Flame Ghost
+3056267 1.76 Invader of the Throne
+78423643 1.82 Three-Headed Geedo
 50725996 1.93 Dark Magician Knight
 11502550 1.93 Elemental HERO Air Neos
 55171412 1.93 Elemental HERO Aqua Neos
@@ -921,12 +921,12 @@
 37267041 1.93 Silent Swordsman LV7
 51345461 1.93 Sword Hunter
 86099788 1.93 The Last Warrior from Another Planet
-80108118 1.93 X-Saber Urbellum
+80108118 2.84 X-Saber Urbellum
 5126490 1.92 Neos Wiseman
-92667214 1.92 Clown Zombie
-11232355 1.92 Destructotron
-14977074 1.92 Garoozis
-42348802 1.92 Trakodon
+92667214 2.06 Clown Zombie
+11232355 2.25 Destructotron
+14977074 2.43 Garoozis
+42348802 1.79 Trakodon
 89718302 1.91 Abare Ushioni
 3431737 1.91 Assault Beast
 21340051 1.91 Boar Soldier
@@ -944,35 +944,35 @@
 88975532 1.91 Pitch-Black Warwolf
 18430390 1.91 Winged Rhynos
 26993374 1.91 X-Saber Uruz
-86281779 1.91 Gadget Soldier
-13944422 1.90 Granadora
-60802233 1.90 Kuwagata α
+86281779 2.42 Gadget Soldier
+13944422 1.64 Granadora
+60802233 1.93 Kuwagata α
 39191307 1.90 Masked Dragon
-47060154 1.90 Mystic Clown
-68846917 1.90 Rock Ogre Grotto #1
-29172562 1.90 Steel Ogre Grotto #1
-3643300 1.90 The Legendary Fisherman
+47060154 1.93 Mystic Clown
+68846917 1.72 Rock Ogre Grotto #1
+29172562 1.69 Steel Ogre Grotto #1
+3643300 1.72 The Legendary Fisherman
 59969392 1.90 Archfiend Zombie-Skull
 89111398 1.90 Dark Dust Spirit
 23116808 1.90 Goka, the Pyre of Malice
 55818463 1.90 Lich Lord, King of the Underworld
-31571902 1.90 Malevolent Mech - Goku En
+31571902 3.34 Malevolent Mech - Goku En
 29155212 1.90 Pumpking the King of Ghosts
-5309481 1.90 Revived King Ha Des
+5309481 2.26 Revived King Ha Des
 25343280 1.90 Spirit of the Pharaoh
 34294855 1.90 Vampire's Curse
 56784842 1.89 Angel O7
 97452817 1.89 Arcana Force XVIII - The Moon
 48964966 1.89 Athena
 68007326 1.89 Guardian Angel Joan
-37421579 1.89 Charubin the Fire Knight
-21844576 1.89 Elemental HERO Avian
-81843628 1.89 Needle Worm
-4849037 1.89 Performance of Sword
-80770678 1.89 Spirit of the Harp
-18246479 1.88 Battle Steer
-4035199 1.88 Shapesnatch
-49218300 1.88 Sorcerer of the Doomed
+37421579 1.96 Charubin the Fire Knight
+21844576 1.88 Elemental HERO Avian
+81843628 0.93 Needle Worm
+4849037 2.12 Performance of Sword
+80770678 2.79 Spirit of the Harp
+18246479 2.51 Battle Steer
+4035199 1.86 Shapesnatch
+49218300 1.97 Sorcerer of the Doomed
 78004197 1.88 Goldd, Wu-Lord of Dark World
 76052811 1.88 Helpoemer
 16475472 1.88 Lesser Fiend
@@ -981,9 +981,9 @@
 32619583 1.88 Sillva, Warlord of Dark World
 86137485 1.88 Stygian Sergeants
 13722870 1.88 Dark Flare Knight
-81866673 1.88 Destiny HERO - Dasher
+81866673 2.05 Destiny HERO - Dasher
 28355718 1.88 Destiny HERO - Double Dude
-9411399 1.88 Destiny HERO - Malicious
+9411399 2.49 Destiny HERO - Malicious
 57902462 1.88 Divine Knight Ishzark
 41517968 1.88 Elemental HERO Darkbright
 81003500 1.88 Elemental HERO Necroid Shaman
@@ -996,41 +996,41 @@
 49868263 1.88 Ryu Senshi
 75372290 1.88 Total Defense Shogun
 46195773 1.88 Turbo Warrior
-51808422 1.88 XX-Saber Faultroll
-2203790 1.88 XX-Saber Hyunlei
+51808422 3.29 XX-Saber Faultroll
+2203790 2.21 XX-Saber Hyunlei
 82841979 1.88 Yamato-no-Kami
 14553285 1.87 Arcanite Magician/Assault Mode
 88619463 1.87 Sorcerer of Dark Magic
-48365709 1.87 Ansatsu
-48305365 1.87 Axe Raider
-11384280 1.87 Cannon Soldier
-3657444 1.87 Cyber Valley
-34460851 1.87 Flame Manipulator
-69140098 1.87 Gemini Elf
-20060230 1.87 Hard Armor
+48365709 1.79 Ansatsu
+48305365 2.39 Axe Raider
+11384280 3.57 Cannon Soldier
+3657444 1.89 Cyber Valley
+34460851 2.24 Flame Manipulator
+69140098 2.06 Gemini Elf
+20060230 2.65 Hard Armor
 52077741 1.87 Obnoxious Celtic Guard
-9365703 1.87 Speed Warrior
-3134241 1.86 Flying Kamakiri #2
+9365703 2.18 Speed Warrior
+3134241 1.79 Flying Kamakiri #2
 7183277 1.86 Aurkus, Lightsworn Druid
 71395725 1.86 Man Beast of Ares
 3784434 1.86 Rampaging Rhynos
 9848939 1.86 Woodland Archer
-85639257 1.85 Aqua Madoor
-99426834 1.85 Beastking of the Swamps
-34743446 1.85 Blocker
-94773007 1.85 Jirai Gumo
-10538007 1.85 Leogun
-68516705 1.85 Mystic Horseman
-43352213 1.85 Nekogal #2
-20624263 1.85 Peacock
-69750536 1.85 Wow Warrior
-45379225 1.84 Psychic Lifetrancer
+85639257 2.20 Aqua Madoor
+99426834 1.48 Beastking of the Swamps
+34743446 1.60 Blocker
+94773007 1.87 Jirai Gumo
+10538007 1.56 Leogun
+68516705 3.32 Mystic Horseman
+43352213 2.04 Nekogal #2
+20624263 1.81 Peacock
+69750536 1.68 Wow Warrior
+45379225 1.89 Psychic Lifetrancer
 42599677 1.84 Flame Champion
 20438745 1.84 King Pyron
 31477025 1.84 Mr. Volcano
 1287123 1.84 Prime Material Falcon
 54514594 1.84 Volcanic Hammerer
-88472456 1.84 Zombyra the Dark
+88472456 2.28 Zombyra the Dark
 44800181 1.83 Combo Master
 70676581 1.83 Dark General Freed
 48768179 1.83 Dark Scorpion - Gorg the Strong
@@ -1046,54 +1046,54 @@
 74388798 1.83 Silent Swordsman LV5
 16469012 1.83 Teva
 88559132 1.83 Turret Warrior
-1761063 1.83 Nekogal #1
-4335645 1.83 Newdoria
-21175632 1.83 St. Joan
-83764996 1.83 The Illusory Gentleman
+1761063 2.02 Nekogal #1
+4335645 2.19 Newdoria
+21175632 2.09 St. Joan
+83764996 2.21 The Illusory Gentleman
 3825890 1.83 Gravekeeper's Visionary
 32750510 1.83 Ice Master
 14462257 1.83 Ice Queen
 72443568 1.83 Silent Magician LV8
 5817857 1.82 Koa'ki Meiru Ghoulungulate
 19153634 1.82 Patrician of Darkness
-53153481 1.82 Armaill
-97023549 1.82 Blade Skater
-83986578 1.82 King Tiger Wanghu
-32541773 1.82 The Portrait's Secret
-2483611 1.82 Water Omotics
+53153481 2.54 Armaill
+97023549 2.65 Blade Skater
+83986578 1.48 King Tiger Wanghu
+32541773 1.62 The Portrait's Secret
+2483611 1.94 Water Omotics
 43793530 1.81 Giga Gagagigo
 9284723 1.81 Venom Boa
-55763552 1.81 Dragon Piper
-84686841 1.81 King Fog
-17358176 1.81 Lady of Faith
-27125110 1.81 Thousand-Eyes Idol
+55763552 1.00 Dragon Piper
+84686841 1.61 King Fog
+17358176 1.78 Lady of Faith
+27125110 1.43 Thousand-Eyes Idol
 73431236 1.80 Iron Blacksmith Kotetsu
-21417692 1.80 Dark Elf
-47879985 1.80 Guardian of the Throne Room
+21417692 2.08 Dark Elf
+47879985 1.68 Guardian of the Throne Room
 86871615 1.80 Spielmarke zu Cloning
 28355719 1.80 Spielmarke zu Destiny HERO - Double Dude
 65810490 1.80 Spielmarke zu Statue of the Wicked
-44913552 1.80 Timeater
+44913552 1.68 Timeater
 60953118 1.79 Arcana Force XIV - Temperance
 9628664 1.79 Iris, the Earth Mother
 6544078 1.79 Izanagi
 69303178 1.79 Majestic Mech - Ohka
 74841885 1.79 Sky Scourge Invicil
-77527210 1.79 Soul of Purity and Light
+77527210 1.97 Soul of Purity and Light
 91345518 1.79 The Agent of Judgment - Saturn
 62742651 1.79 Armored Axon Kicker
 1834753 1.79 Overdrive Teleporter
 77600660 1.79 Psychic Emperor
 15935204 1.79 Storm Caller
-91869203 1.79 Amazoness Archer
-9076207 1.79 Armed Ninja
-23950192 1.79 Cryomancer of the Ice Barrier
-66602787 1.79 Saggi the Dark Clown
-84926738 1.79 The Immortal of Thunder
+91869203 1.95 Amazoness Archer
+9076207 3.77 Armed Ninja
+23950192 2.09 Cryomancer of the Ice Barrier
+66602787 2.03 Saggi the Dark Clown
+84926738 3.65 The Immortal of Thunder
 55821894 1.79 Amazoness Fighter
 47480070 1.79 Amazoness Paladin
 94004268 1.79 Amazoness Swords Woman
-28985331 1.79 Armageddon Knight
+28985331 1.85 Armageddon Knight
 84430950 1.79 Armed Samurai - Ben Kei
 77036039 1.79 Assault Mercenary
 88190453 1.79 Chain Thrasher
@@ -1108,25 +1108,25 @@
 37043180 1.79 D.D. Warrior
 11321183 1.79 Dark Blade
 91596726 1.79 Dark Crusader
-14536035 1.79 Dark Grepher
+14536035 2.39 Dark Grepher
 74153887 1.79 Dark Scorpion - Meanae the Thorn
 40933924 1.79 Dark Scorpion Burglars
 54749427 1.79 Destiny HERO - Defender
-13093792 1.79 Destiny HERO - Diamond Dude
+13093792 2.06 Destiny HERO - Diamond Dude
 93431862 1.79 Destiny HERO - Dunker
 80744121 1.79 Destiny HERO - Fear Monger
 19612721 1.79 Disc Fighter
 15595052 1.79 Disciple of the Forbidden Spell
 76922029 1.79 Don Zaloog
-44178886 1.79 Ehren, Lightsworn Monk
+44178886 2.35 Ehren, Lightsworn Monk
 79979666 1.79 Elemental HERO Bubbleman
 80908502 1.79 Elemental HERO Captain Gold
 5285665 1.79 Elemental HERO Neo Bubbleman
-69884162 1.79 Elemental HERO Neos Alius
-37195861 1.79 Elemental HERO Ocean
-89312388 1.79 Elemental HERO Prisma
-40044918 1.79 Elemental HERO Stratos
-86188410 1.79 Elemental HERO Wildheart
+69884162 2.19 Elemental HERO Neos Alius
+37195861 2.89 Elemental HERO Ocean
+89312388 2.08 Elemental HERO Prisma
+40044918 2.24 Elemental HERO Stratos
+86188410 2.85 Elemental HERO Wildheart
 75434695 1.79 Elemental HERO Woodsman
 72631243 1.79 Energy Bravery
 96872283 1.79 Evocator Chevalier
@@ -1141,7 +1141,7 @@
 59965151 1.79 Ghost Gardna
 10236520 1.79 Goe Goe the Gallant Ninja
 53274132 1.79 Iron Chain Repairman
-96235275 1.79 Jain, Lightsworn Paladin
+96235275 2.70 Jain, Lightsworn Paladin
 64788463 1.79 King's Knight
 95090813 1.79 Koa'ki Meiru War Arms
 56514812 1.79 Kunoichi
@@ -1153,14 +1153,14 @@
 74591968 1.79 Mystic Swordsman LV4
 19594506 1.79 Neo Space Pathfinder
 78734254 1.79 Neo-Spacian Marine Dolphin
-4041838 1.79 Ninja Grandmaster Sasuke
+4041838 1.96 Ninja Grandmaster Sasuke
 71411377 1.79 Queen's Bodyguard
 25652259 1.79 Queen's Knight
 1557341 1.79 Rose, Warrior of Revenge
 14344682 1.79 Samurai Sword Baron
 64538655 1.79 Sasuke Samurai #4
 80885324 1.79 Search Striker
-41006930 1.79 Strike Ninja
+41006930 2.48 Strike Ninja
 44072894 1.79 Supply
 97093037 1.79 The Creator Incarnate
 27782503 1.79 The Six Samurai - Irou
@@ -1177,19 +1177,19 @@
 50604950 1.79 X-Saber Galahad
 93816465 1.79 Zero Gardna
 50140163 1.78 Allure Queen LV7
-31924889 1.78 Arcanite Magician
+31924889 1.95 Arcanite Magician
 29436665 1.78 Dark Eradicator Warlock
 61757117 1.78 Divine Grace - Northwemko
 40732515 1.78 Endymion, the Master Magician
 6614221 1.78 Fog King
 60258960 1.78 Legendary Flame Lord
-64752646 1.77 Fire Princess
+64752646 2.04 Fire Princess
 46037213 1.76 Guardian Tryce
-99414168 1.76 Elemental Mistress Doriado
+99414168 1.83 Elemental Mistress Doriado
 37675138 1.75 Bone Crusher
 10209545 1.75 Decayed Commander
 77936940 1.75 Gernia
-63665875 1.75 Goblin Zombie
+63665875 1.96 Goblin Zombie
 32485518 1.75 Immortal Ruler
 14255590 1.75 Malice Ascendant
 24530661 1.75 Master Kyonshee
@@ -1202,45 +1202,45 @@
 65422840 1.75 Shutendoji
 62782218 1.75 Skull Conductor
 42994702 1.75 Wandering Mummy
-17259470 1.75 Zombie Master
+17259470 2.45 Zombie Master
 95841282 1.75 Cat's Ear Tribe
 9264485 1.75 Horus' Servant
 53100061 1.75 X-Saber Axel
-87292536 1.75 XX-Saber Ragigura
+87292536 1.08 XX-Saber Ragigura
 20470500 1.75 Armed Sea Hunter
-49003716 1.75 Blackwing - Bora the Spear
+49003716 2.10 Blackwing - Bora the Spear
 48115277 1.75 Blockman
 85802526 1.75 Cure Mermaid
 80316585 1.75 Cyber Harpie Lady
-78868119 1.75 Deep Sea Diva
+78868119 1.80 Deep Sea Diva
 26254876 1.75 Gemini Lancer
-41470137 1.75 Gladiator Beast Bestiari
+41470137 2.25 Gladiator Beast Bestiari
 88989706 1.75 Great Dezard
 2356994 1.75 Great Long Nose
 9633505 1.75 Guardian Kay'est
-31122090 1.75 Gyakutenno Megami
+31122090 1.50 Gyakutenno Megami
 91932350 1.75 Harpie Lady 1
 27927359 1.75 Harpie Lady 2
 54415063 1.75 Harpie Lady 3
-37742478 1.75 Honest
-17444133 1.75 Kaiser Sea Horse
+37742478 1.72 Honest
+17444133 2.25 Kaiser Sea Horse
 8034697 1.75 Magical Marionette
-38369349 1.75 Manga Ryu-Ran
-4252828 1.75 Mermaid Archer
+38369349 1.68 Manga Ryu-Ran
+4252828 1.31 Mermaid Archer
 24435369 1.75 Mermaid Knight
-22837504 1.75 Mist Valley Soldier
-15025844 1.75 Mystical Elf
+22837504 1.94 Mist Valley Soldier
+15025844 2.17 Mystical Elf
 73398797 1.75 Paladin of White Dragon
 24221739 1.75 Protector of the Sanctuary
 54040221 1.75 Royal Firestorm Guards
 42071342 1.75 Sea Serpent Warrior of Darkness
 73665146 1.75 Silent Magician LV4
 44330099 1.75 Spielmarke zu Gorz the Emissary of Darkness
-42463414 1.75 Spined Gillman
-423585 1.75 Summoner Monk
-11819616 1.75 Tytannial, Princess of Camellias
+42463414 2.30 Spined Gillman
+423585 2.19 Summoner Monk
+11819616 1.82 Tytannial, Princess of Camellias
 26495087 1.75 Vampire Lady
-53839837 1.75 Vampire Lord
+53839837 2.37 Vampire Lord
 81020140 1.75 Volcanic Blaster
 31447217 1.75 Wingweaver
 73574678 1.74 Amazoness Blowpiper
@@ -1281,16 +1281,16 @@
 69025477 1.74 The Six Samurai - Yariza
 46461247 1.74 Trap Master
 74093656 1.74 Tune Warrior
-78422252 1.74 XX-Saber Fulhelmknight
+78422252 2.51 XX-Saber Fulhelmknight
 83228073 1.74 Two Thousand Needles
-94022093 1.74 Behegon
-32809211 1.74 Jinzo #7
-15401633 1.74 Kagemusha of the Blue Flame
-1184620 1.74 Kojikocy
-79629370 1.74 Maiden of the Moonlight
-3170832 1.74 Takuhee
-72630549 1.74 Chaos Command Magician
-9596126 1.74 Chaos Sorcerer
+94022093 1.13 Behegon
+32809211 2.22 Jinzo #7
+15401633 2.45 Kagemusha of the Blue Flame
+1184620 2.10 Kojikocy
+79629370 1.91 Maiden of the Moonlight
+3170832 1.71 Takuhee
+72630549 2.33 Chaos Command Magician
+9596126 3.09 Chaos Sorcerer
 59023523 1.74 Cybernetic Magician
 45462639 1.74 Dark Red Enchanter
 94944637 1.74 Doom Shaman
@@ -1298,8 +1298,8 @@
 66690411 1.74 Mind on Air
 49563947 1.74 Neo Aqua Madoor
 53539634 1.74 Sanwitch
-63101919 1.74 Tempest Magician
-43385557 1.74 Magical Android
+63101919 1.80 Tempest Magician
+43385557 1.84 Magical Android
 12694768 1.73 Abaki
 48675364 1.73 Archfiend General
 33731070 1.73 Beiige, Vanguard of Dark World
@@ -1347,14 +1347,14 @@
 52101615 1.73 The Dark - Hex-Sealed Fusion
 88696724 1.73 The Earth - Hex-Sealed Fusion
 15717011 1.73 The Light - Hex-Sealed Fusion
-13215230 1.72 Dream Clown
-44287299 1.72 Masaki the Legendary Swordsman
-76446915 1.71 Disk Magician
-5628232 1.71 Flying Penguin
-33064647 1.71 One-Eyed Shield Dragon
-73081602 1.71 Queen Bird
-63308047 1.71 Terra the Terrible
-56413937 1.71 Warrior of Tradition
+13215230 1.96 Dream Clown
+44287299 2.03 Masaki the Legendary Swordsman
+76446915 1.98 Disk Magician
+5628232 1.15 Flying Penguin
+33064647 1.73 One-Eyed Shield Dragon
+73081602 1.46 Queen Bird
+63308047 2.68 Terra the Terrible
+56413937 2.22 Warrior of Tradition
 73146473 1.70 Cross Porter
 39829561 1.70 Destiny HERO - Departed
 68366996 1.70 Gemini Soldier
@@ -1367,14 +1367,14 @@
 99675356 1.70 Shien's Footsoldier
 83370323 1.70 Torapart
 26046205 1.70 Vengeful Shinobi
-53493204 1.70 Goddess with the Third Eye
-39004808 1.70 Root Water
+53493204 1.87 Goddess with the Third Eye
+39004808 3.23 Root Water
 42956964 1.70 Spielmarke zu Nightmare Archfiends
 63442605 1.70 Spielmarke zu Physical Double
-84080939 1.70 The Forgiving Maiden
-78010363 1.70 Witch of the Black Forest
+84080939 2.00 The Forgiving Maiden
+78010363 1.89 Witch of the Black Forest
 48202661 1.70 Aitsu
-94381039 1.70 Celestia, Lightsworn Angel
+94381039 1.90 Celestia, Lightsworn Angel
 20003527 1.70 Cloudian - Nimbusman
 87148330 1.70 Tethys, Goddess of Light
 23756165 1.70 Allure Queen LV5
@@ -1384,7 +1384,7 @@
 42280216 1.70 Oracle of the Sun
 14778250 1.70 The Tricky
 31986288 1.70 Regenerating Rose
-15150365 1.69 White Magical Hat
+15150365 2.11 White Magical Hat
 98147766 1.69 Genetic Woman
 32907538 1.69 Grapple Blocker
 39091951 1.69 Pandaborg
@@ -1394,14 +1394,14 @@
 83903521 1.69 Beast of the Pharaoh
 40884383 1.69 Chopman the Desperate Outlaw
 90407382 1.69 The Kick Man
-75499502 1.68 Master & Expert
-69015963 1.67 Cyber-Stein
+75499502 1.76 Master & Expert
+69015963 2.56 Cyber-Stein
 14618326 1.66 Crimson Ninja
 56570271 1.66 Destiny HERO - Disk Commander
 11760174 1.66 Sasuke Samurai #2
-16899564 1.66 Beautiful Headhuntress
-4179849 1.66 Queen of Autumn Leaves
-85448931 1.66 Sentinel of the Seas
+16899564 2.20 Beautiful Headhuntress
+4179849 1.92 Queen of Autumn Leaves
+85448931 2.14 Sentinel of the Seas
 76203291 1.66 Golden Flying Fish
 37792478 1.66 Metabo-Shark
 43191636 1.66 Phantom Dragonray Bronto
@@ -1413,31 +1413,31 @@
 29139104 1.66 Avalanching Aussa
 21051146 1.66 Blast Magician
 92518817 1.66 Blazing Hiita
-71413901 1.66 Breaker the Magical Warrior
+71413901 2.08 Breaker the Magical Warrior
 54360049 1.66 Catoblepas and the Witch of Fate
 73853830 1.66 Crusader of Endymion
 51020079 1.66 Cyborg Doctor
 2525268 1.66 Defender, the Magical Knight
 65260293 1.66 Element Magician
 27132350 1.66 Fire Sorcerer
-95621257 1.66 Flamvell Magician
+95621257 2.18 Flamvell Magician
 2196767 1.66 Gambler of Legend
 19041767 1.66 Gemini Summoner
-25262697 1.66 Gravekeeper's Assailant
+25262697 1.87 Gravekeeper's Assailant
 99877698 1.66 Gravekeeper's Cannonholder
-17393207 1.66 Gravekeeper's Commandant
-30213599 1.66 Gravekeeper's Descendant
-37101832 1.66 Gravekeeper's Guard
+17393207 2.05 Gravekeeper's Commandant
+30213599 2.63 Gravekeeper's Descendant
+37101832 3.57 Gravekeeper's Guard
 63695531 1.66 Gravekeeper's Spear Soldier
 24317029 1.66 Gravekeeper's Spy
 26084285 1.66 Gravekeeper's Watcher
 5640330 1.66 Hannibal Necromancer
 66337215 1.66 Herald of Creation
 83725008 1.66 Jenis, Lightsworn Mender
-88240808 1.66 Kycoo the Ghost Destroyer
+88240808 2.16 Kycoo the Ghost Destroyer
 17985575 1.66 Lord of D.
-22624373 1.66 Lyla, Lightsworn Sorceress
-6061630 1.66 Magical Exemplar
+22624373 1.99 Lyla, Lightsworn Sorceress
+6061630 1.90 Magical Exemplar
 80304126 1.66 Magician's Valkyria
 47731128 1.66 Mei-Kou, Master of Barriers
 56524813 1.66 Raging Eria
@@ -1445,14 +1445,14 @@
 26669055 1.66 Sage of Silence
 62054060 1.66 Sage of Stillness
 27869883 1.66 Shadowpriestess of Ohm
-73752131 1.66 Skilled Dark Magician
+73752131 2.11 Skilled Dark Magician
 46363422 1.66 Skilled White Magician
 28966434 1.66 Solitaire Magician
 29013526 1.66 Storming Wynn
 87557188 1.66 The Stern Mystic
 42386471 1.66 Toon Gemini Elf
 16392422 1.66 Toon Masked Sorcerer
-34853266 1.66 Tsukuyomi
+34853266 1.80 Tsukuyomi
 47459126 1.66 Tuned Magician
 62379337 1.66 Violet Witch
 30525991 1.66 Witch Doctor of Sparta
@@ -1477,14 +1477,14 @@
 20797524 1.64 Tricular
 13574687 1.64 Turbo Cannon
 6480253 1.64 Wroughtweiler
-20546916 1.64 Botanical Lion
-2118022 1.64 Hyosube
-31560081 1.64 Magician of Faith
-51371017 1.64 Princess of Tsurugi
-32274490 1.64 Skull Servant
-25109950 1.64 The Little Swordsman of Aile
+20546916 2.47 Botanical Lion
+2118022 1.84 Hyosube
+31560081 2.61 Magician of Faith
+51371017 1.81 Princess of Tsurugi
+32274490 1.81 Skull Servant
+25109950 1.27 The Little Swordsman of Aile
 85060248 1.64 Mind Protector
-21454943 1.64 Psychic Commander
+21454943 1.31 Psychic Commander
 69695704 1.63 Battlestorm
 59364406 1.63 Burning Beast
 21698716 1.63 Crystal Beast Cobalt Eagle
@@ -1509,16 +1509,16 @@
 17415895 1.63 Volcanic Slicer
 99865167 1.63 Wind Effigy
 87523462 1.63 Winged Sage Falcos
-8471389 1.63 Giga-Tech Wolf
-22910685 1.63 Green Phantom King
+8471389 1.81 Giga-Tech Wolf
+22910685 1.92 Green Phantom King
 52550973 1.62 Pharaoh's Servant
 89959682 1.62 Pharaonic Protector
 13250922 1.62 Anteatereatingant
 95166228 1.62 Grasschopper
 82482194 1.62 Millennium Scorpion
 65878864 1.62 Nobleman-Eater Bug
-7572887 1.62 D.D. Warrior Lady
-40826495 1.62 Dissolverock
+7572887 1.66 D.D. Warrior Lady
+40826495 1.37 Dissolverock
 95362816 1.62 Elemental HERO Lady Heat
 55586621 1.62 Fortune Lady Dark
 82971335 1.62 Fortune Lady Earth
@@ -1545,7 +1545,7 @@
 99690140 1.62 Gravekeeper's Vassal
 759393 1.62 Hiita the Fire Charmer
 41855169 1.62 Jowgen the Spiritualist
-95503687 1.62 Lumina, Lightsworn Summoner
+95503687 2.03 Lumina, Lightsworn Summoner
 33455338 1.62 Maniacal Servant
 1347977 1.62 Mysterious Guard
 49826746 1.62 Night Wing Sorceress
@@ -1565,7 +1565,7 @@
 79703905 1.61 Cloudian - Altus
 43318266 1.61 Cloudian - Cirrostratus
 83269557 1.61 Dark Valkyria
-36733451 1.61 Dimensional Alchemist
+36733451 1.93 Dimensional Alchemist
 57062206 1.61 Doitsu
 97623219 1.61 Element Valkyrie
 85399281 1.61 Harvest Angel of Wisdom
@@ -1590,17 +1590,17 @@
 15090429 1.61 Whirlwind Prodigy
 12171659 1.61 Zeradias, Herald of Heaven
 16268841 1.61 Zolga
-20277860 1.61 Armored Zombie
-5818798 1.61 Gazelle the King of Mythical Beasts
-46821314 1.61 Humanoid Slime
-14037717 1.61 Spirit of the Books
+20277860 1.94 Armored Zombie
+5818798 1.67 Gazelle the King of Mythical Beasts
+46821314 1.71 Humanoid Slime
+14037717 1.94 Spirit of the Books
 84451804 1.60 Des Frog
-2863439 1.60 Fiend Reflection #2
+2863439 1.51 Fiend Reflection #2
 40937767 1.60 Grave Ohja
 10809984 1.60 Great Phantom Thief
 96005454 1.60 Hunter Dragon
 82458280 1.60 Magic Hole Golem
-5901497 1.60 Queen's Double
+5901497 1.83 Queen's Double
 88236094 1.60 Aswan Apparition
 79126789 1.60 Broww, Huntsman of Dark World
 83982270 1.60 Cloudian - Poison Cloud
@@ -1612,27 +1612,27 @@
 56209279 1.60 Infernity Necromancer
 80925836 1.60 Koa'ki Meiru Doom
 48700891 1.60 Memory Crusher
-16226786 1.60 Night Assailant
+16226786 1.85 Night Assailant
 52860176 1.60 Possessed Dark Soul
 15653824 1.60 Skull Knight #2
 76214441 1.59 Lifeforce Harmonizer
-52430902 1.59 Psychic Jumper
-6285791 1.59 The Wicked Worm Beast
-53375573 1.58 Dark King of the Abyss
-9156135 1.58 Apprentice Magician
+52430902 1.68 Psychic Jumper
+6285791 1.77 The Wicked Worm Beast
+53375573 1.66 Dark King of the Abyss
+9156135 1.77 Apprentice Magician
 40048324 1.58 Arcane Apprentice
 62154416 1.58 Frequency Magician
-98446407 1.58 Hand of Nephthys
+98446407 1.65 Hand of Nephthys
 131182 1.58 Miracle Flipper
-36107810 1.58 Night's End Sorcerer
-45141844 1.58 Old Vindictive Magician
+36107810 1.99 Night's End Sorcerer
+45141844 1.67 Old Vindictive Magician
 55063681 1.58 Power Supplier
 27618634 1.58 The Unhappy Girl
 75946257 1.58 Witch Doctor of Chaos
 62315111 1.57 Alien Hunter
 38468214 1.57 Alien Hypno
 25920413 1.57 Alien Skull
-91070115 1.57 Alien Telepath
+91070115 1.64 Alien Telepath
 39892082 1.57 Balloon Lizard
 49003308 1.57 Gagagigo
 37869028 1.57 Hydra Viper
@@ -1646,24 +1646,24 @@
 41158734 1.57 Apocatequil
 9327502 1.57 Elemental HERO Voltic
 37829468 1.57 Rai-Jin
-37970940 1.57 Aussa the Earth Charmer
-43500484 1.57 Darkworld Thorns
+37970940 2.15 Aussa the Earth Charmer
+43500484 1.75 Darkworld Thorns
 36021814 1.56 King of the Skull Servants
 40348946 1.55 Hyper Synchron
 52624755 1.55 Peten the Dark Clown
-33420078 1.55 Plaguespreader Zombie
-20932152 1.55 Quickdraw Synchron
-28003512 1.55 The Judgement Hand
+33420078 1.26 Plaguespreader Zombie
+20932152 1.79 Quickdraw Synchron
+28003512 1.68 The Judgement Hand
 15270885 1.55 Toon Goblin Attack Force
 33184167 1.55 Tribe-Infecting Virus
-32539892 1.54 Minar
-65570596 1.54 Red Archery Girl
-82099401 1.54 Crystal Seer
+32539892 1.76 Minar
+65570596 1.43 Red Archery Girl
+82099401 1.78 Crystal Seer
 72992744 1.54 Jester Lord
 34206604 1.54 Magical Scientist
 73837870 1.54 Sunny Pixie
-51275027 1.53 The Unhappy Maiden
-96300057 1.53 W-Wing Catapult
+51275027 1.87 The Unhappy Maiden
+96300057 1.25 W-Wing Catapult
 94853057 1.53 Banisher of the Radiance
 58696829 1.53 Bio-Mage
 5519829 1.53 Counselor Lily
@@ -1677,17 +1677,17 @@
 53530069 1.53 Spirit of the Breeze
 64734921 1.53 The Agent of Creation - Venus
 91123920 1.53 The Agent of Force - Mars
-88819587 1.52 Baby Dragon
-28470714 1.52 Bladefly
-10202894 1.52 Skull Red Bird
-80141480 1.51 Hunter Spider
-51638941 1.51 V-Tiger Jet
-80741828 1.51 Witch's Apprentice
-95956346 1.49 Shining Angel
-61528025 1.48 Banisher of the Light
-90020065 1.48 Jigen Bakudan
+88819587 1.20 Baby Dragon
+28470714 1.34 Bladefly
+10202894 1.44 Skull Red Bird
+80141480 1.52 Hunter Spider
+51638941 1.05 V-Tiger Jet
+80741828 1.38 Witch's Apprentice
+95956346 2.13 Shining Angel
+61528025 2.16 Banisher of the Light
+90020065 1.35 Jigen Bakudan
 76614003 1.47 Dark Tinker
-50304345 1.47 Evil HERO Infernal Prodigy
+50304345 1.65 Evil HERO Infernal Prodigy
 51232472 1.47 Gren, Tactician of Dark World
 25847467 1.47 Kahkki, Guerilla of Dark World
 42647539 1.47 Ryu-Kishin Clown
@@ -1695,12 +1695,12 @@
 4920010 1.47 Souls of the Forgotten
 58551308 1.47 Spear Cretin
 73219648 1.47 Vilepawn Archfiend
-78658564 1.47 Goblin Attack Force
-59575539 1.47 Krebons
+78658564 1.58 Goblin Attack Force
+59575539 1.69 Krebons
 51085303 1.46 Elemental HERO Poison Rose
 45500495 1.46 Queen of Thorns
 41160533 1.46 Rose Tentacles
-81863068 1.46 Hiro's Shadow Scout
+81863068 1.80 Hiro's Shadow Scout
 21362970 1.45 Beast Striker
 78613627 1.45 Des Kangaroo
 31247589 1.45 Gladiator Beast Dimacari
@@ -1713,14 +1713,14 @@
 95443805 1.44 Mist Valley Shaman
 41382147 1.44 Rallis the Star Bird
 66436257 1.44 Volcanic Counter
-41218256 1.44 Claw Reacher
-76775123 1.44 Patrol Robo
-40133511 1.43 Bazoo the Soul-Eater
-49375719 1.43 Cyber Tutu
-52584282 1.42 Hercules Beetle
-77044671 1.42 Pyramid Turtle
-85309439 1.42 Ray & Temperature
-90357090 1.42 Silver Fang
+41218256 2.96 Claw Reacher
+76775123 1.15 Patrol Robo
+40133511 1.28 Bazoo the Soul-Eater
+49375719 1.74 Cyber Tutu
+52584282 1.35 Hercules Beetle
+77044671 1.68 Pyramid Turtle
+85309439 1.43 Ray & Temperature
+90357090 1.56 Silver Fang
 24725825 1.40 Electric Virus
 27671321 1.40 Lightning Conger
 69448290 1.40 Mist Valley Thunderbird
@@ -1728,27 +1728,27 @@
 85936485 1.40 United Resistance
 10979723 1.40 Amazoness Tiger
 36042004 1.40 Babycerasaurus
-72714392 1.40 Blackwing - Vayu the Emblem of Honor
+72714392 1.13 Blackwing - Vayu the Emblem of Honor
 83602069 1.40 Comrade Swordsman of Landstar
 95600067 1.40 Crystal Beast Topaz Tiger
 38247752 1.40 Dark-Eyes Illusionist
 46508640 1.40 Dweller in the Depths
-55875323 1.40 Electric Lizard
+55875323 1.32 Electric Lizard
 20586572 1.40 Exploder Dragon
 31764353 1.40 Familiar-Possessed - Wynn
 68226653 1.40 Flamvell Dragnov
 21615956 1.40 Flamvell Guard
 34471458 1.40 Fortune Lady Light
 30915572 1.40 Gallis the Star Beast
-97017120 1.40 Giant Rat
+97017120 1.48 Giant Rat
 29618570 1.40 Gray Wing
 25171661 1.40 Infernity Dwarf
 8487449 1.40 Jester Confit
 97385276 1.40 Level Warrior
 36750412 1.40 Magna Drago
 21159309 1.40 Majestic Dragon
-34442949 1.40 Mechanical Snail
-21817254 1.40 Mega Thunderball
+34442949 1.48 Mechanical Snail
+21817254 1.01 Mega Thunderball
 63259351 1.40 Miracle Jurassic Egg
 43237273 1.40 Neo-Spacian Dark Panther
 35429292 1.40 Pixie Knight
@@ -1759,9 +1759,9 @@
 15734813 1.40 Soul Tiger
 68543408 1.40 Stardust Xiaolong
 32269855 1.40 The All-Seeing White Tiger
-60806437 1.40 UFO Turtle
+60806437 1.08 UFO Turtle
 77330185 1.40 XX-Saber Garsem
-71280811 1.40 Yaranzo
+71280811 1.22 Yaranzo
 47693640 1.40 Zombie Tiger
 13026402 1.39 A-Team: Trap Disposal Unit
 31557782 1.39 Ancient Gear
@@ -1773,21 +1773,21 @@
 84550200 1.39 Sonic Jammer
 6142213 1.39 Turbo Rocket
 11743119 1.39 Union Rider
-85215458 1.39 Blackwing - Kalut the Moon Shadow
-91133740 1.39 Snowman Eater
+85215458 1.31 Blackwing - Kalut the Moon Shadow
+91133740 1.46 Snowman Eater
 65984457 1.38 Gladiator Beast Torax
 45045866 1.38 Ocean's Keeper
 83239739 1.38 Oyster Meister
-26376390 1.38 Copycat
-40200834 1.38 Sleeping Lion
+26376390 1.65 Copycat
+40200834 1.50 Sleeping Lion
 62892347 1.37 Arcana Force 0 - The Fool
 12398280 1.37 Freya, Spirit of Victory
 11678191 1.37 Protective Soul Ailin
-26701483 1.37 Card Ejector
-33413638 1.37 Cockroach Knight
-3773196 1.37 D.D. Scout Plane
-61831093 1.37 Greenkappa
-2986553 1.37 Twilight Rose Knight
+26701483 1.43 Card Ejector
+33413638 1.59 Cockroach Knight
+3773196 0.97 D.D. Scout Plane
+61831093 1.94 Greenkappa
+2986553 1.68 Twilight Rose Knight
 99532708 1.37 Alien Mars
 75109441 1.37 Cobraman Sakuzy
 3493978 1.37 Don Turtle
@@ -1796,7 +1796,7 @@
 43426903 1.37 Reptilianne Gorgon
 73899015 1.37 Venom Snake
 15658249 1.37 Worm Barses
-41762634 1.36 Giant Flea
+41762634 1.06 Giant Flea
 1434352 1.36 Chaos Necromancer
 50732780 1.36 Stygian Security
 78552773 1.36 Supay
@@ -1808,13 +1808,13 @@
 54520292 1.35 Koa'ki Meiru Ice
 43797906 1.35 Warrior of Atlantis
 29380133 1.35 Yado Karu
-89091579 1.34 Basic Insect
-9159938 1.34 Dark Gray
-29948642 1.34 Dig Beak
+89091579 1.21 Basic Insect
+9159938 1.22 Dark Gray
+29948642 1.27 Dig Beak
 2830619 1.34 Flame Viper
-93553943 1.34 Man Eater
-33178416 1.33 Misairuzame
-33734439 1.33 Three-Legged Zombies
+93553943 1.43 Man Eater
+33178416 1.64 Misairuzame
+33734439 1.91 Three-Legged Zombies
 75081613 1.33 Aztekipede, the Worm Warrior
 16984449 1.33 Blazewing Butterfly
 77252217 1.33 Chainsaw Insect
@@ -1828,59 +1828,59 @@
 16587243 1.33 Neo Bug
 15939448 1.33 Shield Worm
 80637190 1.33 Spyder Spider
-41396436 1.32 Blue-Winged Crown
-2009101 1.30 Blackwing - Gale the Whirlwind
-56283725 1.30 Kumootoko
-93108297 1.30 Liquid Beast
-15507080 1.30 Sectarian of Secrets
+41396436 1.30 Blue-Winged Crown
+2009101 1.19 Blackwing - Gale the Whirlwind
+56283725 1.42 Kumootoko
+93108297 1.38 Liquid Beast
+15507080 1.74 Sectarian of Secrets
 48115278 1.30 Spielmarke zu Blockman
 24874631 1.30 Spielmarke zu Fiend's Sanctuary
-81383947 1.30 White Magician Pikeru
-14851496 1.29 Jellyfish
-30860696 1.29 Rocket Warrior
-70797118 1.29 Thunder Nyan Nyan
-42883273 1.29 Wodan the Resident of the Forest
-65458948 1.28 Toon Mermaid
+81383947 1.31 White Magician Pikeru
+14851496 1.10 Jellyfish
+30860696 1.32 Rocket Warrior
+70797118 1.42 Thunder Nyan Nyan
+42883273 1.37 Wodan the Resident of the Forest
+65458948 1.15 Toon Mermaid
 9109991 1.28 Blackwing - Fane the Steel Chain
 12883044 1.28 Flame Dancer
 34100324 1.28 Harpie Girl
 12143771 1.28 People Running About
 69750546 1.28 Volcanic Scattershot
-88733579 1.27 Drill Bug
-95952802 1.27 Flower Wolf
-29692206 1.26 Twin Long Rods #2
+88733579 1.28 Drill Bug
+95952802 1.19 Flower Wolf
+29692206 1.34 Twin Long Rods #2
 51196174 1.25 The Calculator
-11324436 1.25 Electric Snake
-2792265 1.25 Servant of Catabolism
-17720747 1.25 Witch of the Black Rose
-68401546 1.24 Fairy's Gift
-7892180 1.23 Psychic Kappa
-3573512 1.23 Swordsman of Landstar
-45042329 1.23 Tripwire Beast
-71407486 1.22 Fireyarou
-92720564 1.22 Morphtronic Boomboxen
-59383041 1.22 Toon Alligator
+11324436 1.38 Electric Snake
+2792265 1.35 Servant of Catabolism
+17720747 1.42 Witch of the Black Rose
+68401546 1.37 Fairy's Gift
+7892180 1.58 Psychic Kappa
+3573512 1.29 Swordsman of Landstar
+45042329 1.21 Tripwire Beast
+71407486 1.83 Fireyarou
+92720564 1.37 Morphtronic Boomboxen
+59383041 1.10 Toon Alligator
 86988864 1.21 3-Hump Lacooda
 48148828 1.21 D.D. Crazy Beast
-15475415 1.20 Alien Dog
-62437709 1.20 Alien Grey
+15475415 1.38 Alien Dog
+62437709 1.37 Alien Grey
 980973 1.20 Armed Dragon LV3
-99261403 1.20 Dark Rabbit
+99261403 1.46 Dark Rabbit
 13409151 1.20 Desertapir
 99050989 1.20 Drillago
 13532663 1.20 Dummy Golem
-16825874 1.20 Eccentric Boy
+16825874 1.57 Eccentric Boy
 89731911 1.20 Familiar Knight
 218704 1.20 Fenrir
-23297235 1.20 Flamvell Firedog
-77491079 1.20 Gale Lizard
+23297235 1.35 Flamvell Firedog
+77491079 1.10 Gale Lizard
 425934 1.20 Goblin of Greed
 9817927 1.20 Gyaku-Gire Panda
 28357177 1.20 Hade-Hane
 93107608 1.20 Howling Insect
 7264861 1.20 Infernity Beast
 74823665 1.20 Inferno
-82642348 1.20 Kryuel
+82642348 2.91 Kryuel
 90790253 1.20 Little-Winguard
 40391316 1.20 Ojama Knight
 82065276 1.20 Oscillo Hero
@@ -1894,17 +1894,17 @@
 55013285 1.20 Troop Dragon
 67934141 1.20 Ultimate Baseball Kid
 34088136 1.20 Ultimate Insect LV3
-76459806 1.20 Volcanic Rocket
+76459806 1.21 Volcanic Rocket
 5763020 1.20 Weeping Idol
 98585345 1.20 Winged Kuriboh LV10
-90508760 1.20 X-Saber Airbellum
+90508760 1.71 X-Saber Airbellum
 76573247 1.19 Alien Infiltrator
 42303365 1.19 Reptilianne Viper
-30243636 1.19 Hungry Burger
-86569121 1.19 Melchid the Four-Face Beast
-30451366 1.19 Mystical Sheep #1
-83464209 1.19 Mystical Sheep #2
-37313348 1.19 Turtle Tiger
+30243636 1.00 Hungry Burger
+86569121 1.10 Melchid the Four-Face Beast
+30451366 1.15 Mystical Sheep #1
+83464209 1.15 Mystical Sheep #2
+37313348 1.36 Turtle Tiger
 98456117 1.19 Boneheimer
 68215963 1.19 Crystal Beast Emerald Tortoise
 17559367 1.19 Deep Diver
@@ -1916,7 +1916,7 @@
 3918345 1.19 Magical Reflect Slime
 71466592 1.19 Maryokutai
 7736719 1.19 Vortex Trooper
-60161788 1.18 Blizzed, Defender of the Ice Barrier
+60161788 0.92 Blizzed, Defender of the Ice Barrier
 70054514 1.18 Darksea Float
 34659866 1.18 Darksea Rescue
 54497620 1.18 Gadget Driver
@@ -1924,18 +1924,18 @@
 75198893 1.18 Scanner
 92676637 1.18 Tuningware
 60187739 1.18 Turbo Booster
-59053232 1.18 Turu-Purun
+59053232 1.34 Turu-Purun
 57308711 1.18 Unicycular
-60694662 1.17 Skelengel
-58861941 1.16 Ooguchi
-54652250 1.15 Man-Eater Bug
-86498013 1.14 D.D. Trainer
-55998462 1.14 Metal Fish
+60694662 1.45 Skelengel
+58861941 0.89 Ooguchi
+54652250 1.06 Man-Eater Bug
+86498013 0.86 D.D. Trainer
+55998462 1.22 Metal Fish
 13179332 1.13 Charcoal Inpachi
-42431843 1.11 Ancient Brain
+42431843 1.51 Ancient Brain
 49771608 1.10 Absorbing Kid from the Sky
 35215622 1.10 Blindly Loyal Goblin
-31615285 1.10 Cactus Bouncer
+31615285 1.18 Cactus Bouncer
 42541548 1.10 Coach Goblin
 2326738 1.10 Des Lacooda
 30492798 1.10 Djinn Disserere of Rituals
@@ -1969,16 +1969,16 @@
 87514539 1.09 Marionette Mite
 89621922 1.09 Neo-Spacian Flare Scarab
 16751086 1.09 Warm Worm
-42737833 1.09 XX-Saber Emmersblade
+42737833 1.33 XX-Saber Emmersblade
 74440055 1.09 Cactus Fighter
 62543393 1.09 Lekunga
 40320754 1.09 Lord Poison
 13857930 1.09 Neo-Spacian Twinkle Moss
 91559748 1.09 Prickle Fairy
 46571052 1.09 Vampiric Orchis
-22171591 1.07 Doctor Cranium
-93900406 1.05 Mushroom Man #2
-5257687 1.04 Jowls of Dark Demise
+22171591 0.93 Doctor Cranium
+93900406 1.04 Mushroom Man #2
+5257687 1.14 Jowls of Dark Demise
 95614612 1.04 Cannonball Spear Shellfish
 58012107 1.03 Alien Psychic
 53776525 1.03 Gigobyte
@@ -1988,36 +1988,36 @@
 88650530 1.03 Worm Apocalypse
 87685879 1.01 Sea Koala
 64160836 1.00 Alien Kid
-6297941 1.00 Burglar
+6297941 1.04 Burglar
 32933942 1.00 Crystal Beast Amethyst Cat
-90925163 1.00 Dancing Fairy
+90925163 0.98 Dancing Fairy
 33695750 1.00 Des Mosquito
 53693416 1.00 Eagle Eye
-41392891 1.00 Feral Imp
+41392891 1.20 Feral Imp
 22873798 1.00 Hyena
-7019529 1.00 Insect Soldiers of the Sky
+7019529 1.57 Insect Soldiers of the Sky
 50074522 1.00 Magnetic Mosquito
 76321376 1.00 Mine Golem
 13803864 1.00 Mokey Mokey King
-14181608 1.00 Mushroom Man
-90963488 1.00 Nemuriko
-7805359 1.00 Niwatori
+14181608 0.92 Mushroom Man
+90963488 1.24 Nemuriko
+7805359 0.68 Niwatori
 57617178 1.00 Sonic Bird
-82693042 1.00 Sphere of Chaos
+82693042 1.03 Sphere of Chaos
 12965762 1.00 Spielmarke zu Des Dendle
 12958920 1.00 Spielmarke zu Phantom Skyblaster
 16946850 1.00 Spielmarke zu Synthetic Seraphim
-13599884 1.00 Steel Scorpion
-28725004 1.00 Tainted Wisdom
-15510988 1.00 Thunder Kid
-69572024 1.00 Tongyo
-72053645 1.00 Weather Report
-22835145 0.98 Blackwing - Blizzard the Far North
-7089711 0.98 Hane-Hane
+13599884 1.02 Steel Scorpion
+28725004 1.02 Tainted Wisdom
+15510988 1.04 Thunder Kid
+69572024 1.38 Tongyo
+72053645 1.16 Weather Report
+22835145 0.67 Blackwing - Blizzard the Far North
+7089711 0.69 Hane-Hane
 13314457 0.96 Deepsea Macrotrema
 93369354 0.96 Fishborg Blaster
-85087012 0.95 Card Trooper
-96782886 0.95 Mind Master
+85087012 0.83 Card Trooper
+96782886 0.86 Mind Master
 65064143 0.94 Anti-Aircraft Flower
 62107981 0.94 Elemental HERO Knospe
 41249545 0.94 Grass Phantom
@@ -2032,38 +2032,38 @@
 20663556 0.91 Substitoad
 10456559 0.91 T.A.D.P.O.L.E.
 487395 0.91 Water Spirit
-652362 0.90 Alien Ammonite
-29071332 0.90 Armory Arm
-19665973 0.90 Battle Fader
-84990171 0.90 Bean Soldier
-32452818 0.90 Beaver Warrior
+652362 1.18 Alien Ammonite
+29071332 0.91 Armory Arm
+19665973 0.98 Battle Fader
+84990171 1.24 Bean Soldier
+32452818 1.03 Beaver Warrior
 46710683 0.90 Blackwing - Mistral the Silver Shield
-26302522 0.90 Blast Sphere
+26302522 0.93 Blast Sphere
 6104968 0.90 Bubonic Vermin
 52571838 0.90 Creeping Doom Manta
 1102515 0.90 Dark Mimic LV3
 61587183 0.90 Dark Scorpion - Chick the Yellow
-96967123 0.90 Dharma Cannon
+96967123 0.85 Dharma Cannon
 46128076 0.90 Ebon Magician Curran
-1641882 0.90 Fusionist
-84285623 0.90 Haniwa
-68658728 0.90 Little Chimera
-48686504 0.90 Lonefire Blossom
-78349103 0.90 Machina Peacekeeper
+1641882 0.99 Fusionist
+84285623 0.87 Haniwa
+68658728 0.83 Little Chimera
+48686504 0.97 Lonefire Blossom
+78349103 0.69 Machina Peacekeeper
 2694423 0.90 Medusa Worm
-36121917 0.90 Monster Egg
-80344569 0.90 Neo-Spacian Grand Mole
-36039163 0.90 Penguin Knight
+36121917 0.82 Monster Egg
+80344569 0.73 Neo-Spacian Grand Mole
+36039163 0.96 Penguin Knight
 58453942 0.90 Psychic Snail
 53890795 0.90 Rocket Jumper
-21502796 0.90 Ryko, Lightsworn Hunter
+21502796 0.81 Ryko, Lightsworn Hunter
 46173680 0.90 Spielmarke zu Fires of Doomsday
 46173681 0.90 Spielmarke zu Fires of Doomsday
-8201910 0.90 Star Boy
-71068263 0.90 Stuffed Animal
-92373006 0.90 Test Tiger
+8201910 1.05 Star Boy
+71068263 0.92 Stuffed Animal
+92373006 0.86 Test Tiger
 71625222 0.90 Time Wizard
-86100785 0.90 Zone Eater
+86100785 0.88 Zone Eater
 14261867 0.89 8-Claws Scorpion
 57409948 0.89 Bombardment Beetle
 16241441 0.89 Chrysalis Larva
@@ -2072,8 +2072,8 @@
 14472500 0.89 Gokipon
 54248491 0.89 Relinquished Spider
 18235577 0.89 Silent Strider
-70138455 0.86 Blast Juggler
-65622692 0.86 Y-Dragon Head
+70138455 1.27 Blast Juggler
+65622692 0.87 Y-Dragon Head
 29246354 0.81 Chrysalis Pinny
 50164989 0.81 Dark Verger
 8687195 0.81 Dreamsprite
@@ -2082,10 +2082,10 @@
 31440542 0.81 Rafflesia Seduction
 30069398 0.81 Wall of Ivy
 36378213 0.80 Ambulanceroid
-75889523 0.80 Archfiend Marmot of Nefariousness
-17535588 0.80 Armored Starfish
+75889523 0.66 Archfiend Marmot of Nefariousness
+17535588 0.43 Armored Starfish
 16768387 0.80 Big Eye
-52090844 0.80 Bowganian
+52090844 0.47 Bowganian
 26293219 0.80 Burning Skull Head
 17363041 0.80 Chrysalis Chicky
 42682609 0.80 Chrysalis Dolphin
@@ -2096,12 +2096,12 @@
 25034083 0.80 Decoyroid
 9637706 0.80 Des Wombat
 88753985 0.80 Fox Fire
-95178994 0.80 Giant Germ
-63977008 0.80 Junk Synchron
+95178994 0.67 Giant Germ
+63977008 0.78 Junk Synchron
 99171160 0.80 Kozaky
 7802006 0.80 Magical Plant Mandragola
 87350908 0.80 Masked Chopper
-7489323 0.80 Milus Radiant
+7489323 0.74 Milus Radiant
 48381268 0.80 Morphtronic Boarden
 28124263 0.80 Morphtronic Cameran
 91607976 0.80 Morphtronic Clocken
@@ -2113,13 +2113,13 @@
 10591919 0.80 Morphtronic Scopen
 75775867 0.80 Morphtronic Slingen
 84592800 0.80 Morphtronic Videon
-70307656 0.80 Mucus Yolk
-46657337 0.80 Muka Muka
+70307656 0.50 Mucus Yolk
+46657337 0.61 Muka Muka
 34334692 0.80 Ritual Raven
 28859794 0.80 Shield Wing
-8131171 0.80 Sinister Serpent
+8131171 1.08 Sinister Serpent
 86652646 0.80 Skull Dog Marron
-68638985 0.80 Slime Toad
+68638985 0.67 Slime Toad
 84696266 0.80 Sonic Duck
 82556059 0.80 Spielmarke zu Fiendish Engine Omega
 82324106 0.80 Spielmarke zu Limit Impulse
@@ -2127,22 +2127,22 @@
 56052205 0.80 Unifrog
 93730409 0.80 Whirlwind Weasel
 33776734 0.80 Winged Kuriboh LV9
-75356564 0.77 Petit Dragon
-93920745 0.75 Penguin Soldier
+75356564 0.50 Petit Dragon
+93920745 0.62 Penguin Soldier
 81759748 0.73 Dark Spider
 49441499 0.73 Ultimate Insect LV1
-36262024 0.70 Black Dragon's Chick
-88671720 0.70 Black Salvo
-34124316 0.70 Cyber Jar
-97021916 0.70 Dark Resonator
-67629977 0.70 Hoshiningen
-28933734 0.70 Mask of Darkness
-76211194 0.70 Meda Bat
-33508719 0.70 Morphing Jar
-79106360 0.70 Morphing Jar #2
-83011278 0.70 Mystic Tomato
-549481 0.70 Prevent Rat
-44125452 0.70 Rose Fairy
+36262024 0.57 Black Dragon's Chick
+88671720 0.58 Black Salvo
+34124316 1.08 Cyber Jar
+97021916 0.50 Dark Resonator
+67629977 0.51 Hoshiningen
+28933734 0.72 Mask of Darkness
+76211194 1.42 Meda Bat
+33508719 0.38 Morphing Jar
+79106360 0.37 Morphing Jar #2
+83011278 0.47 Mystic Tomato
+549481 0.40 Prevent Rat
+44125452 1.16 Rose Fairy
 66457407 0.70 Copy Plant
 18489208 0.70 Cursed Fig
 85431040 0.70 Evil Thorn
@@ -2150,12 +2150,12 @@
 99284890 0.65 Avatar of The Pot
 49522489 0.65 Beelze Frog
 13316346 0.65 Boot-Up Soldier - Dread Dynamo
-84824601 0.65 Botanical Girl
+84824601 1.47 Botanical Girl
 8508055 0.65 Chu-Ske the Mouse Fighter
 86801871 0.65 Cobra Jar
 3370104 0.65 Cyber Phoenix
 81985784 0.65 Des Feral Imp
-69579761 0.65 Des Koala
+69579761 1.01 Des Koala
 3549275 0.65 Dice Jar
 73414375 0.65 Dimension Jar
 56286179 0.65 Drill Synchron
@@ -2169,7 +2169,7 @@
 93542102 0.65 Morphtronic Celfon
 81306586 0.65 Nightmare Penguin
 96182448 0.65 Nitro Synchron
-42941100 0.65 Ojama Yellow
+42941100 1.43 Ojama Yellow
 56840658 0.65 Poison Draw Frog
 86445415 0.65 Red Gadget
 36472900 0.65 Sonic Chick
@@ -2179,9 +2179,9 @@
 9126351 0.65 Swap Frog
 67270095 0.65 Turbo Synchron
 56387350 0.65 Vampire Baby
-33365932 0.65 Volcanic Shell
+33365932 0.75 Volcanic Shell
 13839120 0.65 Yellow Gadget
-95174353 0.60 Ameba
+95174353 0.31 Ameba
 23927567 0.60 An Owl of Luck
 63142001 0.60 Batteryman AA
 19733961 0.60 Batteryman C
@@ -2189,25 +2189,25 @@
 55401221 0.60 Batteryman D
 56839613 0.60 Batteryman Micro-Cell
 67049542 0.60 Dark Bat
-15367030 0.60 Gokibore
+15367030 0.74 Gokibore
 77084837 0.60 Inaba White Rabbit
-12472242 0.60 Leghul
-79335209 0.60 Ojama Black
+12472242 0.67 Leghul
+79335209 0.74 Ojama Black
 64627453 0.60 Ojama Blue
-12482652 0.60 Ojama Green
+12482652 0.76 Ojama Green
 37132349 0.60 Ojama Red
-21347810 0.60 Rainbow Flower
-73915052 0.60 Sheep Token
+21347810 0.81 Rainbow Flower
+73915052 0.54 Sheep Token
 56597273 0.60 Spielmarke zu Cloudian - Sheep Cloud
 35514097 0.60 Spielmarke zu Lord British Space Fighter
-73915053 0.60 Spielmarke zu Scapegoat
-73915054 0.60 Spielmarke zu Scapegoat
-73915055 0.60 Spielmarke zu Scapegoat
+73915053 0.54 Spielmarke zu Scapegoat
+73915054 0.54 Spielmarke zu Scapegoat
+73915055 0.54 Spielmarke zu Scapegoat
 3030892 0.60 Test Ape
 79814787 0.60 The White Stone of Legend
 33112041 0.60 Volcanic Rat
-27324313 0.60 Wattkid
-6979239 0.60 Woodland Sprite
+27324313 0.72 Wattkid
+6979239 0.64 Woodland Sprite
 83994646 0.50 4-Starred Ladybug of Doom
 1474910 0.50 Bee List Soldier
 50122883 0.50 Bite Shoes
@@ -2217,34 +2217,34 @@
 82340057 0.50 Ceremonial Token
 42239546 0.50 Chrysalis Mole
 43751755 0.50 Chrysalis Pantail
-2980764 0.50 Consecrated Light
-24508238 0.50 D.D. Crow
-15341821 0.50 Dandylion
+2980764 0.41 Consecrated Light
+24508238 0.67 D.D. Crow
+15341821 0.55 Dandylion
 74713516 0.50 Dark Mimic LV1
-53293545 0.50 Firegrass
+53293545 0.63 Firegrass
 11662742 0.50 Gellenduo
 87102774 0.50 Golden Ladybug
 29216198 0.50 Gravitic Orb
-95744531 0.50 Griggle
+95744531 0.47 Griggle
 21074344 0.50 Herald of Green Light
 17266660 0.50 Herald of Orange Light
 94689635 0.50 Herald of Purple Light
-96851799 0.50 Hinotama Soul
-32362575 0.50 Magical Merchant
+96851799 0.40 Hinotama Soul
+32362575 0.70 Magical Merchant
 31305911 0.50 Marshmallon
 94878265 0.50 Moja
 39552864 0.50 Mystical Shine Ball
 11021521 0.50 Neko Mane King
 22567609 0.50 Nimble Momonga
 45620686 0.50 Noisy Gnat
-71519605 0.50 Oshaleon
+71519605 0.35 Oshaleon
 11548522 0.50 Outstanding Dog Marron
 56605802 0.50 Phantom Cricket
 26185991 0.50 Pinch Hopper
-23571046 0.50 Quillbolt Hedgehog
+23571046 0.42 Quillbolt Hedgehog
 38815069 0.50 Rinyan, Lightsworn Rogue
-26202165 0.50 Sangan
-82085619 0.50 Shining Friendship
+26202165 0.52 Sangan
+82085619 0.35 Shining Friendship
 64306248 0.50 Skull-Mark Ladybug
 28062326 0.50 Spielmarke zu Bamboo Scrap
 71645243 0.50 Spielmarke zu Black Garden
@@ -2274,30 +2274,30 @@
 5220687 0.50 Super-Nimble Mega Hamster
 87774234 0.50 Watapon
 98024118 0.50 White Potan
-17238333 0.50 Wretched Ghost of the Attic
+17238333 0.42 Wretched Ghost of the Attic
 24140059 0.45 A Cat of Ill Omen
 58268433 0.45 Blade Rabbit
 96501677 0.45 Catnipped Kitty
 50412166 0.45 Charm of Shabti
 8634636 0.45 Dark Cat with White Tail
-58192742 0.45 Petit Moth
+58192742 0.20 Petit Moth
 50823978 0.45 Piranha Army
 71759912 0.45 Tree Otter
-99030164 0.40 Happy Lover
-27288416 0.40 Mokey Mokey
-98049915 0.40 Mystic Lamp
-27911549 0.40 Parasite Paracide
-38142739 0.40 Petit Angel
-14878871 0.40 Rescue Cat
-15383415 0.40 Swarm of Scarabs
-57116033 0.40 Winged Kuriboh
+99030164 0.38 Happy Lover
+27288416 0.71 Mokey Mokey
+98049915 0.32 Mystic Lamp
+27911549 1.31 Parasite Paracide
+38142739 0.28 Petit Angel
+14878871 0.35 Rescue Cat
+15383415 0.22 Swarm of Scarabs
+57116033 0.23 Winged Kuriboh
 87340664 0.35 Atomic Firefly
 32710364 0.35 Crystal Beast Ruby Carbuncle
 44341034 0.35 Dark Bug
 20450925 0.35 Hanewata
 45452224 0.35 Kinka-byo
 4266839 0.35 Kiseitai
-40640057 0.35 Kuriboh
+40640057 0.33 Kuriboh
 47432275 0.35 Kuribon
 57421866 0.35 Level Eater
 57844634 0.35 Nimble Musasabi
@@ -2305,4 +2305,4 @@
 94081496 0.35 Shiny Black "C"
 40867519 0.35 Silent Insect
 3078576 0.35 Yata-Garasu
-12538374 0.30 Treeborn Frog
+12538374 0.85 Treeborn Frog

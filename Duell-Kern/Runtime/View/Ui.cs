@@ -167,6 +167,8 @@ namespace Duell
         /// <summary>Not possible at the moment: the key stays in its place, but looks switched off.</summary>
         public void Dull(bool on) { SetColor(on ? Off : color); if (on) label.color = new Color(.5f, .54f, .64f); }
 
+        /// <summary>5D's: the plate that lies low before the disk, or none. Where it is, finger and ray mean its keys and never those of the disk that reaches through it.</summary>
+        public static Panel Front_;
         void Poke(int finger, Vector3 tip)
         {
             var p = root.InverseTransformPoint(tip);
@@ -194,9 +196,9 @@ namespace Duell
             var old = Aimed; Aimed = null;
             if (!Blocked && rig.Beam is Ray r)
             {
-                float best = 3; foreach (var b in All)
+                float best = 3; bool plate = Front_ != null && Front_.Hit(r) < 3; foreach (var b in All)
                 {
-                    if (b.quiet || b.dead || !b.root || !b.root.gameObject.activeInHierarchy) continue; var o = b.root.InverseTransformPoint(r.origin); var d = b.root.InverseTransformVector(r.direction); if (d.z < 1e-4f) continue;
+                    if (b.quiet || b.dead || !b.root || !b.root.gameObject.activeInHierarchy || plate && b.root.IsChildOf(Disk)) continue; var o = b.root.InverseTransformPoint(r.origin); var d = b.root.InverseTransformVector(r.direction); if (d.z < 1e-4f) continue;
                     float t = (Front - o.z) / d.z; var p = o + d * t; if (t < 0 || t > best || Mathf.Abs(p.x) > b.size.x * .5f + .002f || Mathf.Abs(p.y) > b.size.y * .5f + .002f) continue; best = t; Aimed = b; AimedAt = r.GetPoint(t);
                 }
             }
@@ -205,9 +207,11 @@ namespace Duell
         }
 
         /// <summary>Only the playing hand presses keys: while the disk is being fitted, the hand that wears it is right in front of them.</summary>
-        public static bool OneHand;
+        public static bool OneHand; /// <summary>The own disk with everything on it.</summary>
+        public static Transform Disk;
         public static void Tick(Rig rig, Transform armConsole)
         {
+            bool before = Front_ != null && rig.RightTracked && Front_.Near(rig.RightTip);
             for (int i = All.Count - 1; i >= 0; i--)
             {
                 if (i >= All.Count) continue;           // a press may rebuild the menu
@@ -217,7 +221,7 @@ namespace Duell
                 float push = Clock.Now < b.flashUntil ? .003f : 0f;
                 b.cap.localPosition = new Vector3(0, 0, push);
                 // the console sits on the left arm, so the left finger can not mean it
-                if (b.quiet || Blocked || !rig.Pokes) { b.lastZ[0] = b.lastZ[1] = 1f; continue; }
+                if (b.quiet || Blocked || !rig.Pokes || before && b.root.IsChildOf(armConsole)) { b.lastZ[0] = b.lastZ[1] = 1f; continue; }
                 if (!rig.LeftTracked || OneHand) b.lastZ[0] = 1; else if (!b.root.IsChildOf(armConsole)) b.Poke(0, rig.LeftTip);
                 if (!b.root) continue; if (rig.RightTracked) b.Poke(1, rig.RightTip); else b.lastZ[1] = 1;      // a hand that comes back behind the key has not pressed it
             }

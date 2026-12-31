@@ -195,7 +195,8 @@ namespace Duell
         public Vector3 Stand => Feet(new Pose(Cam.transform.position, Cam.transform.rotation));
 
         /// <summary>Darkens the real room behind everything: 0 = clear view, 1 = black.</summary>
-        public void Dim(float v) { if (!Cam) return; v = Mathf.Clamp(v, 0, Bright ? .1f : Darkest); Cam.backgroundColor = new Color(Shade.r * v, Shade.g * v, Shade.b * v, v); }
+        public void Dim(float v) { if (!Cam) return; v = Library.Ride ? 0 : Mathf.Clamp(v, 0, Bright ? .1f : Darkest);      // 5D's: whoever rides always sees the real way as bright as it is
+             Cam.backgroundColor = new Color(Shade.r * v, Shade.g * v, Shade.b * v, v); }
         /// <summary>The real surroundings stay visible at any time, whatever an effect asks for: people move around outdoors.</summary>
         public const float Darkest = .45f;
         /// <summary>What the room is covered with: black as a rule, red or bright at the end of a duel.</summary>

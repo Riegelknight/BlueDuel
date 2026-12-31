@@ -10,6 +10,7 @@ Shader "Duell/Glow"
         _Cut ("Bodenbild: ab hier vorn und hinten gerade zu Ende", Float) = 2
         _Solid ("Deckkraft", Range(0,1)) = .35
         _ZTest ("Tiefe (4 = verdeckt von dem, was davor steht, 8 = immer zu sehen)", Float) = 4
+        _Fore ("Gilt fuer die Tiefe hoechstens als so weit weg, siehe Schrift (0 = wie es liegt)", Float) = 0
     }
     SubShader
     {
@@ -25,11 +26,11 @@ Shader "Duell/Glow"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST, _BaseColor; float _Form, _Size, _Solid, _Cut;
+            float4 _BaseMap_ST, _BaseColor; float _Form, _Size, _Solid, _Cut, _Fore;
             CBUFFER_END
             struct A { float4 pos : POSITION; float2 uv : TEXCOORD0; float4 col : COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct V { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float4 col : COLOR; UNITY_VERTEX_OUTPUT_STEREO };
-            V Vert(A i) { V o; UNITY_SETUP_INSTANCE_ID(i); ZERO_INITIALIZE(V, o); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); o.pos = TransformObjectToHClip(i.pos.xyz); o.uv = i.uv; o.col = i.col; return o; }
+            V Vert(A i) { V o; UNITY_SETUP_INSTANCE_ID(i); ZERO_INITIALIZE(V, o); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o); o.pos = TransformObjectToHClip(i.pos.xyz); o.uv = i.uv; o.col = i.col; if (_Fore > 0) { float3 v = TransformWorldToView(TransformObjectToWorld(i.pos.xyz)); if (v.z < -.1) { float4 n = TransformWViewToHClip(v * min(1, _Fore / length(v))); o.pos.z = n.z / n.w * o.pos.w; } } return o; }
             half4 Frag(V i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);

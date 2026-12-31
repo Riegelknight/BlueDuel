@@ -69,10 +69,11 @@ namespace Duell
         static int TokenId(CardDef d, int uid) { unchecked { int h = 17; foreach (char x in d.name) h = h * 31 + x; h = h * 31 + d.atk; h = h * 31 + d.def; h = h * 31 + d.by; return -1 - ((h & 0x3ffffff) * 12 + uid % 12); } }
         bool Visible(CardInst c, int v)
         {
-            if (c.OnField) return c.faceUp || c.ctrl == v;
-            switch (c.loc) { case Loc.Hand: return c.owner == v || Shown(c, v); case Loc.Grave: return true; case Loc.Banish: return c.faceUp || c.owner == v || Shown(c, v); case Loc.Extra: return c.owner == v; default: return false; }
+            if (c.OnField) return duel.Known(c, v);      // face-down, but both know what lies there: turned down before everybody's eyes, shown, set out of the graveyard. Mixed face-down (Magical Hats) nobody knows it any more
+            switch (c.loc) { case Loc.Hand: return duel.Known(c, v);      // added to the hand before everybody's eyes, or played with an open hand
+                 case Loc.Grave: return true; case Loc.Banish: return c.faceUp || c.owner == v || Shown(c, v); case Loc.Extra: return c.owner == v; default: return false; }
         }
-        bool Shown(CardInst c, int v) => seen[v].TryGetValue(c.uid, out int s) && s == c.stamp;
+        bool Shown(CardInst c, int v) => (c.loc != Loc.Hand || duel.Known(c, v)) && seen[v].TryGetValue(c.uid, out int s) && s == c.stamp;
         Frame State(int v, bool full)
         {
             var d = duel; var f = new Frame { full = full, turn = d.turn, active = d.active, phase = d.phase }; f.lp[0] = d.P[0].lp; f.lp[1] = d.P[1].lp; if (full) { known[v].Clear(); tokensSent[v].Clear(); }

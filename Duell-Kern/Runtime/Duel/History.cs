@@ -37,7 +37,7 @@ namespace Duell
                 case NoteKind.Counter: s = f.text == "turn" ? Txt.Of("log.turns", a, f.n) : Txt.Of("log.counter", a, (f.n > 0 ? "+" : "") + f.n); break;
                 case NoteKind.Damage: case NoteKind.Pay: if (f.n > 0) { s = Txt.Of(f.kind == NoteKind.Pay ? "log.pay" : "log.damage", f.n, f.lp[f.player]); id = 0; } break; case NoteKind.Heal: s = Txt.Of("log.heal", f.n, f.lp[f.player]); id = 0; break;
                 case NoteKind.Target: if (f.b >= 0) { s = Txt.Of("log.target", a, b); id = f.bId != 0 ? f.bId : id; } break; case NoteKind.Equip: s = Txt.Of("log.equip", a, b); break; case NoteKind.Control: s = Txt.Of("log.control", a); break;
-                case NoteKind.Coin: s = Txt.Of("log.coin", Txt.Of(f.n > 0 ? "heads" : "tails")); break; case NoteKind.Die: s = Txt.Of("log.die", f.n); break; case NoteKind.Reveal: s = Txt.Of("log.reveal", a); break; case NoteKind.Shuffle: s = Txt.Of("log.shuffle"); break;
+                case NoteKind.Coin: s = Txt.Of("log.coin", Txt.Of(f.n > 0 ? "heads" : "tails")); break; case NoteKind.Die: s = Txt.Of("log.die", f.n); break; case NoteKind.Reveal: s = Txt.Of("log.reveal", a); break; case NoteKind.Shuffle: s = Txt.Of(f.text.StartsWith("set:") ? "log.mix" : "log.shuffle"); break;
                 case NoteKind.Win: s = Txt.Of(f.player > 1 ? "why.draw" : "log.win"); break;
             }
             if (s == null) return;
@@ -50,7 +50,9 @@ namespace Duell
         public string Last => lines.Count == 0 ? "" : lines[lines.Count - 1].text;
         string Say(Line l) => (l.player > 1 ? "<color=white>" : l.player == me ? "<color=#5FE3D6>" + Txt.Of("you") : "<color=#FF7A59>" + Txt.Of("foe")) + "</color>  " + l.text + (l.count > 1 ? "  x" + l.count : "");
 
-        public void Toggle(Transform eye) { if (Open) Close(); else { page = 0; Draw(); panel.Place(eye, -4, .5f, .05f); } }
+        public void Toggle(Transform eye) { if (Open) Close(); else { page = 0; Draw(); if (!Cockpit.On) panel.Place(eye, -4, .5f, .05f); Low(); } }
+        /// <summary>5D's: it lies low and comes along.</summary>
+        public void Low() { if (Cockpit.On && Open) { var s = Cockpit.Seat(panel.size); panel.At(s.position, s.rotation); } }
         public void Close() { panel?.Dispose(); panel = null; }
         public void Turn(int by) { int all = Pages; if (!Open || all < 2) return; page = Mathf.Clamp(page + by, 0, all - 1); Draw(); }
         int Pages => Mathf.Max(1, Mathf.CeilToInt(lines.Count / (float)Rows));

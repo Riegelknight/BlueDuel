@@ -119,7 +119,7 @@ namespace Duell
             for (int i = 0; i < 5; i++)
             {
                 var (id, part, skin, wide, high) = troupe[i]; var g = new Dancer { skin = Hex(skin), wide = wide * tall, shoulder = high * tall, hop = i }; l.Add(g); g.place = On(angle[i] * Mathf.Deg2Rad, r); g.t = new GameObject("Taenzer").transform; g.t.SetParent(ring, false); g.t.localScale = Vector3.zero; g.t.localRotation = Quaternion.LookRotation(-g.place);
-                if (part == null || Modelled(id)) { var d = g; Transform f = null; f = s.Figure(id, Vector3.zero, 1, x => { d.m = x; d.t.localScale = Vector3.zero; f.localScale = Vector3.one * tall / Mathf.Max(.1f, x.Height); }); f.SetParent(g.t, false); f.localPosition = Vector3.zero; f.localRotation = Quaternion.identity; }
+                if (part == null || Modelled(id)) { var d = g; Transform f = null; void Fit() { if (f && d.m) f.localScale = Vector3.one * tall / Mathf.Max(.1f, d.m.Height); } f = s.Figure(id, Vector3.zero, 1, x => { d.m = x; d.t.localScale = Vector3.zero; Fit(); }); Fit(); /* a model already in memory is there before Figure returns */ f.SetParent(g.t, false); f.localPosition = Vector3.zero; f.localRotation = Quaternion.identity; }
                 else { g.body = s.Part(part, Vector3.zero, tall, 180, null, g.t); g.left = s.Part("ojarm", V(-g.wide, g.shoulder, 0), tall * .5f, 0, g.skin, g.t); g.right = s.Part("ojarm", V(g.wide, g.shoulder, 0), tall * .5f, 0, g.skin, g.t); }
             }
             // the hands: a point between two neighbours; who has short arms of clay reaches for the real hand of the other

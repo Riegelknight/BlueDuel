@@ -185,17 +185,17 @@ namespace Duell.EditorTools
         /// <summary>Two players who only know what the messages tell them. Afterwards both must see the true table and nothing hidden.</summary>
         static void DuelOverLink(int seed, bool reconnect)
         {
-            var rnd = new System.Random(seed); Settings.Now.goat = seed % 2 == 1; var s = new DuelSetup { goat = Library.Goat, seed = seed, first = seed & 1 }; for (int p = 0; p < 2; p++) { var d = Deck.Sample(rnd.Next(Deck.Samples.Count)); s.main[p] = d.main; s.extra[p] = d.extra; } var host = new DuelHost(Library.Pool, s, false); var board = new[] { new Board(), new Board() }; host.Start(); int asks = 0, answered = 0, biggest = 0, winner = -1; List<int> way = null; int wayOf = -1, came = 0; var clock = System.Diagnostics.Stopwatch.StartNew(); bool open = true;
+            var rnd = new System.Random(seed); Settings.Now.goat = seed % 2 == 1; var s = new DuelSetup { goat = Library.Goat, seed = seed, first = seed & 1 }; for (int p = 0; p < 2; p++) { var d = Deck.Sample(rnd.Next(Deck.Samples.Count)); s.main[p] = d.main; s.extra[p] = d.extra; } var host = new DuelHost(Library.Pool, s, false); var board = new[] { new Board(), new Board() }; var fair = new[] { new HashSet<int>(), new HashSet<int>() }; host.Start(); int asks = 0, answered = 0, biggest = 0, winner = -1; List<int> way = null; int wayOf = -1, came = 0; var clock = System.Diagnostics.Stopwatch.StartNew(); bool open = true;
             while (open)
             {
                 if (host.error != null) throw new Exception("Selbsttest: Regelwerk, Startwert " + seed + ": " + host.error); if (clock.Elapsed.TotalSeconds > 60) throw new Exception($"Selbsttest: Duell {seed} haengt nach {asks} Fragen"); if (!host.outbox.TryDequeue(out var x)) { Thread.Yield(); continue; }
                 biggest = Math.Max(biggest, x.data.Length); using var r = new BinaryReader(new MemoryStream(x.data)); var m = (Msg)r.ReadByte();
-                if (m == Msg.Frame) { var f = Frame.Read(r); board[x.to].Apply(f); if (f.hasNote && f.kind == NoteKind.Win) { winner = f.player; open = x.to != 1; } }
+                if (m == Msg.Frame) { var f = Frame.Read(r); board[x.to].Apply(f); Learn(fair[x.to], f, x.to); if (f.hasNote && f.kind == NoteKind.Win) { winner = f.player; open = x.to != 1; } }
                 else if (m == Msg.Sync) { int nr = r.ReadInt32(); if (reconnect && nr % 50 == 0 && x.to == 0) host.Resume(); using var a = new BinaryReader(new MemoryStream(Proto.Played(nr, rnd.Next(5) == 0))); a.ReadByte(); int back = a.ReadInt32(); host.Played(x.to, back, a.ReadBoolean()); }
                 else if (m == Msg.Ask)
                 {
                     var q = AskMsg.Read(r); if (q.nr <= answered) continue; asks++;      // sent once more after a lost connection, the host is already further
-                    Check(host.duel, board, seed); foreach (var o in q.options) if (o.uid >= 0 && o.id == 0) { var c = host.duel.cards[o.uid]; if (c.owner == x.to && c.ctrl == x.to && c.loc != Loc.Deck) throw new Exception($"Selbsttest: eigene Karte {c.def.name} fehlt in der Frage {q.key}"); }
+                    Check(host.duel, board, fair, seed); foreach (var o in q.options) if (o.uid >= 0 && o.id == 0) { var c = host.duel.cards[o.uid]; if (c.owner == x.to && c.ctrl == x.to && c.loc != Loc.Deck) throw new Exception($"Selbsttest: eigene Karte {c.def.name} fehlt in der Frage {q.key}"); }
                     if (reconnect && asks % 40 == 0) { if (x.to == 1) { host.Resume(); reconnect = asks < 200; continue; } host.Resume(); }
                     if (asks > 1500) { host.GiveUp(0); continue; }
                     int n = q.kind == Ask.Cards ? Math.Min(q.options.Count, rnd.Next(q.min, Math.Min(q.max, q.options.Count) + 1)) : 1; var picks = Enumerable.Range(0, q.options.Count).OrderBy(_ => rnd.Next()).Take(n).ToArray();
@@ -207,7 +207,13 @@ namespace Duell.EditorTools
             }
             host.Stop(); if (biggest > 60000) throw new Exception("Selbsttest: Nachricht zu gross: " + biggest); Debug.Log($"[DuellTest] Duell {seed}: {asks} Fragen, Zug {board[0].turn}, Sieger {winner}, groesste Nachricht {biggest} Byte, {came} aus dem Extra-Deck mit genanntem Material, {host.duel.Laid} durch Effekte genau dorthin, wo sie abgelegt wurden");
         }
-        static void Check(Rules.Duel d, Board[] b, int seed)
+        /// <summary>What a player knows by right, kept from the messages alone and without asking the rules: cards that lay open, were shown or were their own. Back in the deck, or lost among the other cards of a hand, they are unknown again.</summary>
+        static void Learn(HashSet<int> fair, Frame f, int v)
+        {
+            foreach (var r in f.cards) if (r.loc == Loc.Deck || r.loc == Loc.Hand && r.id == 0) fair.Remove(r.uid); else if (r.id != 0 && (r.loc == Loc.Grave || (r.OnField || r.loc == Loc.Banish) && r.faceUp || r.OnField && r.ctrl == v || r.loc == Loc.Hand && r.owner == v)) fair.Add(r.uid);
+            if (f.hasNote && f.kind == NoteKind.Reveal && f.a >= 0 && f.aId != 0) fair.Add(f.a);
+        }
+        static void Check(Rules.Duel d, Board[] b, HashSet<int>[] fair, int seed)
         {
             for (int v = 0; v < 2; v++)
             {
@@ -216,7 +222,7 @@ namespace Duell.EditorTools
                 {
                     if (!b[v].cards.TryGetValue(c.uid, out var r)) { if (c.loc != Loc.None) throw new Exception($"Selbsttest: {c.def.name} fehlt bei Spieler {v}"); continue; }
                     if (r.loc != c.loc || c.OnField && (r.seq != c.seq || r.ctrl != c.ctrl || r.faceUp != c.faceUp || r.id != 0 && (r.atk != c.atk || r.def != c.dfs))) throw new Exception($"Selbsttest: {c.def.name} weicht bei Spieler {v} ab ({r.loc} statt {c.loc})");
-                    bool secret = c.loc == Loc.Deck || c.OnField && !c.faceUp && c.ctrl != v || c.loc == Loc.Extra && c.owner != v; if (secret && r.id != 0) throw new Exception($"Selbsttest: Spieler {v} erfaehrt eine verdeckte Karte ({c.def.name}, {c.loc})");
+                    bool secret = c.loc == Loc.Deck || c.OnField && !c.faceUp && c.ctrl != v || c.loc == Loc.Extra && c.owner != v; if (c.OnField && fair[v].Contains(c.uid)) secret = false; /* it lay open before: both go on knowing it */ if (secret && r.id != 0) throw new Exception($"Selbsttest: Spieler {v} erfaehrt eine verdeckte Karte (Duell {seed}, Zug {d.turn}, {c.def.name}, {c.loc})");
                     bool own = c.loc == Loc.Hand && c.owner == v || c.loc == Loc.Grave || c.OnField && c.faceUp; if (own && r.id == 0) throw new Exception($"Selbsttest: Spieler {v} sieht {c.def.name} nicht ({c.loc})");
                 }
             }

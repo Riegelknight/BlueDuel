@@ -28,10 +28,13 @@ namespace Duell
         /// <summary>Which standard for the disk (Disk, Lifts) the app brings along. One higher = there is a new one: what a player has set against the old one is dropped once, everything stands at 0 / 100 % again.</summary>
         public virtual int Norm => 0;
         /// <summary>How much too high something virtual on the other player looks here, in metres per metre of distance, compared with the picture of the real room. Both headsets reckon the same way, so what is left is the picture.</summary>
-        public virtual float Lifts => 0;
+        public virtual float Lifts => 0; /// <summary>The player may set that by hand here.</summary>
+        public virtual bool LiftsRow => false;
         /// <summary>This headset measures the real room by itself (Ground). Senses: it may and can right now; Sense: asks the player for it once, before the first duel; Ray: the first real surface on the way.</summary>
         public virtual bool Senses => FakeRay != null; public virtual void Sense() { }
         public virtual bool Ray(Ray ray, float far, out Vector3 hit) { var h = FakeRay?.Invoke(ray); hit = h ?? Vector3.zero; return h.HasValue; }
+        /// <summary>What the system itself says about the measures everything is drawn by, for the log (Game.Measures).</summary>
+        public virtual string Facts => "";
         /// <summary>A pretended room for the tests.</summary>
         public static Func<Ray, Vector3?> FakeRay;
         /// <summary>Metres from the reported place of a controller to the front of the fist that holds it.</summary>

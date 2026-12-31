@@ -12,7 +12,7 @@ namespace Duell
     {
         enum Look3 { None, Down, Up, Model }
         public Rec rec; public CardObj card; public Monster monster; public bool dying, spent, used, through;
-        FieldView field; Look3 now; bool busy, modelHeld; int modelId; TextMeshPro label; Transform ring, plate; Material ringMat, plateMat; bool striking; Vector3 push, pos;
+        FieldView field; Look3 now; bool busy, modelHeld; int modelId; TextMeshPro label; Transform ring, plate; Material ringMat, plateMat, labelMat; bool striking; Vector3 push, pos;
         /// <summary>shake: trembles by this much (metres). rise: the next appearance comes out of the ground.</summary>
         public float shake; public bool rise; /// <summary>Comes through an effect that has its own look: the card turns quickly.</summary>
         public bool brisk;
@@ -44,7 +44,7 @@ namespace Duell
         {
             field = f; rec = r; card = new CardObj(transform, .30f * S, r.id) { Dissolve = 1 };
             ringMat = Fx.Mat(1, Color.clear); ring = Fx.Quad("Kreis", transform, ringMat).transform; ring.localRotation = Quaternion.Euler(90, 0, 0); ring.localPosition = new Vector3(0, .012f, 0); ring.localScale = Vector3.one * .4f * S;
-            plateMat = Fx.Mat(6, new Color(0, 0, 0, .75f)); plateMat.renderQueue = 2985; plate = Fx.Quad("Werte", transform, plateMat).transform; label = Look.Text(transform, Vector3.zero, new Vector2(.4f * S, .095f * S), .0725f * S, "", Look.Paper); label.fontSizeMin = label.fontSizeMax * .3f; Look.Wrap(label, false); label.fontStyle = FontStyles.Bold; label.outlineWidth = .2f; label.outlineColor = Color.black;
+            plateMat = Fx.Mat(6, new Color(0, 0, 0, .75f)); plateMat.renderQueue = 2985; plate = Fx.Quad("Werte", transform, plateMat).transform; label = Look.Text(transform, Vector3.zero, new Vector2(.4f * S, .095f * S), .0725f * S, "", Look.Paper); label.fontSizeMin = label.fontSizeMax * .3f; Look.Wrap(label, false); label.fontStyle = FontStyles.Bold; labelMat = new Material(Shader.Find("Duell/Schrift")); labelMat.SetTexture("_MainTex", label.font.atlasTexture); label.fontSharedMaterial = labelMat; label.UpdateMeshPadding();
             Place(true);
         }
         public void Place(bool snap)
@@ -54,7 +54,9 @@ namespace Duell
             if (snap) { transform.localPosition = p; transform.localRotation = q; } else if (isActiveAndEnabled) StartCoroutine(Slide(q));
         }
         IEnumerator Slide(Quaternion q) { sliding++; var a = transform.localPosition; var b = transform.localRotation; yield return Fx.Over(.6f, t => { t = Fx.Ease(t); transform.localPosition = Vector3.Lerp(a, field.Spot(rec.ctrl, rec.loc, rec.seq), t); transform.localRotation = Quaternion.Slerp(b, q, t); }); sliding--; }
-        int sliding; Vector3 lastSpot; float lastHigh;
+        /// <summary>Face-down cards are mixed: all of them go to one and the same spot and from there back to the places, those that stay as well. So nobody can follow with the eyes which one is which.</summary>
+        public IEnumerator Gather(Vector3 mid) { sliding++; var a = transform.localPosition; yield return Fx.Over(.4f, t => transform.localPosition = Vector3.Lerp(a, mid, Fx.Ease(t))); transform.localPosition = mid; yield return null; sliding--; }
+        float peek; int sliding; Vector3 lastSpot; float lastHigh;
         /// <summary>5D's (Herd): the place itself goes about, and the card with it. Effects that carry the card somewhere keep doing so: only the way of the place is added, and what is missing is made up for when it is quiet.</summary>
         void Follow(Herd h)
         {
@@ -153,7 +155,8 @@ namespace Duell
 
         void Update()
         {
-            if (field == null) return; Follow(field.HerdOf(rec.ctrl)); float k = 1 - Mathf.Exp(-Time.deltaTime * 9); var eye = Fx.Eye ? Fx.Eye.position : transform.position - transform.forward;
+            if (field == null) return; { bool looks = field.hover == this && !rec.faceUp && rec.id != 0 && now == Look3.Down && !dying; peek = Mathf.MoveTowards(peek, looks ? 1 : 0, Time.deltaTime * 5); if (rec.faceUp || rec.id == 0) peek = 0; card.Peek(peek, rec.id); }
+            Follow(field.HerdOf(rec.ctrl)); float k = 1 - Mathf.Exp(-Time.deltaTime * 9); var eye = Fx.Eye ? Fx.Eye.position : transform.position - transform.forward;
             var to = transform.position - eye; to.y = 0; var face = Quaternion.LookRotation(to.sqrMagnitude < .001f ? transform.forward : to) * Quaternion.Euler(8, 0, 0);
             Vector3 p; Quaternion q;
             if (now == Look3.Down || now == Look3.None && !rec.faceUp) { p = new Vector3(0, .015f + field.Lift(this), 0); q = transform.rotation * Quaternion.LookRotation(Vector3.up, IsMonster ? Vector3.right : Vector3.forward); }      // back up
@@ -177,6 +180,8 @@ namespace Duell
                 if (rec.counters > 0) s += (s == "" ? "" : "  ") + "<color=#FFC857>+" + rec.counters + "</color>"; label.text = s; }
                 // on the ground on the side of the one who looks: behind the own monsters, in front of those of the opponent. Far away it is drawn out like writing on a road, so that it can still be read.
                 var near = field.Split && rec.ctrl != field.Me ? Vector3.ProjectOnPlane(eye - transform.position, Vector3.up).normalized : field.root.rotation * (field.Me == 0 ? Vector3.back : Vector3.forward); var at = transform.position + near * .25f * S; at.y = field.Half(rec.ctrl).position.y + .022f; var way = at - eye; float flat = Mathf.Clamp(new Vector2(way.x, way.z).magnitude / Mathf.Max(.4f, -way.y), 1, 1.8f); at += near * .037f * S * (flat - 1);      // never wider than the column (.48) and never beyond the middle of the arena
+                // no monster and no effect ever covers it, neither the own ones nor those behind: for the depth it counts as close to the eye, but still farther than the cards in the hand and the disk. Only behind the body of the other player it goes like everything else
+                float fore = Mathf.Min(Mathf.Clamp(1.1f * S, .3f, .95f), way.magnitude * .8f); int turn = Veil.Hides(at) ? 2985 : 3050; if (plateMat.renderQueue != turn) { plateMat.renderQueue = turn; labelMat.renderQueue = turn + 1; } plateMat.SetFloat("_Fore", fore); labelMat.SetFloat("_Fore", fore);
                 var lie = Quaternion.LookRotation(Vector3.down, -near); var size = new Vector3(1, flat, 1) / Mathf.Max(.01f, transform.localScale.x); label.transform.SetPositionAndRotation(at, lie); label.transform.localScale = size * .01f; plate.SetPositionAndRotation(at + Vector3.down * .006f, lie); plate.localScale = new Vector3(.44f * S, .1f * S * flat, 1) / Mathf.Max(.01f, transform.localScale.x);
             }
             card.Tint(rec.negated && rec.faceUp ? .45f : 1); if (monster) { monster.Grey(rec.negated ? 1 : 0); int full = Def?.atk ?? 0; monster.Grow = full > 0 && rec.faceUp ? Mathf.Clamp(Mathf.Pow(Mathf.Max(1, rec.atk) / (float)full, .12f), .93f, 1.1f) : 1; }      // only a hint: a small one with much ATK never outgrows a large one
@@ -221,7 +226,7 @@ namespace Duell
             else { if (destroyed) { Sfx.Play("destroy", transform.position); Fx.Burst(card.root.position, e, 45, .9f * S, .045f * S, .12f * S); } yield return Fx.Over(destroyed ? .7f : .45f, t => { card.Dissolve = t; push = Vector3.up * .1f * t * S; }); }
             spent = true;
         }
-        void OnDestroy() { Free(); Seal(false); card?.Dispose(); if (ringMat) Destroy(ringMat); if (plateMat) Destroy(plateMat); }
+        void OnDestroy() { Free(); Seal(false); card?.Dispose(); if (ringMat) Destroy(ringMat); if (plateMat) Destroy(plateMat); if (labelMat) Destroy(labelMat); }
     }
 
     /// <summary>The arena shows only what fights: monsters, the laid cards behind them and effects such as the field spell. Places, piles and life points are on the disk.</summary>

@@ -122,6 +122,7 @@ namespace Duell
         public static IEnumerator Verdict(Stage s, string word, string score, bool won)
         {
             var eye = s.L(Fx.Eye.position); var mid = V(0, .95f, 0); var at = Vector3.Lerp(eye, V(mid.x, eye.y - .1f, mid.z), .8f); if ((s.W(at) - Fx.Eye.position).magnitude < 1f) { var f = Vector3.ProjectOnPlane(Fx.Eye.forward, Vector3.up).normalized; at = s.L(Fx.Eye.position + f * 1.4f + Vector3.down * .05f); }
+            if (Cockpit.On) { var f = Vector3.ProjectOnPlane(Fx.Eye.forward, Vector3.up).normalized; at = s.L(Fx.Eye.position + f * 2.2f + Vector3.up * .85f); }      // 5D's: above what one looks at
             s.Go(Letters(s, word, at, won ? .3f : .22f, won ? Gold : Doom, won ? .08f : .13f, false, 2.4f)); yield return s.Wait(word.Length * (won ? .08f : .13f) + .3f); if (won) { s.Sound("power", at); s.Sparks(at, Gold, 60, 1.3f); s.Ring(at, 1.1f, Gold, .7f, s.ToEye(at) * Vector3.back); } s.Say(at + Up * -.24f, score, won ? Light : Hex("ff9a8a"), .075f, 2.6f);
         }
         /// <summary>A white flag for the one who gave up.</summary>

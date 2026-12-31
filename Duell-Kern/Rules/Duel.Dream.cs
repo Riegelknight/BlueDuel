@@ -40,7 +40,7 @@ namespace Duell.Rules
         /// <summary>Can this player know which card it is?</summary>
         public bool Known(CardInst c, int p)
         {
-            if (c.OnField) return c.faceUp || c.ctrl == p || c.owner == p || c.seen; return c.loc == Loc.Grave || c.owner == p || c.seen || c.loc == Loc.Banish && c.faceUp || c.loc == Loc.None;
+            if (c.OnField) return c.faceUp || c.ctrl == p || c.seen; return c.loc == Loc.Grave || c.owner == p || c.seen || c.loc == Loc.Banish && c.faceUp || c.loc == Loc.None;
         }
         /// <summary>Everything player p cannot know becomes something else: the hidden cards of the other one are guessed, the own deck is shuffled, and chance starts somewhere else.</summary>
         public void Forget(int p, Random rng, Func<CardInst, CardDef> guess, bool searching = false)

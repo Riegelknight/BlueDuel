@@ -221,11 +221,17 @@ namespace Duell
             if (small.TryGetValue((Zone.Deck, 0), out var top)) { top.root.localPosition = at - new Vector3(0, 0, deckHigh + .0005f); top.root.localRotation = q; } deckText.transform.localPosition = at + new Vector3(flip ? -.022f : .022f, -.015f, -deckHigh - .003f);
         }
 
+        readonly Dictionary<(Zone, int), int> covered = new Dictionary<(Zone, int), int>(); readonly Dictionary<(Zone, int), float> peeks = new Dictionary<(Zone, int), float>();
+        /// <summary>The own face-down card on the disk that is pointed at can be seen through its back, as on the field.</summary>
+        public void Peeks()
+        {
+            bool on = AimedAt(out var z, out int n); foreach (var s in small) { peeks.TryGetValue(s.Key, out float v); bool has = covered.TryGetValue(s.Key, out int id); float to = has ? Mathf.MoveTowards(v, on && s.Key.Equals((z, n)) ? 1 : 0, Time.deltaTime * 5) : 0; if (to == 0 && v == 0) continue; peeks[s.Key] = to; s.Value.Peek(to, id); }
+        }
         public void Show(Board b, int player, HashSet<int> marked = null)
         {
             void Put(Zone z, int i, int id, bool there, bool side, bool up, int uid)
             {
-                var k = (z, i); small.TryGetValue(k, out var c);
+                var k = (z, i); if (there && !up && id != 0) covered[k] = id; else covered.Remove(k); small.TryGetValue(k, out var c);
                 if (!there) { if (c != null) { c.Dispose(); small.Remove(k); } return; }
                 if (c == null) { small[k] = c = new CardObj(z == Zone.Monster || z == Zone.Spell || z == Zone.Field ? slots : keys, CardW, up ? id : 0); c.root.localPosition = Spot(z, i); }
                 c.Set(up ? id : 0); c.root.localRotation = Quaternion.Euler(0, 0, Turn(z, i) + (side ? up ? 90 : -90 : 0)); c.root.localScale = Vector3.one * CardW;

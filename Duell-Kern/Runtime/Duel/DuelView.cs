@@ -25,7 +25,7 @@ namespace Duell
         public Func<Pose?> foeTip; readonly FoeReads foeReads = new FoeReads();
         HeadPlate plate; TurnSign sign; readonly float[] lpNow = new float[2], lpGoal = new float[2], lpFrom = new float[2]; bool lpOn, slow, ended_, won; float slowBase = 1; Stage ending; int lastHitter = -1; FieldCard admired;
         internal readonly Board board = new Board(); readonly Queue<object> queue = new Queue<object>(); Rig rig; ArmDevice arm, foeArm; internal FieldView field; HandView hand, foeHand; Pose arenaShared;
-        AskMsg ask; Panel panel; readonly List<int> picked = new List<int>(); int page;
+        AskMsg ask; Panel panel; public Panel Plate => panel; readonly List<int> picked = new List<int>(); int page;
         HandView.Item held; public History log;  readonly HashSet<int> waitingDraw = new HashSet<int>(); bool drawTaken; bool waitDraw; FieldCard aim; PileView pile; bool atFoe, onFoe; TextMeshPro foeHint; LineRenderer line;
 
         /// <param name="foeSize">1 = the opponent is as large as a person</param>
@@ -42,7 +42,7 @@ namespace Duell
         /// <summary>The message that this player has won because the other one is gone, for a headset that does not run the rules itself.</summary>
         public byte[] Won(int player) => new Frame { hasNote = true, kind = NoteKind.Win, player = player, text = "giveup", lp = board.lp.ToArray(), turn = board.turn, active = board.active, phase = board.phase }.Bytes();
         /// <summary>Somebody gave up: whatever still plays or waits (drawing by hand, a long chain) stops here, the end comes next.</summary>
-        void Cut() { Calm(); serious = false; fresh.Clear(); foeHoldsUntil = readUntil = 0; foeReads.Tell(-1); plan = null; Unlay(); fetched?.card.Dispose(); fetched = null; EndEarly(); Unpoint(); late = null; queue.Clear(); pulled?.Dispose(); pulled = null; PutBack(); rests?.card.Dispose(); rests = null; if (run != null) StopCoroutine(run); if (waitDraw) { waitDraw = PokeButton.Blocked = false; arm.DeckGlow(false); arm.Beckon(false); } waitingDraw.Clear(); side.Clear(); Curtain(); casts.Clear(); ask = null; ClosePanel(); run = StartCoroutine(Run()); }
+        void Cut() { Calm(); serious = false; fresh.Clear(); foeHoldsUntil = readUntil = 0; foeReads.Tell(-1); plan = null; strike = null; ahead = null; Unlay(); fetched?.card.Dispose(); fetched = null; EndEarly(); Unpoint(); late = null; queue.Clear(); pulled?.Dispose(); pulled = null; PutBack(); rests?.card.Dispose(); rests = null; if (run != null) StopCoroutine(run); if (waitDraw) { waitDraw = PokeButton.Blocked = false; arm.DeckGlow(false); arm.Beckon(false); } waitingDraw.Clear(); side.Clear(); Curtain(); casts.Clear(); ask = null; ClosePanel(); run = StartCoroutine(Run()); }
         Coroutine run;
         public bool MyTurn => board.active == me; public Phase Phase => board.phase; public bool Asked => ask != null;
 
@@ -51,7 +51,8 @@ namespace Duell
         {
             while (true)
             {
-                if (Waits) { yield return null; continue; }      // somebody reads: the game waits on both headsets, and a moment longer
+                // somebody reads: what happens next waits on both headsets, and a moment longer. What this player does goes on meanwhile, with every question that belongs to it (tributes, a target)
+                if (Waits && !(foeOnly && Next)) { stuck_ = queue.Count > 0 || MyTurn && ask == null ? stuck_ + Clock.Delta : 0; yield return null; continue; } stuck_ = 0;
                 if (queue.Count == 0) { if (hurried && Clock.Now - busyAt > .3f) Calm(); yield return null; continue; }
                 var x = queue.Dequeue(); if (hurried && !MyTurn && (x is int || x is Frame g && g.hasNote && g.kind == NoteKind.Activate) || !(x is Frame) && !(x is int)) Calm(); else if (MyTurn && (stuck || late.HasValue)) Hurry();
                 if (x is Frame n && n.hasNote && n.kind == NoteKind.Activate && n.player != board.active && board.turn > 0) yield return Sure_(Interrupt(), null);
@@ -132,14 +133,20 @@ namespace Duell
         /// <summary>The other headset says that its player looks at a card. It is repeated every second; without that it ends by itself.</summary>
         public void FoeHolds(bool on, int uid = -1) { if (!on && Clock.Now < foeHoldsUntil && foeReads.Uid >= 0) readUntil = Clock.Now + Breath; foeHoldsUntil = on ? Clock.Now + 3 : 0; foeReads.Tell(on ? uid : -1); if (on && hurried) Calm(); }
         bool Reads => reading != null && !readHome;
+        /// <summary>Not this player reads, only the other one.</summary>
+        bool foeOnly => !Reads && !Studies;
+        /// <summary>Nothing is left to be shown before the next question to this player.</summary>
+        bool Next { get { foreach (var x in queue) { if (x is AskMsg) return true; if (!(x is Frame f) || f.hasNote || f.full) return false; } return false; } }
+        float stuck_; /// <summary>The reading really holds something up: the duel would go on now. Before that nobody waits, and no sign says so.</summary>
+        bool Held => stuck_ > .25f;
         /// <summary>Both may read at the same time, also the same card. It goes on when nobody reads any more, and not at once: everybody looks up again first.</summary>
         bool Waits { get { if (over) return false; if (Reads) readUntil = Clock.Now + Breath; return Studies || Clock.Now < foeHoldsUntil || Clock.Now < readUntil; } } float readUntil; const float Breath = .9f;
         int ReadsUid => Reads && taken ? taken.rec.uid : -1; int toldUid = -1;
         void TellHold() { bool now = Studies; int which = ReadsUid; if (now == holding && which == toldUid && (!now || Clock.Now - toldAt < 1)) return; toldUid = which; if (now && hurried) Calm(); holding = now; toldAt = Clock.Now; answer(Proto.Hold(now, which)); }
-        /// <summary>The game waits because of the other player.</summary>
-        /// <summary>It is the opponent's turn and up to them: gone while this player is asked something or holds up the game by reading, that is whenever the other one sees the exclamation mark over this player. No sign over the opponent always means: it is up to me.</summary>
-        bool FoeOn => !over && board.turn > 0 && !MyTurn && ask == null && !holding && !waitDraw;
-        bool FoeStops => !over && board.turn > 0 && (Clock.Now < foeHoldsUntil || wait && (MyTurn || casts.Count > 0));
+        /// <summary>It is the opponent's turn and up to them: gone while this player is asked something or really holds up the game by reading, that is whenever the other one sees the exclamation mark over this player. No sign over the opponent always means: it is up to me.</summary>
+        bool FoeOn => !over && board.turn > 0 && !MyTurn && ask == null && !(holding && Held) && !waitDraw;
+        /// <summary>The game waits because of the other player: they are asked, or they read while something is to go on. Reading alone is seen by the band to the card, not by this sign.</summary>
+        bool FoeStops => !over && board.turn > 0 && (Clock.Now < foeHoldsUntil && Held || wait && (MyTurn || casts.Count > 0));
         void Calm() { if (slow) { slow = false; Time.timeScale = slowBase; } if (hurried) Time.timeScale = pace; hurried = false; }
         float holdAt; bool hurried; float pace = 1, busyAt; int? late;
         /// <summary>Monsters that just left as materials, for the picture of a fusion.</summary>
@@ -189,7 +196,7 @@ namespace Duell
                 case NoteKind.Move: Inform(f, before, hid); yield return Moved(f, was); break;
                 case NoteKind.Resolve: Refresh(); yield return Begin(f, def); break;
                 case NoteKind.Negated: Refresh(); Sfx.Play("negate"); if (was) Fx.Say(was.Aim + Vector3.up * .1f, "X", Look.Coral, .16f * field.unit); else Say(f.player, "X", Look.Coral, .15f, 1.4f); if (was) yield return was.Pulse(new Color(1, .2f, .1f), .5f); else yield return new WaitForSeconds(.5f); break;
-                case NoteKind.Attack: Refresh(); attacker = f.a; attacked = f.b; if (was) { var to = field.Of(f.b); Unpoint(); int by = f.player; Vector3 low = Vector3.up * .06f * field.unit, a0 = was.Ground + low, b0 = to ? to.Ground + low : field.PlayerPoint(1 - by); bool body = !to; pointer = new Fx.Pointer(() => was && !was.dying ? a0 = was.Ground + low : a0, () => body ? field.PlayerPoint(1 - by, a0) : to && !to.dying ? b0 = to.Ground + low : b0, .03f * field.unit, Look.Coral); yield return was.Pulse(Look.Coral, .6f); } break;
+                case NoteKind.Attack: ahead = null; Refresh(); attacker = f.a; attacked = f.b; if (was) { var to = field.Of(f.b); Unpoint(); int by = f.player; Vector3 low = Vector3.up * .06f * field.unit, a0 = was.Ground + low, b0 = to ? to.Ground + low : field.PlayerPoint(1 - by); bool body = !to; pointer = new Fx.Pointer(() => was && !was.dying ? a0 = was.Ground + low : a0, () => body ? field.PlayerPoint(1 - by, a0) : to && !to.dying ? b0 = to.Ground + low : b0, .03f * field.unit, Look.Coral); yield return was.Pulse(Look.Coral, .6f); } break;
                 case NoteKind.BattleHit:
                     Refresh(); lastHitter = f.a; if (pointer != null) { Unpoint(); yield return new Clock.Rest(.14f); } if (was)
                     {
@@ -212,7 +219,7 @@ namespace Duell
                 case NoteKind.Chosen: Refresh(); if (!mine && Word(f.text) is var word && word != "" && word.Length <= 28) { Sfx.Play("place"); Say(f.player, word, Look.Paper, .14f * Mathf.Clamp(16f / word.Length, .4f, 1), 2.4f); yield return new WaitForSeconds(.9f); } break;
                 case NoteKind.Coin: case NoteKind.Die: Refresh(); Sfx.Play("place"); Say(f.player, f.kind == NoteKind.Die ? f.n.ToString() : Txt.Of(f.n > 0 ? "heads" : "tails"), Look.Paper, .14f, 1.8f); yield return new WaitForSeconds(1f); break;
                 case NoteKind.Reveal: Refresh(); if (Digs && f.aId != 0) { yield return Safe(stage.act.put(stage, f.aId)); break; } yield return Revealed(def, f); break;
-                case NoteKind.Shuffle: Refresh(); yield return (mine ? arm : foeArm)?.Shuffle(); break;
+                case NoteKind.Shuffle: if (f.text.StartsWith("set:")) { yield return Mixed(f); break; } Refresh(); yield return (mine ? arm : foeArm)?.Shuffle(); break;
                 case NoteKind.Win: Refresh(); yield return End(f.player, f.text); yield break;
                 default: Refresh(); break;
             }
@@ -436,8 +443,10 @@ namespace Duell
         /// <summary>A card laid down before the game asks for it may wait in the hand for a moment. Never before the duel has begun or before the card of this turn is drawn: there it would stick to the hand.</summary>
         bool MayWait => ask == null && MyTurn && !over && board.turn > 0 && !waitDraw && (drawnTurn == board.turn || board.phase >= Phase.Main1 && board.phase <= Phase.Main2);
         /// <summary>The playing hand is at the deck, or the controller points at it.</summary>
-        bool AtDeck => OnDeck || rig.Beam is Ray r && (arm.AimedAt(out var z, out _) ? z == Zone.Deck : PokeButton.Aimed == null && Vector3.Dot(arm.Point(Zone.Deck) - r.origin, r.direction) is > 0 and < 1.2f && Vector3.Cross(r.direction, arm.Point(Zone.Deck) - r.origin).magnitude < .065f);      // the deck is a key of the disk itself
-        bool OnDeck => rig.RightTracked && Vector3.Distance(rig.RightPinchPos, arm.Point(Zone.Deck)) < (rig.Beam.HasValue ? .09f : .055f);
+        /// <summary>A page or a question is in front: in 5D's both lie low, right before the disk, and then the hand means their keys and not the deck behind them.</summary>
+        bool Covered => hidden || Cockpit.On && (NearPanel(rig.RightTip) || panel != null && rig.Beam is Ray r && panel.Hit(r) < 3);
+        bool AtDeck => OnDeck || !Covered && rig.Beam is Ray r && (arm.AimedAt(out var z, out _) ? z == Zone.Deck : PokeButton.Aimed == null && Vector3.Dot(arm.Point(Zone.Deck) - r.origin, r.direction) is > 0 and < 1.2f && Vector3.Cross(r.direction, arm.Point(Zone.Deck) - r.origin).magnitude < .065f);      // the deck is a key of the disk itself
+        bool OnDeck => !Covered && rig.RightTracked && Vector3.Distance(rig.RightPinchPos, arm.Point(Zone.Deck)) < (rig.Beam.HasValue ? .09f : .055f);
         CardObj pulled; static readonly Quaternion Flip = Quaternion.Euler(0, 180, 0);
         /// <summary>
         /// In the moment the deck is gripped hand and card become one: held like this the card lies exactly as it lies on the deck, face-down, and every turn of the hand from then on turns it too. The hand has it where it took hold of it, at the nearest point of the card.
@@ -453,12 +462,12 @@ namespace Duell
         {
             if (over || Planned(q)) return; if (Refuses(q)) { ask = q; Send(q.options.FindIndex(o => o.act == Act.Pass)); return; }      // no window, no sound: the duel simply runs on
             if (q.kind == Ask.Idle || q.kind == Ask.Battle) { Unpoint(); EndEarly(); if (field.Paid.Count + field.Doomed.Count > 0) { field.Paid.Clear(); field.Doomed.Clear(); field.Sync(board); } }
-            ask = q; flat = false; askedAt = Clock.Now; armed = -1; if (held != null) { Means(held.uid); if (!Free && ask.kind != Ask.Chain && (Draws || For(held.uid).Count == 0)) PutBack(); } else Means(-1); if (laid != null && Free) { laid.held = false; laid = null; }  if (!Free) ClosePile(); picked.Clear(); page = 0; Marks(); Calm(); if (late.HasValue && held != null && Free) { int seat = late.Value; late = null; Places_(); if (Draws) Early_(seat); int n = Free1(seat); if (n >= 0) { spot = (fits[n].z, fits[n].i); Lay(fits[n].i, fits[n].o); return; } Refuse(); if (rig.Beam.HasValue) SlipBack(); } late = null; if (Struck()) return; if (Wish()) return; ShowAsk(); int use = later; later = -1; if (use >= 0 && Free && Clock.Now < laterUntil) Use(use); }
+            if (q.key != "attack") ahead = null; ask = q; flat = false; askedAt = Clock.Now; armed = -1; if (held != null) { Means(held.uid); if (!Free && ask.kind != Ask.Chain && (Draws || For(held.uid).Count == 0)) PutBack(); } else Means(-1); if (laid != null && Free) { laid.held = false; laid = null; }  if (!Free) ClosePile(); picked.Clear(); page = 0; Marks(); Calm(); if (late.HasValue && held != null && Free) { int seat = late.Value; late = null; Places_(); if (Draws) Early_(seat); int n = Free1(seat); if (n >= 0) { spot = (fits[n].z, fits[n].i); Lay(fits[n].i, fits[n].o); return; } Refuse(); if (rig.Beam.HasValue) SlipBack(); } else if (late.HasValue && held != null && stuck && rig.Beam.HasValue) PutBack(); /* laid too early, and another question comes first: it does not stay at the controller, the trigger is not even held */ late = null; if (Struck()) return; if (Wish()) return; ShowAsk(); int use = later; later = -1; if (use >= 0 && Free && Clock.Now < laterUntil) Use(use); }
         /// <summary>The key for no is kept down: whatever the player could react with, they do not want to. Everything else is still asked.</summary>
         bool Refuses(AskMsg q) => rig.Refusing && !over && q != null && q.kind == Ask.Chain && q.key != "hold" && q.options.Any(o => o.act == Act.Pass);
         void Send(params int[] picks)
         {
-            if (ask == null) return; var q = ask; ask = null; if (q.kind == Ask.Chain && picks.Length == 1 && picks[0] >= 0 && picks[0] < q.options.Count && q.options[picks[0]].act == Act.Pass) Unpoint(); int seat = place; place = -1; var seats = Summons(q) ? picks.Select(i => i >= 0 && i < q.options.Count && comes.TryGetValue(q.options[i].uid, out var c) ? c.seat : 255).ToArray() : null; if (held == null) Means(-1); if (choosing) { Sfx.Play("target", pile.On(0, .5f)); Fx.Burst(pile.On(0, .5f), Look.Gold * 1.4f, 26, .35f, .012f, .05f); ClosePile(); } ClosePanel(); picked.Clear(); Marks(); sentNr = q.nr; sent = Proto.Answer(q.nr, picks, seat, seats); answer(sent);
+            if (ask == null) return; var q = ask; ask = null; if (picks.Length == 1 && picks[0] >= 0 && picks[0] < q.options.Count && q.options[picks[0]] is var said) { if (q.key == "attack") ahead = (q.source, said.act == Act.Direct ? Player : said.uid); else if (said.act == Act.Attack && strike.HasValue) ahead = (said.uid, strike.Value); } if (q.kind == Ask.Chain && picks.Length == 1 && picks[0] >= 0 && picks[0] < q.options.Count && q.options[picks[0]].act == Act.Pass) Unpoint(); int seat = place; place = -1; var seats = Summons(q) ? picks.Select(i => i >= 0 && i < q.options.Count && comes.TryGetValue(q.options[i].uid, out var c) ? c.seat : 255).ToArray() : null; if (held == null) Means(-1); if (choosing) { Sfx.Play("target", pile.On(0, .5f)); Fx.Burst(pile.On(0, .5f), Look.Gold * 1.4f, 26, .35f, .012f, .05f); ClosePile(); } ClosePanel(); picked.Clear(); Marks(); sentNr = q.nr; sent = Proto.Answer(q.nr, picks, seat, seats); answer(sent);
         }
         bool Free => ask != null && (ask.kind == Ask.Idle || ask.kind == Ask.Battle);
         List<int> For(int uid) => ask == null ? new List<int>() : Enumerable.Range(0, ask.options.Count).Where(i => ask.options[i].uid == uid && uid >= 0).ToList();
@@ -493,6 +502,9 @@ namespace Duell
 
         // ------------------------------------------------------------------ attacking: the trigger (thumb and finger) holds the own monster on the field, and let go over a target it attacks that
         const int Player = -2; int? strike;
+        /// <summary>The attack this player has confirmed, for as long as it has not begun, because the other one still reads for example: the arc stays, so one sees what comes next.</summary>
+        (int by, int at)? ahead;
+        FieldCard Ahead { get { if (!(ahead is var (by, at)) || over) return null; var c = field.Of(by); if (c && !c.dying && (at == Player || field.Of(at) is FieldCard t && t && !t.dying)) return c; ahead = null; return null; } }
         /// <summary>What the chosen monster could attack: monsters and, as Player, the opponent.</summary>
         HashSet<int> Prey() { if (held != null || optUid < 0 || Mode != Act.Attack) return new HashSet<int>(); return ask.options[opts[opt]].text.Split(',').Where(s => s != "").Select(s => s == "d" ? Player : int.Parse(s)).ToHashSet(); }
         bool Strikes => held == null && optUid >= 0 && Mode == Act.Attack;
@@ -559,12 +571,12 @@ namespace Duell
         /// <summary>A card on the field, or its twin on the disk, was pressed. Only a target or the own attacker is meant by that, otherwise the card comes into the hand as long as the press lasts.</summary>
         void Press(FieldCard c, bool disk = false)
         {
-            if (!c || c.dying) return; int u = c.rec.uid; bool own = c.rec.ctrl == me, some = For(u).Count > 0; if (ask != null && ask.kind == Ask.Cards && some) { Choose(u); if (Confirms && !disk && rig.RightPinch && c.rec.id != 0 && (c.rec.faceUp || own)) Take(c, true); return; }      // a target comes into the hand to be read as long as the trigger is held
+            if (!c || c.dying) return; int u = c.rec.uid; bool own = c.rec.ctrl == me, some = For(u).Count > 0; if (ask != null && ask.kind == Ask.Cards && some) { Choose(u); if (Confirms && !disk && rig.RightPinch && c.rec.id != 0) Take(c, true); return; }      // a target comes into the hand to be read as long as the trigger is held
             if (!disk && Hunts) return;
             // in the battle phase the monster on the field stands for its attack, its card is read on the disk
             if (!disk && own && c.IsMonster && c.rec.faceUp && ask == null && MyTurn && !serious && !over && board.phase == Phase.Battle && rig.RightPinch) { soon = u; Hurry(); return; }
             if (!disk && ask != null && ask.kind == Ask.Battle && own && c.IsMonster && c.rec.faceUp) { if (For(u).Any(i => ask.options[i].act == Act.Attack)) { Pull(u); return; } Tell("no.attack"); }
-            if (c.rec.id == 0 || !c.rec.faceUp && !own) { Tell("read.no"); return; } if (!disk && !rig.RightPinch) return; Take(c, true); readStays = disk && !rig.RightPinch;      // no card ever stays in front of the player by itself: it goes when the trigger, or the fingertip on the disk, lets go
+            if (c.rec.id == 0) { Tell("read.no"); return; } if (!disk && !rig.RightPinch) return; Take(c, true); readStays = disk && !rig.RightPinch;      // no card ever stays in front of the player by itself: it goes when the trigger, or the fingertip on the disk, lets go
         }
         FieldCard lastRead, steady; float lastReadAt, steadyAt, aimSince, steadySince, tookAt, askedAt; int lastPile = -1; float lastPileAt;
         /// <summary>The card that is meant: the one in the hand, otherwise the one that is pointed at. palm: the hand has just been turned and does not point any more, so it is what it pointed at calmly before that.</summary>
@@ -654,11 +666,11 @@ namespace Duell
         /// <summary>Nothing opens before the face: questions stand at the side of the playing hand, a little below the eyes, and stay there while one looks around.</summary>
         Panel Stand(Func<Panel> make) { var p = panel != null && panel.root ? new Pose(panel.root.position, panel.root.rotation) : (Pose?)null; ClosePanel(); panel = make(); gliding = false; var at = p ?? Beside(); panel.At(at.position, at.rotation); return panel; }
         bool gliding, sureUse; Action sure, nope; float pressFrom; int alerted;      // what the keys for yes and no do while a slip is open
-        Pose Beside() { var e = rig.Cam.transform; var f = Vector3.ProjectOnPlane(e.forward, Vector3.up); var p = e.position + Quaternion.Euler(0, Settings.Now.leftHanded ? -34 : 34, 0) * (f.sqrMagnitude < .001f ? Vector3.forward : f.normalized) * .52f + Vector3.down * .17f; return new Pose(p, Quaternion.LookRotation(p - e.position)); }
+        Pose Beside() { if (Cockpit.On && panel != null) return Cockpit.Seat(panel.size); var e = rig.Cam.transform; var f = Vector3.ProjectOnPlane(e.forward, Vector3.up); var p = e.position + Quaternion.Euler(0, Settings.Now.leftHanded ? -34 : 34, 0) * (f.sqrMagnitude < .001f ? Vector3.forward : f.normalized) * .52f + Vector3.down * .17f; return new Pose(p, Quaternion.LookRotation(p - e.position)); }
         /// <summary>It comes along only when the player has walked on or turned away, never while they look at it.</summary>
         void Follow()
         {
-            if (panel == null || !panel.root) return; var e = rig.Cam.transform; var d = panel.root.position - e.position; float a = Vector3.SignedAngle(Vector3.ProjectOnPlane(e.forward, Vector3.up), Vector3.ProjectOnPlane(d, Vector3.up), Vector3.up) * (Settings.Now.leftHanded ? -1 : 1); if (d.magnitude > .85f || d.magnitude < .25f || a > 72 || a < -40) gliding = true; if (!gliding) return;
+            if (panel == null || !panel.root) return; if (Cockpit.On) { var s = Beside(); panel.At(s.position, s.rotation); return; } var e = rig.Cam.transform; var d = panel.root.position - e.position; float a = Vector3.SignedAngle(Vector3.ProjectOnPlane(e.forward, Vector3.up), Vector3.ProjectOnPlane(d, Vector3.up), Vector3.up) * (Settings.Now.leftHanded ? -1 : 1); if (d.magnitude > .85f || d.magnitude < .25f || a > 72 || a < -40) gliding = true; if (!gliding) return;
             var to = Beside(); float k = 1 - Mathf.Exp(-Clock.Delta * 6); panel.At(Vector3.Lerp(panel.root.position, to.position, k), Quaternion.Slerp(panel.root.rotation, to.rotation, k)); if (Vector3.Distance(panel.root.position, to.position) < .015f) gliding = false;
         }
         /// <summary>A small slip with one line and a few small keys. tall: the keys stand below each other.</summary>
@@ -816,6 +828,13 @@ namespace Duell
         {
             EndRead(); byPinch = false; reading = new CardObj(null, size, id, true) { Dissolve = 1 }; reading.EdgeColor(Look.Mint * 1.6f); reading.root.position = readFrom = from; readGrip = Fetched(); reading.root.rotation = rig.Hand * readGrip; readSize = size; readIn = 0; readStays = stays; touched = rig.RightTip; readHome = false; grown = 1.6f * ReadWidth / HandWidth; Sfx.Play("draw", from); Tether.Waves(from, rig.Cam.transform.position, Look.Mint, HandWidth * 1.6f); rig.Buzz(.5f, .04f);
         }
+        /// <summary>Face-down cards on the field were mixed. What was known of them is over, also for a card that is just being read.</summary>
+        IEnumerator Mixed(Frame f)
+        {
+            var seats = f.text.Substring(4).Split(',').Select(int.Parse).ToList(); var l = field.cards.Values.Where(c => c && !c.dying && c.rec.ctrl == f.player && c.rec.loc == (Loc)f.n && seats.Contains(c.rec.seq)).ToList(); if (l.Count == 0) { Refresh(); yield break; }
+            foreach (var c in l) if (!c.Settled) yield return c.Settle(); if (f.player != me && l.Contains(taken)) EndRead(); if (l.Contains(lastRead)) lastRead = null; var mid = l.Aggregate(Vector3.zero, (s, c) => s + field.Spot(f.player, c.rec.loc, c.rec.seq)) / l.Count;
+            Sfx.Play("whoosh", l[0].Ground); foreach (var c in l) if (c) c.StartCoroutine(c.Gather(mid)); yield return new WaitForSeconds(.42f); Refresh(); foreach (var c in l) if (c && !c.dying) c.Place(false); yield return new WaitForSeconds(.6f);
+        }
         void EndRead() { reading?.Dispose(); reading = null; maybe = null; taken = null; band?.Dispose(); band = null; }
         /// <summary>From the field into the hand. The card or the monster itself stays where it is.</summary>
         void Take(FieldCard c, bool pinch) { Read(c.rec.id, rig.RightPinchPos + rig.Cam.transform.up * (HandWidth * .8f * CardObj.Ratio), HandWidth * .7f, false); byPinch = pinch; taken = c; tookAt = Clock.Now; wasRead = c.rec.uid; band = new Tether(Look.Mint); bandAt = c.Ground; bandWide = c.Span; Sfx.Play("magic", c.Ground); }
@@ -825,7 +844,7 @@ namespace Duell
             var target = aim ? aim : !rig.Beam.HasValue && lastAim && Clock.Now - lastAimAt < .4f ? lastAim : null;      // a bare hand that closes does not point any more
             if (rig.RightGrabDown && reading == null && held == null && pulled == null && !AtPull && !pile.Open && hand.hover == null && target && !target.dying)
             {
-                maybe = null; if (target.rec.id == 0 || !target.rec.faceUp && target.rec.ctrl != me) Tell("read.no"); else if (Fights(target)) Tell("by.disk"); else Take(target, false);
+                maybe = null; if (target.rec.id == 0) Tell("read.no"); else if (Fights(target)) Tell("by.disk"); else Take(target, false);
             }
             // bare hands: a pinch may be the beginning of a grip, so it waits for a blink
             if (maybe && Clock.Now - maybeAt > .12f) { var m = maybe; maybe = null; if (reading == null && held == null && !rig.RightGrab) { Press(m); } }
@@ -928,13 +947,13 @@ namespace Duell
         bool Taken(Zone z, int i) { var l = z == Zone.Monster ? Loc.Mon : Loc.Sp; if (z == Zone.Field) i = 5; return board.cards.Values.Any(r => r.ctrl == me && r.loc == l && r.seq == i && !field.Paid.Contains(r.uid)) || z == Zone.Monster && comes.Any(c => c.Value.seat == i && c.Key != held?.uid); }
         bool Enough { get { int p = PayOption; if (p < 0 || paid.Count == 0) return false; if (Draws) return Sets(p).Any(Same_); var (full, _, worth) = Offer(ask.options[p].text); return paid.Sum(u => worth.TryGetValue(u, out int w) ? w : 0) >= full; } }
         /// <summary>
-        /// The tributes after the card has touched one more monster, null if that changes nothing. The first ones stay, the last one gives way to the monster touched last: with one tribute always the latest counts,
-        /// with two the first is fixed and every further one is the second. One that is enough by itself (it counts as two) is not given up for one that is not.
+        /// The tributes after the card has touched one more monster, null if that changes nothing. The first monster the card was laid on is locked until the card is lifted off the disk: with one tribute every other one is passed over,
+        /// with two every further one becomes the second, with three the third. So every combination can be reached in one stroke, by where it begins and which way it goes, and every free place too (decided by the user, 2026-12-31).
         /// </summary>
         List<int> With(int uid)
         {
             int p = PayOption; if (p < 0 || paid.Contains(uid)) return null; if (Draws) return Touch(p, uid); var (full, most, worth) = Offer(ask.options[p].text); if (!worth.ContainsKey(uid)) return null; int Sum(List<int> l) => l.Sum(u => worth.TryGetValue(u, out int w) ? w : 0);
-            var next = paid.ToList(); while (next.Count > 0 && Sum(next) >= most) next.RemoveAt(next.Count - 1); next.Add(uid); return Sum(paid) >= full && Sum(next) < full ? null : next;
+            var next = paid.ToList(); while (next.Count > 1 && Sum(next) >= most) next.RemoveAt(next.Count - 1); if (Sum(next) >= most) return null; next.Add(uid); return Sum(paid) >= full && Sum(next) < full ? null : next;
         }
         // ------------------------------------------------------------------ a monster of the extra deck in the hand
         /// <summary>
@@ -996,7 +1015,7 @@ namespace Duell
         /// </summary>
         List<int> Touch(int p, int uid)
         {
-            var sets = Sets(p); var t = paid.Append(uid).ToList(); if (paid.Contains(uid)) return null; if (sets.Any(s => t.All(s.Contains))) return t; if (!Enough) return null; var rest = paid.ToList();
+            var sets = Sets(p); var t = paid.Append(uid).ToList(); if (paid.Contains(uid)) return null; if (sets.Any(s => t.All(s.Contains))) return t; if (!Enough || paid.Count < 2) return null; var rest = paid.ToList();      // the first one stays here too
             do { rest.RemoveAt(rest.Count - 1); t = rest.Append(uid).ToList(); if (sets.Any(s => s.Length == t.Count && t.All(s.Contains))) return t; } while (rest.Count > 1); return null;
         }
         /// <summary>It was let go before the pictures were through: over a monster that one counts, and if there is only one group at all, it is that.</summary>
@@ -1021,10 +1040,16 @@ namespace Duell
             }
             if (!enough && Direct) { Empty(Zone.Monster, mode); if (fits.Count == 0) for (int i = 0; i < 5; i++) Add(Zone.Monster, i, mode); }      // no room yet: its own cost makes some
         }
+        /// <summary>Tributes are chosen, and the card is over an own monster that is none and cannot become one: no place for it, neither there nor on the next free one.</summary>
+        bool Passed(Vector3 q)
+        {
+            if (paid.Count == 0 || PayOption < 0) return false; int seat = Enumerable.Range(0, 5).OrderBy(i => Mathf.Abs(arm.Local(arm.Point(Zone.Monster, i)).x - q.x)).First();
+            return Taken(Zone.Monster, seat) && !fits.Any(f => f.z == Zone.Monster && f.i == seat);
+        }
         /// <summary>The place nearest to the hand. A monster is only tributed if the card is really over it.</summary>
         int Near(Vector3 q)
         {
-            int best = -1; float least = 99; for (int k = 0; k < fits.Count; k++)
+            if (Passed(q)) return -1; int best = -1; float least = 99; for (int k = 0; k < fits.Count; k++)
             {
                 var f = fits[k]; bool row = f.z == Zone.Monster || f.z == Zone.Spell; float x = arm.Local(arm.Point(f.z, f.i)).x, d = !row ? 0 : Mathf.Abs(x - q.x); if (f.pay >= 0 && d > .024f) continue; if (d < least) { least = d; best = k; }
             }
@@ -1039,7 +1064,7 @@ namespace Duell
         /// <summary>Laid down on the disk. False: a tribute is missing, or it does not work like this.</summary>
         bool Drop()
         {
-            if (at < 0 || at >= fits.Count) { Refuse(); return false; }
+            if (at < 0 || at >= fits.Count) { Refuse(over_ && Enough ? Txt.Of("no.here") : null); return false; }
             var f = fits[at]; if (f.pay >= 0) { Pay(f.pay, arm.Local(rig.RightPinchPos)); if (!Enough) { Refuse(); return false; } } spot = (f.z, f.i); Lay(f.i, f.o); return true;
         }
 
@@ -1190,18 +1215,21 @@ namespace Duell
             Press(OnDisk(z, i), true);      // the same card as on the field: it comes into the hand to be read
         }
         // ------------------------------------------------------------------ looking through graveyards, banished cards, the own extra deck
+        readonly Hud hud = new Hud(); string FoeName => foeName == "" ? Txt.Of("foe") : foeName;
+        /// <summary>The hand of the other player: what is known of it first, so that nobody can tell from the order where a card came from.</summary>
+        List<Rec> FoeCards => board.In(Loc.Hand, 1 - me).OrderBy(c => c.id == 0).ThenBy(c => c.id).ToList();
         /// <summary>Allowed at any time: both graveyards and the banished cards are open to both players.</summary>
         void Pile(Loc loc, int player)
         {
             if (over || held != null) return; choosing = false; bool mine = player == me; int foe = 1 - me; List<Rec> All(Loc l) => board.In(l, player).OrderByDescending(c => c.seq).ToList(); Color? Can(int uid) => ask != null && ask.kind == Ask.Cards && For(uid).Count > 0 ? Look.Mint : (Color?)null;
             var from = mine ? arm.Point(loc == Loc.Extra ? Zone.Extra : Zone.Grave) : foeArm != null && foeArm.root.gameObject.activeInHierarchy ? foeArm.Point(Zone.Grave) : foeHead().position + Vector3.down * .3f; EndRead(); hand.pale = true;
             if (loc == Loc.Extra) { var all = All(loc); pile.Show(loc, player, all, Txt.Of("extra") + " (" + all.Count + ")", all.Count == 0 ? Txt.Of("pile.empty") : "", from, Can, null, (Keyed(Txt.Of("pile.close"), false), Look.Slate, () => ClosePile())); }
-            else pile.Look_(player, All(Loc.Grave), All(Loc.Banish), board.Count(Loc.Deck, player), mine ? Txt.Of("you") : foeName == "" ? Txt.Of("foe") : foeName, mine ? "" : Txt.Of("pile.info", board.Count(Loc.Hand, foe), board.Count(Loc.Extra, foe)), from, Can, loc, Keyed(Txt.Of("pile.close"), false), () => ClosePile()); Hide(false);
+            else pile.Look_(player, All(Loc.Grave), All(Loc.Banish), mine ? null : FoeCards, board.Count(Loc.Deck, player), board.Count(Loc.Extra, player), mine ? Txt.Of("you") : FoeName, "", from, Can, loc, Keyed(Txt.Of("pile.close"), false), () => ClosePile()); Hide(false);
         }
         void PileTapped(int uid) { var l = For(uid); if (l.Count == 0 || ask.kind != Ask.Cards) return; if (choosing) { Toggle(l[0]); return; } ClosePile(); Choose(uid); }
         void ClosePile(bool back = true) { choosing = false; pile.Close(); hand.pale = false; if (back) Hide(false); }
         void PileKey(Loc loc, int player) { if (pile.Open && !choosing && pile.Player == player && (loc == Loc.Extra ? pile.Kind == loc : pile.Two)) ClosePile(); else Pile(loc, player); }
-        /// <summary>The key for the opponent: their graveyard and what is banished.</summary>
+        /// <summary>The key for the opponent: hand, graveyard, what is banished, and how many cards their decks have.</summary>
         public void FoeKey() => PileKey(Loc.None, 1 - me);
         /// <summary>The key for: this one, yes, take it.</summary>
         void TakeKey()
@@ -1223,8 +1251,8 @@ namespace Duell
         void Update()
         {
             if (rig == null || cleared) return; Letters(); var w = SharedSpace.ToWorld(arenaShared); if (field.Split) { field.Calm = Freely; field.Rests = over; field.Carry(); } else field.root.SetPositionAndRotation(new Vector3(w.position.x, w.position.y > .3f ? w.position.y : 0, w.position.z), w.rotation);
-            hand.Width = HandWidth; foeHand.Width = ArmDevice.CardSize.x * foeArm.Scale; var cam = rig.Cam.transform; Vector3? finger = rig.RightTracked ? rig.RightTip : (Vector3?)null; bool idle = held == null && !pulling && soon < 0 && reading == null && laid == null && PokeButton.Aimed == null && !AtPull, free = idle && !Near(panel, rig.RightTip) && !(log.Open && Near(log.Panel, rig.RightTip)) && !Touching; hand.Tick(cam.position, cam.rotation, free ? finger : null, idle && !pile.Open && !log.Open && rig.Beam is Ray far && !(Near(panel, rig.RightTip) && panel.Hit(far) < 3) && !(Touching && arm.ZoneAt(rig.RightTip, out _, .035f) != Zone.None) ? far : (Ray?)null, Settings.Now.leftHanded ? -1 : 1, rig.LeftTracked ? arm.hold.position : (Vector3?)null, Beyond(me), InDisk); var fh = foeHead(); bool worn = FoeDisk; foeHand.Tick(fh.position, fh.rotation, null, null, foeArm != null && foeArm.Flipped ? -1 : 1, worn ? foeArm.hold.position : (Vector3?)null, Beyond(1 - me), worn ? InFoeDisk : (Func<Vector3, bool>)null);
-            if (ask != null && queue.Count == 0 && Clock.Now > holdAt) { holdAt = Clock.Now + .4f; Holds(); } Sticking(); Aim(cam.position); Pulling(); if (Stopped && !wasUp && board.turn > 0) { rig.Buzz(.6f, .08f); if (rig.Calling) Fx.Burst(rig.RightTip, Look.Mint, 5, .05f, .006f, .01f, 0); } wasUp = Stopped; if (rig.Refusing && !wasNo && board.turn > 0 && !over) { rig.Buzz(.3f, .08f); Fx.Burst(rig.RightTip, Look.Coral, 5, .05f, .006f, .01f, 0); } wasNo = rig.Refusing; if (Refuses(ask)) Send(ask.options.FindIndex(o => o.act == Act.Pass)); if (ask != null && ask.key == "hold" && !Stopped) Send(ask.options.FindIndex(o => o.act == Act.Pass));
+            Cockpit.Tick(rig.Cam.transform, field.Split); log.Low(); hand.other = log.Open || Reads; hand.Width = HandWidth; foeHand.Width = ArmDevice.CardSize.x * foeArm.Scale; var cam = rig.Cam.transform; Vector3? finger = rig.RightTracked ? rig.RightTip : (Vector3?)null; bool idle = held == null && !pulling && soon < 0 && reading == null && laid == null && PokeButton.Aimed == null && !AtPull, free = idle && !Near(panel, rig.RightTip) && !(log.Open && Near(log.Panel, rig.RightTip)) && !Touching; hand.Tick(cam.position, cam.rotation, free ? finger : null, idle && !pile.Open && !log.Open && rig.Beam is Ray far && !(Near(panel, rig.RightTip) && panel.Hit(far) < 3) && !(Touching && arm.ZoneAt(rig.RightTip, out _, .035f) != Zone.None) ? far : (Ray?)null, Settings.Now.leftHanded ? -1 : 1, rig.LeftTracked ? arm.hold.position : (Vector3?)null, Beyond(me), InDisk); var fh = foeHead(); bool worn = FoeDisk; foeHand.Tick(fh.position, fh.rotation, null, null, foeArm != null && foeArm.Flipped ? -1 : 1, worn ? foeArm.hold.position : (Vector3?)null, Beyond(1 - me), worn ? InFoeDisk : (Func<Vector3, bool>)null);
+            if (ask != null && queue.Count == 0 && Clock.Now > holdAt) { holdAt = Clock.Now + .4f; Holds(); } Sticking(); Aim(cam.position); arm.Peeks(); Pulling(); if (Stopped && !wasUp && board.turn > 0) { rig.Buzz(.6f, .08f); if (rig.Calling) Fx.Burst(rig.RightTip, Look.Mint, 5, .05f, .006f, .01f, 0); } wasUp = Stopped; if (rig.Refusing && !wasNo && board.turn > 0 && !over) { rig.Buzz(.3f, .08f); Fx.Burst(rig.RightTip, Look.Coral, 5, .05f, .006f, .01f, 0); } wasNo = rig.Refusing; if (Refuses(ask)) Send(ask.options.FindIndex(o => o.act == Act.Pass)); if (ask != null && ask.key == "hold" && !Stopped) Send(ask.options.FindIndex(o => o.act == Act.Pass));
             if (reading == null) side.Away = -1; side.Tick(hand, cam.position, Settings.Now.leftHanded ? -1 : 1, panel != null && panel.root ? Vector3.Distance(panel.root.position, cam.position) : (float?)null, ask != null || wait || Waits, free && hand.hover == null && !pile.Open && !log.Open && !(rig.Beam is Ray at && panel != null && panel.Hit(at) < 3), finger, rig.Beam);
             if (side.Aimed >= 0 && reading == null && (rig.RightGrabDown || rig.RightPinchDown)) { int uid = side.Aimed; Read(side.IdOf(uid), side.At(uid), HandWidth * .7f, false); byPinch = rig.RightPinchDown; side.Away = uid; }
             Reading(cam); TellHold(); { if (Clock.Now >= foeHoldsUntil && foeReads.Uid >= 0) FoeHolds(false); foeReads.Tick(foeReads.Uid >= 0 ? field.Of(foeReads.Uid) : null, foeTip?.Invoke() ?? new Pose(fh.position + fh.rotation * new Vector3(.12f, -.3f, .35f), fh.rotation), cam.position, fh.position); } if (frame != null) { if (!Framed) Unframe(); else frame.Tick(hand, held == null && !pile.Open && !log.Open && !hand.hidden); } if (rig.Beam.HasValue && rig.RightGrabDown && hand.hover != null && held == null && reading == null && pulled == null) { Hold(hand.hover); Hurry(); }
@@ -1233,7 +1261,7 @@ namespace Duell
             if (rig.RightPinchDown && reading == null) { if (pulled != null || waitDraw && AtDeck) { } else if (meant != null && held == null) { Hold(meant); Hurry(); } else if (over && ended_ && won && aim != null) Admire(aim); else if (aim != null && held == null) { if (rig.Beam.HasValue) Press(aim); else { maybe = aim; maybeAt = Clock.Now; } } else if ((atFoe || onFoe) && held == null) PressFoe(); else if (Hunts && aimFree) Recall(); else emptyAt = Clock.Now; }
             else if (rig.Beam.HasValue && rig.RightPinch && Clock.Now - emptyAt < .25f && hand.hover != null && held == null && reading == null) { emptyAt = -9; Hold(hand.hover); Hurry(); }      // pressed a blink too early, on the way to the card
             if (pile.Open && pile.HoldUid >= 0) { lastPile = pile.HoldUid; lastPileAt = Clock.Now; } if (!rig.Beam.HasValue && rig.PalmTurned) { if (held == null) PalmUse(); else PalmHeld(); } Fetching(); Holding(cam.position);
-            field.Tick(); for (int p = 0; p < 2; p++) { int u = over ? -1 : field.JailOf(p); if (u >= 0 && !field.Of(u).Settled && !jails[p].Closed) u = -1; jails[p].Tick(u, p == me ? cam.position : fh.position); int o = field.TowerOf(p); if (o >= 0 && !field.Of(o).Settled && !towers[p].Here) o = -1; towers[p].Tick(o, p == me ? cam.position : fh.position, o >= 0 && field.Of(o).rec.defPos); } swallowed.Tick(); pile.Tick(); if (choosing && marked && pile.Open) pile.Say(0, Settles ? Keyed(Txt.Of("confirm"), true) : Txt.Of("confirm"));
+            field.Tick(); for (int p = 0; p < 2; p++) { int u = over ? -1 : field.JailOf(p); if (u >= 0 && !field.Of(u).Settled && !jails[p].Closed) u = -1; jails[p].Tick(u, p == me ? cam.position : fh.position); int o = field.TowerOf(p); if (o >= 0 && !field.Of(o).Settled && !towers[p].Here) o = -1; towers[p].Tick(o, p == me ? cam.position : fh.position, o >= 0 && field.Of(o).rec.defPos); } swallowed.Tick(); pile.Tick(); { bool his = Cockpit.On && pile.Open && pile.Two && pile.Player != me; hud.Tick(his, cam, FoeName, his ? FoeCards : null, board.Count(Loc.Deck, 1 - me), board.Count(Loc.Extra, 1 - me)); } if (choosing && marked && pile.Open) pile.Say(0, Settles ? Keyed(Txt.Of("confirm"), true) : Txt.Of("confirm"));
             Points(fh, cam.position); if (over && ended_) Admiring(cam.position);
             Lost(); Afar();
             Follow();
@@ -1277,7 +1305,8 @@ namespace Duell
             if (stage_ != Pick_.None) { best = stage_ == Pick_.Mine ? field.Of(chosen) : goal == Player ? null : field.Of(goal); atFoe = stage_ == Pick_.Foe && goal == Player; onFoe = false; }      // the stick chooses, wherever the controller points
             if (best != aim) { if (best != null) rig.Buzz(.15f); if (best != null && !(best == lastAim && (Clock.Now - lastAimAt < .5f || lastRead == best && Clock.Now - lastReadAt < .8f))) aimSince = Clock.Now; aim = best; field.hover = best; } if (aim != null) { lastAim = aim; lastAimAt = Clock.Now; if (Clock.Now - aimSince > .25f && rig.Palm > -.2f) { steady = aim; steadyAt = Clock.Now; steadySince = aimSince; } } if ((atFoe || onFoe) && !was) rig.Buzz(.15f);
             bool prey = hunts && aim != null, foe = atFoe; if (hunter) arc ??= new AimArc(transform);
-            arc?.Tick(hunter, hunter ? hunter.Ground : default, prey ? aim.Ground : foe ? chest : aimSpot, prey ? aim.Ground : foe ? body.feet : aimSpot, prey ? aim.Span : foe ? Mathf.Max(.8f * foeSize, .36f * field.unit) : .26f, prey || foe, prey || foe ? Look.Coral * 1.4f : Look.Mint);
+            if (!hunter && Ahead is FieldCard goes && goes) { bool him = ahead.Value.at == Player; var goal_ = him ? null : field.Of(ahead.Value.at); arc ??= new AimArc(transform); arc.Tick(goes, goes.Ground, him ? chest : goal_.Ground, him ? body.feet : goal_.Ground, him ? Mathf.Max(.8f * foeSize, .36f * field.unit) : goal_.Span, true, Look.Coral * 1.4f); }
+            else arc?.Tick(hunter, hunter ? hunter.Ground : default, prey ? aim.Ground : foe ? chest : aimSpot, prey ? aim.Ground : foe ? body.feet : aimSpot, prey ? aim.Span : foe ? Mathf.Max(.8f * foeSize, .36f * field.unit) : .26f, prey || foe, prey || foe ? Look.Coral * 1.4f : Look.Mint);
             pointed ??= new AimFrame(transform); pointed.Tick(prey ? null : aim, ask != null && ask.kind == Ask.Cards && aim != null && For(aim.rec.uid).Count > 0 || stage_ == Pick_.Mine ? Look.Mint : Look.Paper, eye, aim != null && Behind(aim), onFoe ? body.feet : (Vector3?)null, Mathf.Max(.8f * foeSize, .36f * field.unit)); bonds.Tick(field, aim ? aim : Reads ? taken : null, rig.Cam.transform.position);
             if (!line) { line = new GameObject("Zeiger").AddComponent<LineRenderer>(); line.transform.SetParent(transform, false); line.sharedMaterial = Look.Mat(Look.Mint); line.startWidth = .001f; line.endWidth = .004f; line.positionCount = 2; }
             line.enabled = !hunts && stage_ == Pick_.None && (aim != null || onFoe); if (line.enabled) { line.SetPosition(0, tip); line.SetPosition(1, onFoe ? chest : aim.Meets(new Ray(eye, way)).HasValue ? aim.card.root.position : aim.Ground + Vector3.up * .03f); }
@@ -1426,7 +1455,7 @@ namespace Duell
         public void Clear(bool again)
         {
             if (cleared) return; cleared = true; StopAllCoroutines(); arm.Settle(); foeArm?.Settle(); Calm();
-            PokeButton.Blocked = false; if (afar) Destroy(afar.gameObject); arm.Touched -= Zoned; arm.FoeTouched -= FoeKey; arm.LogTouched -= LogKey; log.Close(); if (pulled != null) pulled.Dispose(); lifted?.card.Dispose(); rests?.card.Dispose(); lifted = rests = null; Unlay(); fetched?.card.Dispose(); fetched = null; pile.Dispose(); side.Clear(); plate.Dispose(); foreach (var j in jails) j.Dispose(); foreach (var t in towers) t.Dispose(); sign.Off(); rig.Shade = Color.black; rig.Dim(0); ClosePanel(); Unframe(); EndEarly(); Unpoint(); arc?.Dispose(); pointed?.Dispose(); bonds.Dispose(); arm.Light(null); EndRead(); foeReads.Dispose(); hand.Dispose(); foeHand.Dispose(); field.Dispose(); if (!again) { arm.Idle(true); foeArm?.Idle(true); }
+            PokeButton.Blocked = false; if (afar) Destroy(afar.gameObject); arm.Touched -= Zoned; arm.FoeTouched -= FoeKey; arm.LogTouched -= LogKey; log.Close(); if (pulled != null) pulled.Dispose(); lifted?.card.Dispose(); rests?.card.Dispose(); lifted = rests = null; Unlay(); fetched?.card.Dispose(); fetched = null; pile.Dispose(); hud.Dispose(); Cockpit.Tick(null, false); side.Clear(); plate.Dispose(); foreach (var j in jails) j.Dispose(); foreach (var t in towers) t.Dispose(); sign.Off(); rig.Shade = Color.black; rig.Dim(0); ClosePanel(); Unframe(); EndEarly(); Unpoint(); arc?.Dispose(); pointed?.Dispose(); bonds.Dispose(); arm.Light(null); EndRead(); foeReads.Dispose(); hand.Dispose(); foeHand.Dispose(); field.Dispose(); if (!again) { arm.Idle(true); foeArm?.Idle(true); }
         }
     }
 }

@@ -122,15 +122,17 @@ namespace Duell
         // ---- graveyard
         static IEnumerator Fog(Stage s, float dim = .4f) { s.Dim(dim); s.Sound("ghost", s.Home); for (int i = 0; i < 9; i++) { s.Puff(V(Rnd(-.7f, .7f), .06f, s.Mine * Rnd(.1f, .8f)), Hex("8fb8a2"), 2, .4f, .2f, .02f, .15f, 2f); yield return s.Wait(.05f); } }
         static readonly string[] Stones = { "grabstein1", "grabstein2", "grabstein3", "grabstein4" };
-        static void Stone(Stage s, Transform g, float r, int i, int n, float size, bool quick, Color glow) { float a = i * 6.28f / n + 2.6f + Mathf.Sin(i * 5.1f) * .15f; var p = s.Part(Stones[i % 4], On(a, r), size * (1 - .13f * (i * 7 % 3)), a * 57.3f + 180 + Mathf.Sin(i * 3.3f) * 16, null, g); p.Edge(glow); s.After(quick ? 0 : i * .13f, () => { s.Go(RiseIn(s, p, g, quick ? .3f : .75f)); s.Sound("rock", s.L(g.position)); }); }
         /// <summary>Like Rise, for things in a group that walks along.</summary>
         static IEnumerator RiseIn(Stage s, Part p, Transform g, float time) { var h = p.home; p.Floor(s.Ground); var q = p.t.localRotation; int n = 0; yield return s.Over(time, t => { if (!p.Alive) return; p.t.localPosition = h - Up * 1.15f * p.size * (1 - Stage.Back(t)); p.t.localRotation = q * Quaternion.Euler(0, 0, Mathf.Sin(t * 38) * 3 * (1 - t)); if (++n % 6 == 0) s.Puff(s.L(g.TransformPoint(h)) + Up * .02f, Hex("6a5846"), 1, .14f, .06f, .05f, .12f, .8f); }); }
-        /// <summary>A small graveyard around the monster that stays as long as the card that brought it back.</summary>
-        static void Yard(Stage s, FieldCard k, bool quick, int n = 5, Color? glow = null)
+        /// <summary>A heap of earth breaks open under the monster, and what stays as long as the card that brought it back is one small gravestone: behind it at the edge of its place, where it is in nobody's way.</summary>
+        static void Yard(Stage s, FieldCard k, bool quick, Color? glow = null)
         {
-            if (!k || s.group) return; var c = glow ?? Ghost; var g = s.group = s.Follow(k); float r = Mathf.Max(.3f, s.Wide(k) + .12f); for (int i = 0; i < n; i++) Stone(s, g, r, i, n, .24f, quick, c); var hill = s.Part("grabhuegel", Up * -.01f, .34f, 0, null, g); s.Go(RiseIn(s, hill, g, .5f));
-            float wait = 3; s.Always(dt => { if (!g) return; var at = g.localPosition; if (UnityEngine.Random.value < dt * 2.2f) s.Puff(at + On(Rnd(0, 6.3f), r * Rnd(.4f, 1.2f), .05f), Hex("8fcdb0", .9f), 1, .26f, .05f, .02f, .06f, 2.4f); if (UnityEngine.Random.value < dt * 1.5f) s.Sparks(at + On(Rnd(0, 6.3f), r, .1f), c, 1, .05f, .03f, .03f, 2.5f); if ((wait -= dt) < 0) { wait = Rnd(9, 17); s.Go(Spook(s, at + On(Rnd(0, 6.3f), r * 1.05f))); } });
+            if (!k || s.group) return; var c = glow ?? Ghost; var g = s.group = s.Follow(k); float away = -Stage.Side(s.view.me); var stone = s.Part(Stones[Mathf.Abs(k.rec.uid) % 4], V(.17f * away, 0, .15f * away), .15f, away > 0 ? 8 : 188, null, g); stone.Edge(c); s.Go(RiseIn(s, stone, g, quick ? .3f : .8f)); s.Sound("rock", s.L(g.position));
+            if (!quick) { var hill = s.Part("grabhuegel", Up * -.01f, .34f, 0, null, g); s.Go(RiseIn(s, hill, g, .5f)); s.After(2.2f, () => s.Go(Sinks(s, hill))); for (int i = 0; i < 4; i++) { int n = i; s.After(n * .16f, () => { if (g) s.Dust(g.localPosition + On(n * 1.6f, .12f), .16f); }); } }
+            s.Always(dt => { if (g && UnityEngine.Random.value < dt * .8f) s.Puff(g.localPosition + On(Rnd(0, 6.3f), Rnd(.08f, .2f), .01f), Hex("8fcdb0", .7f), 1, .12f, .03f, .01f, .04f, 2f); });
         }
+        /// <summary>The earth settles again: nothing is left of the heap.</summary>
+        static IEnumerator Sinks(Stage s, Part p) { if (!p.Alive) yield break; var at = p.t.localPosition; yield return s.Over(1.2f, t => { if (p.Alive) { p.t.localPosition = at + Up * -.3f * p.size * t; p.Dissolve = Mathf.Clamp01(t * 1.6f - .6f); } }); if (p.Alive) p.Dissolve = 1; }
         /// <summary>Now and then a little ghost peeps out behind a stone.</summary>
         static IEnumerator Spook(Stage s, Vector3 at) { var g = s.Part("geist", at, .2f, s.ToEye(at)); g.Dissolve = 1; g.Floor(s.Ground); s.Go(s.Over(.5f, t => g.Dissolve = 1 - t * .9f)); yield return s.Over(2.4f, t => { if (g.Alive) g.t.localPosition = at + Up * (-.1f + Mathf.Sin(t * 3.14f) * .22f) + g.t.localRotation * Vector3.right * Mathf.Sin(t * 9) * .02f; }); yield return s.Fade(g, .4f); }
         static IEnumerator FromGrave(Stage s, FieldCard k)

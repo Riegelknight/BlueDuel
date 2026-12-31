@@ -41,9 +41,15 @@ namespace Duell
         public Texture Shown => front ? front.GetTexture(Map) : null;
         /// <summary>0 = unknown: both sides show the back.</summary>
         public void Set(int newId) { if (id == newId) return; id = newId; Refresh(); }
-        public void Refresh() { if (!front) return; front.SetTexture(Map, id == 0 ? CardFace.Back : big ? CardFace.Big(id) : CardFace.Get(id)); back.SetTexture(Map, both ? front.GetTexture(Map) : CardFace.Back); }
+        public void Refresh() { if (!front) return; front.SetTexture(Map, id == 0 ? CardFace.Back : big ? CardFace.Big(id) : CardFace.Get(id)); back.SetTexture(Map, both ? front.GetTexture(Map) : CardFace.Back); if (peek > 0) { float v = peek; peek = -1; Peek(v, under); } }
         /// <summary>The picture on both sides: a light image of the card, to be read from wherever one stands.</summary>
         public void Both() { both = true; Refresh(); } bool both;
+        /// <summary>A face-down card that the player knows: its back turns to glass and the picture of card id shines through, the right way up as if it lay open. 0 = not at all.</summary>
+        public void Peek(float v, int of)
+        {
+            if (!front || of == 0) v = 0; if (peek == v && (v == 0 || under == of)) return; if (!front) return; peek = v; if (v > 0) { under = of; var t = CardFace.Get(of); front.SetTexture("_Under", t); back.SetTexture("_Under", t); } front.SetFloat("_Peek", id == 0 ? v : 0); back.SetFloat("_Peek", v);
+        }
+        float peek; int under;
         float dissolve;
         /// <summary>0 = whole, 1 = gone.</summary>
         public float Dissolve { get => dissolve; set { dissolve = value; if (!front) return; front.SetFloat(Diss, value); back.SetFloat(Diss, value); if (body) body.enabled = value < .999f; if (value > 0) Rim(null); } }

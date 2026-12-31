@@ -101,7 +101,7 @@ namespace Duell
         }
 
         /// <summary>All words that are meant for the player alone stand here: whose turn it is, what does not work and why, what to do at the fist bump. Clearly below the middle of the view, so that nothing covers what one looks at. It turns with the head but does not nod with it.</summary>
-        public static Vector3 Place(float far = 1.6f) { var f = Vector3.ProjectOnPlane(Eye.forward, Vector3.up); if (f.sqrMagnitude < .01f) f = Vector3.ProjectOnPlane(Eye.up, Vector3.up); return Eye.position + (f.sqrMagnitude < .0001f ? Vector3.forward : f.normalized) * far + Vector3.down * (.17f * far); }
+        public static Vector3 Place(float far = 1.6f) { var f = Vector3.ProjectOnPlane(Eye.forward, Vector3.up); if (f.sqrMagnitude < .01f) f = Vector3.ProjectOnPlane(Eye.up, Vector3.up); return Eye.position + (f.sqrMagnitude < .0001f ? Vector3.forward : f.normalized) * far + Vector3.down * ((Cockpit.On ? .34f : .17f) * far); }
         /// <summary>One size for these words, seen from 1.6 m; the change of turns is a little larger.</summary>
         public const float Small = .075f, Large = .1f;
         /// <summary>A short hint: why something does not work, or what is missing.</summary>

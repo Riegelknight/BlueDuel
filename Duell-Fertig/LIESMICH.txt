@@ -6,7 +6,7 @@ In den Ordner "Download"      Duell-Artworks-Edison.zip    Duell-Artworks-Edison
                               Duell-Models-Quest.zip       Duell-Models-Pico.zip
 
 NEU IN DIESER FASSUNG: nur die App. Das Modell-ZIP ist seit dem 26.12.2026 dasselbe.
-Nehmt auf beiden Brillen die neue App (Quest 1.0.43, Pico 1.0.49), sonst fangen sie kein gemeinsames Duell an.
+Nehmt auf beiden Brillen die neue App (Quest 1.0.45, Pico 1.0.51), sonst fangen sie kein gemeinsames Duell an.
 Das Artwork-ZIP ist dasselbe wie vorher: Wer es schon auf der Brille hat, braucht es nicht noch einmal.
 - Neu am 29.12.: Holt ein Effekt ein Monster aufs Feld, greifst du die Karte und legst sie auf die Disk. Bestätigen musst du nichts mehr.
   Kommt eine Karte auf die Hand, bleibt sie nach dem Bestätigen gleich in deiner Hand (beides siehe KARTEN SPIELEN).
@@ -66,6 +66,10 @@ GEGEN DIE KI
 - Bergauf und bergab geht dein Spielfeld mit, und deinen Gegner siehst du auf der Höhe, auf der er wirklich fährt.
 - Die KI bleibt stehen, du kannst um sie herumfahren.
 - Beide fahren dasselbe Motorrad, der Host in Rot, der andere in Schwarz.
+- Die Mitte bleibt frei: Fragen, Stapel, Extra-Deck, Log und Menü stehen unten, wo Handkarten und Duel Disk sind, und fahren mit dir mit. Sie drehen sich erst mit, wenn du dich richtig drehst.
+  Kurze Meldungen stehen tiefer als sonst. Das Kamerabild wird in diesem Modus nie abgedunkelt.
+- Gegner anschauen: Solange du seine Karten offen hast, stehen am Blickrand oben links seine Handkarten und oben rechts Deck und Extra-Deck mit Kartenzahl. Unten liegen nebeneinander
+  Hand, Friedhof und Verbanntes. Worauf du zeigst, das fächert sich darüber auf.
 - Motorrad an dein Fahrrad anpassen: Optionen > "Motorrad anpassen" (nur bei Format 5D's zu sehen). Setz dich auf dein Fahrrad und schau nach vorn, bevor du die Seite öffnest.
   Das Motorrad steht dann unter dir. Verschieb es vor oder zurück und ändere die Größe, bis der Lenker passt. Die Räder bleiben immer am Boden.
 - Wer verliert, dessen Motorrad stürzt: im Stand kippt es um, in Fahrt überschlägt es sich, je schneller, desto weiter.
@@ -101,8 +105,10 @@ KARTEN SPIELEN
 - Monster in der Hand: Darüber steht kurz, ob es geht, z.B. "Beschwören" oder "Nicht beschwörbar". Aus dem Extra-Deck genauso,
   aber erst, wenn du die Karte herausgenommen hast. Vorher leuchtet und steht dort nichts.
 - Doch nicht: irgendwo anders loslassen, und die Karte rutscht zurück in die Hand.
-- Tribut: die Karte über das eigene Monster ziehen, es ist sofort vorgemerkt. Braucht es zwei: einfach auch über das zweite ziehen.
-  Dann loslassen, auf einem der Tribute oder auf einem freien Platz. Vom Feld der Disk wegziehen wählt alles wieder ab.
+- Tribut: die Karte auf das eigene Monster legen, es ist sofort vorgemerkt und bleibt es. Andere Monster auf dem Weg werden übergangen.
+  Braucht es zwei: weiter über das zweite ziehen. Das erste bleibt fest, das zweite ist immer das zuletzt berührte.
+  Dann loslassen, auf einem der Tribute oder auf einem freien Platz. Über einem anderen Monster losgelassen, geht die Karte zurück.
+  Von der Disk abheben wählt alles wieder ab.
 - Spezialbeschwörung aus der Hand ohne Aktivierung (z.B. Cyber Drache): Geht gerade nur sie, einfach ablegen.
   Geht auch eine normale Beschwörung oder Setzen, zählt beim Ablegen die normale. Spezial: Karte halten und A drücken, sie leuchtet golden.
   A noch einmal nimmt es zurück. Dein Gegner merkt davon nichts, bis die Karte auf der Disk liegt. Bloße Hand: Handfläche nach oben statt A.
@@ -122,7 +128,7 @@ KARTEN SPIELEN
   Pico: nur Controller.
 - Controller, alle Tasten: Trigger = nehmen, lesen, zielen.  A oder X = Ja, und die Karte in der Hand aktivieren.
   A oder X halten = bluffen.  B oder Y = Nein.  B oder Y halten = jede Reaktionsabfrage ablehnen.  Griff-Taste = Karte lesen.  Rechter Stick = blättern, in deiner Battle Phase Angreifer und Ziel wählen.  Menütaste = Menü.
-  Die Phasen und Menü, Log, "Gegner Friedhof" sind Tasten auf der Fläche, die von unten aus der Duel Disk zu dir hin aufklappt.
+  Die Phasen und Menü, Log, "Gegner Karten" sind Tasten auf der Fläche, die von unten aus der Duel Disk zu dir hin aufklappt.
 - Spiel ganz schließen: Optionen > Spiel beenden (roter Knopf). Läuft gerade ein Duell, musst du zweimal drücken.
 - Linkshänder: Optionen > Duel Disk > Rechts, dann ist alles seitenverkehrt.
 
@@ -139,13 +145,19 @@ KARTEN LESEN
 - Infobereich, über deinen Handkarten: Ein farbiger Rahmen zeigt, was mit Karten passiert ist, die Zeile darüber sagt es.
   Violett = Friedhof, Rot = verbannt, Türkis = auf die Hand, Blau = ins Deck, Weiß = aufgedeckt oder verdeckt gelegt, Gelb = Effekt.
   Du musst nichts bestätigen, er geht von selbst weg. Zum Lesen kannst du jede Karte greifen.
-- Verdeckte Karten des Gegners kannst du nicht lesen, deine eigenen schon.
-- Hellblaue Spitze über dem Gegner: Er ist am Zug. Rotes Ausrufezeichen: Er hält das Spiel an. Nichts: Es wartet auf dich.
-- Karten des Gegners: auf den Gegner zeigen und Trigger drücken, oder Taste "Gegner Friedhof" an der Duel Disk. Oben liegt sein Friedhof, darunter das Verbannte, links oben
-  sein Deck mit Kartenzahl. Der Stapel, auf den du zeigst, fächert sich auf. Beim Wischen wird
+- Verdeckte Karten des Gegners kannst du nur lesen, wenn ihr beide sie kennt (siehe unten), deine eigenen immer.
+- Hellblaue Spitze über dem Gegner: Er ist am Zug. Rotes Ausrufezeichen: Das Spiel wartet gerade auf ihn. Nichts: Es wartet auf dich.
+- Verdeckte Karten: Zeigst du auf eine eigene (Feld oder Duel Disk), wird ihre Rückseite durchsichtig, und du siehst das Bild darunter.
+  Beim Gegner geht das nur mit Karten, die ihr beide kennt, z.B. ein offenes Monster, das mit Buch des Mondes verdeckt wurde. Die kannst du
+  auch in die Hand nehmen und lesen. Werden verdeckte Karten gemischt (Magische Hüte), weiß es keiner mehr.
+- Liest jemand eine Karte, siehst du das am Band zur Karte. Deinen eigenen Zug kannst du dabei weiter machen (Angriffsziel, Tribute); erst was danach gezeigt würde, wartet, bis er fertig gelesen hat. Ein bestätigter Angriff bleibt bei dir so lange als roter Bogen stehen.
+- Karten des Gegners: auf den Gegner zeigen und Trigger drücken, oder Taste "Gegner Karten" an der Duel Disk. Oben neben dem Namen liegen sein Deck (links) und
+  Extra-Deck (rechts), die Kartenzahl steht darauf. Darunter seine Hand mit Anzahl, dann Friedhof, dann Verbanntes. In der Hand liegen die Karten offen, die du kennst
+  (gesucht und gezeigt, vom Feld zurückgegeben, oder er spielt mit offener Hand), alle anderen verdeckt. Setzt er danach etwas verdeckt, könnte es jede davon gewesen
+  sein, dann sind sie wieder verdeckt. Worauf du zeigst, das fächert sich auf. Beim Wischen wird
   er rechts dünner und links dicker. Zum Lesen nimmst du eine Karte in die Hand. "Fertig" oder B schließt.
 - Eigene Stapel: auf der Duel Disk antippen, sie fächern sich genauso vor dir auf.
-- Was ist passiert: Taste LOG an der Duel Disk. Eine Zeile antippen holt die Karte in die Hand.
+- Was ist passiert: Taste LOG an der Duel Disk. Eine Zeile antippen holt die Karte in die Hand. Solange sind deine Handkarten grau.
 
 FARBEN DER TASTEN
 - Grün = los, ja, fertig. Rot = beenden, verlassen, abbrechen. Blau = eine von mehreren Möglichkeiten. Gelb = Battle Phase und VS KI.
@@ -155,12 +167,12 @@ TASTEN AN DER DUEL DISK
 - Außerhalb eines Duells steht "Menü" dort, wo im Duell die Life Points stehen. Die Menütaste am Controller geht auch.
 - Beginnt das Duell, schwenkt die zweite Klinge nach vorn und die Fläche mit den Tasten klappt von der Unterseite der Disk zu dir hin auf.
   Groß links: die nächste Phase (BP = Battle Phase, M2 = Main Phase 2). Groß rechts: immer EP = End Phase.
-  Darunter klein: Gegner Friedhof, Menü, Log. Was gerade nicht geht, ist blass.
+  Darunter klein: Gegner Karten, Menü, Log. Was gerade nicht geht, ist blass.
 - Sitz der Disk: Optionen > Duel Disk > Anpassen. Fein oder grob verstellen, mit Controllern auch die Disk mit der freien Hand greifen
   (Griff-Taste) und hinschieben. Bloße Hände: Die Werte sind ein fester Abstand zu deinem Handgelenk, und nur die Tasten ändern sie.
   Auf der Quest gilt die Einstellung getrennt für Controller und Handtracking: Verstellt wird immer
   das, was du gerade benutzt. Auf der Seite steht nur, wie weit du vom Standard weg bist.
-- PICO: Schwebt die Disk deines Gegners über oder unter seinem Arm, stell dort "Disk des Gegners" nach.
+- PICO: Schwebt die Disk deines Gegners über oder unter seinem Arm, stell dort "Disk des Gegners" nach (fein: 1 cm auf 3 m Abstand).
 
 KARTEN ABWERFEN
 - Um deine Handkarten erscheint ein leuchtender Rahmen mit dem Grund. Karte antippen, fertig.

@@ -14,7 +14,7 @@ namespace Duell
     /// <summary>All menu pages. The MENU key on the arm device opens and closes them.</summary>
     public class Menu
     {
-        readonly Game game; Panel panel; TextMeshPro info; public Page Page { get; private set; }
+        readonly Game game; Panel panel; public Panel Plate => panel; TextMeshPro info; public Page Page { get; private set; }
         public Menu(Game g) { game = g; }
         public void Toggle() { if (Page == Page.Closed) Show(Page.Main); else Show(Page.Closed); }
 
@@ -24,8 +24,10 @@ namespace Duell
         void Open(string title, Vector2 size, Page p)
         {
             Pose? at = panel != null && panel.root ? new Pose(panel.root.position, panel.root.rotation) : (Pose?)null; Close(); Page = p; panel = new Panel(title, size);
-            if (at.HasValue) panel.At(at.Value.position, at.Value.rotation); else panel.Place(game.rig.Cam.transform, 0, .46f, .1f);
+            if (at.HasValue) panel.At(at.Value.position, at.Value.rotation); else panel.Place(game.rig.Cam.transform, 0, .46f, .1f); Low();
         }
+        /// <summary>5D's, while a duel runs: the page lies low and comes along.</summary>
+        void Low() { if (Cockpit.On) { var s = Cockpit.Seat(panel.size); panel.At(s.position, s.rotation); } }
         void Close() { way = null; fan?.Dispose(); fan = null; panel?.Dispose(); panel = null; info = null; desk?.Dispose(); desk = null; }
         /// <summary>The key B outside a duel: the same way as the key "back" of the open page. In the common room there is none, leaving it is always pressed on purpose.</summary>
         public void GoBack() { if (desk != null) desk.GoBack(); else if (way is Page p) { Sfx.Play("draw"); Show(p); } else if (Page == Page.Main || Page == Page.Files) Show(Page.Closed); }
@@ -86,7 +88,7 @@ namespace Duell
         public void Tick()
         {
             TickFiles(); if (fan != null) { if (Page == Page.Files) { fan.Tick(""); return; } if (Page == Page.Room && room != RoomState) { Show(Page.Room); return; } fan.Tick(Page == Page.Room ? RoomNote() : game.notice != "" ? $"<color=#FFC857>{game.notice}</color>" : Deck.WornName); return; }
-            if (desk != null) { desk.Tick(); return; } if (panel == null || !panel.root) return; var cam = game.rig.Cam.transform; if (Vector3.Distance(cam.position, panel.root.position) > 1.3f) panel.Place(cam);
+            if (desk != null) { desk.Tick(); return; } if (panel == null || !panel.root) return; Low(); var cam = game.rig.Cam.transform; if (!Cockpit.On && Vector3.Distance(cam.position, panel.root.position) > 1.3f) panel.Place(cam);
             switch (Page)
             {
                 case Page.Main: info.text = game.notice != "" ? $"<color=#FFC857>{game.notice}</color>" : game.InDuel ? $"<color=#93A3B3>{game.Away}</color>" : Deck.WornName; break;
@@ -157,7 +159,7 @@ namespace Duell
                 panel.Text(-.215f, -.098f, .43f, .024f, .0125f, Txt.Of("arm.now", Txt.Of(byCtl ? "arm.ctl" : "arm.hand")), Look.Gold, TextAlignmentOptions.Center);
                 panel.Text(-.215f, -.122f, .43f, .022f, .0115f, Txt.Of("arm.hand") + ":   " + ArmFit.Line(fit.hand, false), byCtl ? Look.Dim : Look.Paper, TextAlignmentOptions.Center); panel.Text(-.215f, -.144f, .43f, .022f, .0115f, Txt.Of("arm.ctl") + ":   " + ArmFit.Line(fit.controller, true), byCtl ? Look.Paper : Look.Dim, TextAlignmentOptions.Center);
             }
-            else if (Headset.Now.Lifts != 0) Row(0, -.118f, Txt.Of("arm.foe") + $"\n<size=75%><color=#93A3B3>{Mathf.Round((Settings.Now.Low - Headset.Now.Lifts) * -300) + 0f:0} cm / 3 m</color></size>", d => { Settings.Now.foeLow = Mathf.Clamp(Settings.Now.Low - d * (coarse ? .05f : .01f), -.4f, .4f); Settings.Save(); });
+            else if (Headset.Now.LiftsRow) Row(0, -.118f, Txt.Of("arm.foe") + $"\n<size=75%><color=#93A3B3>{Mathf.Round((Settings.Now.Low - Headset.Now.Lifts) * -300) + 0f:0} cm / 3 m</color></size>", d => { Settings.Now.foeLow = Mathf.Clamp(Settings.Now.Low - d * (coarse ? 5 : 1) / 300f, -.4f, .4f); Settings.Save(); });
             Back(Page.Settings);
         }
 

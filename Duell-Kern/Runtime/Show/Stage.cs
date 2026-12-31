@@ -43,7 +43,9 @@ namespace Duell
         public DuelView view; public FieldView field; public Cast cast; public Show act; public float speed = 1; public bool closing, holds, opened, waits, whole;
         /// <summary>Free places for an effect to remember its things between open, leave and close.</summary>
         public Vector3 spot; public Part a, b, c; public Sheet x, y, z; public float power; public object own; public Transform group; /// <summary>The small likeness that fetches a card from the deck.</summary>
-        public Monster little; /// <summary>An attack may show a weapon or fist that hangs in the air by itself. Not with a real model, which strikes itself, and never before the face of a player.</summary>
+        public Monster little; /// <summary>Puts what stands on a moving thing, the likeness on the duel disk, in its place again in every picture, whether it does something right now or not.</summary>
+        public Action keep; public bool sized, low, leaving; public int pulls; void LateUpdate() => keep?.Invoke();
+        /// <summary>An attack may show a weapon or fist that hangs in the air by itself. Not with a real model, which strikes itself, and never before the face of a player.</summary>
         public bool loose = true;
         readonly List<Part> parts = new List<Part>(); readonly List<Sheet> sheets = new List<Sheet>(); readonly List<CardObj> cards = new List<CardObj>(); readonly List<Material> mats = new List<Material>(); float dim, dimWant; bool dims;
 

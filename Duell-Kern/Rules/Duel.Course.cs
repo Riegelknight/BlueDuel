@@ -80,14 +80,14 @@ namespace Duell.Rules
             var k = Pile(p, l); var rest = k.ToList(); var o = new List<CardInst>(); foreach (var q in Query(p, l, 1)) { int i = rest.FindIndex(c => c.code == q.code); if (i < 0) return; o.Add(rest[i]); rest.RemoveAt(i); }
             if (rest.Count > 0) return; piles[(p, l)] = o; Lists(p);
         }
-        class Info { public uint code, status; public int pos, atk, def, level, attr; public ulong race; public bool there; }
+        class Info { public uint code, status; public int pos, atk, def, level, attr; public ulong race; public bool there, open; }
         List<Info> Query(int p, Loc l, uint flags)
         {
             var res = new List<Info>(); var b = core.QueryLocation(flags, Pl(p), (uint)l); if (b.Length < 4) return res; int end = 4 + BitConverter.ToInt32(b, 0), i = 4; Info x = null;
             while (i + 2 <= Math.Min(end, b.Length))
             {
                 int n = BitConverter.ToUInt16(b, i); i += 2; if (n == 0) { res.Add(new Info()); x = null; continue; } x ??= new Info { there = true }; uint f = BitConverter.ToUInt32(b, i); int v = n >= 8 ? BitConverter.ToInt32(b, i + 4) : 0;
-                if (f == 0x80000000) { res.Add(x); x = null; } else if (f == 1) x.code = (uint)v; else if (f == 2) x.pos = v; else if (f == 0x10) x.level = v; else if (f == 0x40) x.attr = v; else if (f == 0x80) x.race = n >= 12 ? BitConverter.ToUInt64(b, i + 4) : (uint)v; else if (f == 0x100) x.atk = v; else if (f == 0x200) x.def = v; else if (f == 0x80000) x.status = (uint)v; i += n;
+                if (f == 0x80000000) { res.Add(x); x = null; } else if (f == 1) x.code = (uint)v; else if (f == 2) x.pos = v; else if (f == 0x10) x.level = v; else if (f == 0x40) x.attr = v; else if (f == 0x80) x.race = n >= 12 ? BitConverter.ToUInt64(b, i + 4) : (uint)v; else if (f == 0x100) x.atk = v; else if (f == 0x200) x.def = v; else if (f == 0x80000) x.status = (uint)v; else if (f == 0x100000) x.open = n > 4 && b[i + 4] != 0; i += n;
             }
             return res;
         }
@@ -100,6 +100,8 @@ namespace Duell.Rules
             if (!fresh) return; fresh = false;
             for (int p = 0; p < 2; p++)
             {
+                // played with an open hand (The Eye of Truth, Respect Play): the core says of every card whether it is public
+                if (P[p].hand.Count > 0) { var h = Pile(p, Loc.Hand); var l = Query(p, Loc.Hand, 0x100001); for (int i = 0; i < h.Count && i < l.Count; i++) if (l[i].open && l[i].code == h[i].code) h[i].seen = true; }
                 if (P[p].Mons.Any()) { var l = Query(p, Loc.Mon, 0x803d3); for (int i = 0; i < 5 && i < l.Count; i++) { var c = P[p].mon[i]; var q = l[i]; if (c == null || !q.there) continue; c.atk = Math.Max(0, q.atk); c.dfs = Math.Max(0, q.def); c.level = q.level & 0xff; c.negated = (q.status & 1) != 0 && c.faceUp && !c.def.Is(Sub.Normal); c.attr = Word(Attrs, (ulong)q.attr, c.attr); c.race = Word(Races, q.race, c.race).ToLowerInvariant(); if (!c.def.IsMonster) AsMonster(c); } }
                 if (P[p].Sps.Any()) { var l = Query(p, Loc.Sp, 0x80001); for (int i = 0; i < 6 && i < l.Count; i++) if (P[p].sp[i] is CardInst c && l[i].there) c.negated = (l[i].status & 1) != 0 && c.faceUp; }
             }
@@ -163,17 +165,17 @@ namespace Duell.Rules
                 case 1: Log("Antwort abgelehnt: " + (last != null ? last[0].ToString() : "?")); if (++refused > 6) throw new Exception("Regelkern nimmt keine Antwort an, Frage " + last?[0]); if (last != null) Question(last); return;
                 case 2: { int t = r.B(), p = Us(r.B()); ulong v = r.L(); if (t == 3) hint = v; else if (t >= 4 && t <= 10 && t != 5) Tells(t, p, v); break; }
                 case 5: { int p = r.B(), why = r.B(); if (p > 1) Win(2, "draw"); Win(Us(p), why == 2 ? "deckout" : why <= 1 ? "lp" : why == 0x10 ? "hand" : why == 0x11 ? "countdown" : "card"); break; }
-                case 30: case 42: { int p = Us(r.B()), n = r.I(); for (int i = 0; i < n; i++) if (Card(r) is CardInst c) Say(NoteKind.Reveal, c.owner, c); break; }
+                case 30: case 42: { int p = Us(r.B()), n = r.I(); for (int i = 0; i < n; i++) if (Card(r) is CardInst c) { c.seen = true; Say(NoteKind.Reveal, c.owner, c); } break; }
                 case 31: { int p = Us(r.B()), n = r.I(); var l = new List<CardInst>(); for (int i = 0; i < n; i++) if (Card(r) is CardInst c) l.Add(c); Shows(p, l); break; }
-                case 32: { int p = Us(r.B()); Reorder(p, Loc.Deck); if (turn > 0) Say(NoteKind.Shuffle, p); break; }
+                case 32: { int p = Us(r.B()); Reorder(p, Loc.Deck); foreach (var x in P[p].deck) x.seen = false; if (turn > 0) Say(NoteKind.Shuffle, p); break; }
                 case 33: Reorder(Us(r.B()), Loc.Hand); break; case 39: Reorder(Us(r.B()), Loc.Extra); break;
                 case 35: Swapped(Us(r.B())); break;
                 case 36:
                     {
-                        var l = (Loc)r.B(); int n = r.B(); var a = new List<Where>(); for (int i = 0; i < n * 2; i++) a.Add(Loc_(r)); var c = a.Take(n).Select(w => At(w)).ToList(); if (c.Any(x => x == null)) break; int own = c[0].ctrl;
+                        var l = (Loc)r.B(); int n = r.B(); var a = new List<Where>(); for (int i = 0; i < n * 2; i++) a.Add(Loc_(r)); var c = a.Take(n).Select(w => At(w)).ToList(); foreach (var x in c) if (x != null) { x.seen = false; x.stamp++; } if (c.Count == 0 || c.Any(x => x == null)) break; int own = c[0].ctrl;
                         // face-down cards change places: from now on nobody but the core knows which is which
                         var codes = Query(own, l, 1); var row = l == Loc.Mon ? P[own].mon : P[own].sp; var rest = c.ToList(); foreach (var w in a.Take(n)) { if (w.seq >= codes.Count) continue; var x = rest.FirstOrDefault(y => y.code == codes[w.seq].code) ?? rest[0]; rest.Remove(x); row[w.seq] = x; x.seq = w.seq; x.stamp++; x.seen = false; }
-                        Say(NoteKind.Shuffle, own, c[0]); break;
+                        Say(NoteKind.Shuffle, own, null, null, (int)l, "set:" + string.Join(",", a.Take(n).Select(w => w.seq))); break;
                     }
                 case 40:
                     {
@@ -187,13 +189,13 @@ namespace Duell.Rules
                 case 50: Moved(r); break;
                 case 53:
                     {
-                        uint code = r.U(); int p = Us(r.B()); var l = (Loc)r.B(); int q = r.B(), from = r.B(), to = r.B(); var c = At(p, l, q); if (c == null) break; bool up = (to & 5) != 0, was = (from & 5) != 0; c.faceUp = up; c.defPos = l == Loc.Mon && (to & 12) != 0; if (l != Loc.Mon) break;
+                        uint code = r.U(); int p = Us(r.B()); var l = (Loc)r.B(); int q = r.B(), from = r.B(), to = r.B(); var c = At(p, l, q); if (c == null) break; bool up = (to & 5) != 0, was = (from & 5) != 0; c.faceUp = up; c.defPos = l == Loc.Mon && (to & 12) != 0; if (was && !up) c.seen = true; if (l != Loc.Mon) break;
                         fresh = true; if (up && !was) Say(NoteKind.Flip, p, c); else if (!up && was) { c.stamp++; c.seen = true; Say(NoteKind.Set, p, c); } else { Stir(); Say(NoteKind.Position, p, c); } break;
                     }
                 case 54: { uint code = r.U(); var c = At(Loc_(r)); if (c != null) { Stir(); Say(NoteKind.Set, c.ctrl, c); } break; }
                 case 55:
                     {
-                        uint a1 = r.U(); var w1 = Loc_(r); uint a2 = r.U(); var w2 = Loc_(r); var x = At(w1); var y = At(w2); if (x == null || y == null) break; Out(x); Out(y); In(x, w2.p, w2.l, w2.seq, w1.pos); In(y, w1.p, w1.l, w1.seq, w2.pos); if (w1.p != w2.p) { Say(NoteKind.Control, w2.p, x); Say(NoteKind.Control, w1.p, y); } break;
+                        uint a1 = r.U(); var w1 = Loc_(r); uint a2 = r.U(); var w2 = Loc_(r); var x = At(w1); var y = At(w2); if (x == null || y == null) break; Out(x); Out(y); In(x, w2.p, w2.l, w2.seq, w1.pos); In(y, w1.p, w1.l, w1.seq, w2.pos); if (w1.p != w2.p) { x.seen = y.seen = true; Say(NoteKind.Control, w2.p, x); Say(NoteKind.Control, w1.p, y); } break;
                     }
                 case 60: { uint code = r.U(); var c = At(Loc_(r)); if (c == null) break; came = c; c.turnSummoned = turn; Say(NoteKind.Summon, c.ctrl, c, null, tributes); tributes = 0; coming = true; break; }
                 case 61: case 63: case 65: if (coming && came != null && came.ctrl == active || by_) Startle(); coming = by_ = false; break;
@@ -223,7 +225,7 @@ namespace Duell.Rules
                     {
                         int p = k == 81 ? Us(r.B()) : 0, n = r.I(); for (int i = 0; i < n; i++) { var t = At(Loc_(r)); if (t == null || k == 81 || !targeting || chain.Count == 0) continue; var l = chain[chain.Count - 1]; if (l.targets.Contains(t)) continue; l.targets.Add(t); Say(NoteKind.Target, l.player, l.card, t); } break;
                     }
-                case 90: { int p = Us(r.B()), n = r.I(); for (int i = 0; i < n; i++) { uint code = r.U(); r.I(); var c = At(p, Loc.Deck, Pile(p, Loc.Deck).Count - 1, code); if (c == null) continue; Out(c); Reset(c); In(c, p, Loc.Hand, 999, 8); Say(NoteKind.Draw, p, c); } break; }
+                case 90: { int p = Us(r.B()), n = r.I(); for (int i = 0; i < n; i++) { uint code = r.U(); int pos = r.I(); var c = At(p, Loc.Deck, Pile(p, Loc.Deck).Count - 1, code); if (c == null) continue; bool open = c.seen || (pos & 5) != 0; Out(c); Reset(c); In(c, p, Loc.Hand, 999, 8); c.seen = open; Say(NoteKind.Draw, p, c); } break; }
                 case 91: { int p = Us(r.B()), n = r.I(); P[p].lp = Math.Max(0, P[p].lp - n); Say(NoteKind.Damage, p, Now ?? (attacker != null && attacker.ctrl == p ? target ?? attacker : attacker), null, n); break; }
                 case 92: { int p = Us(r.B()), n = r.I(); P[p].lp += n; Say(NoteKind.Heal, p, Now, null, n); break; }
                 case 94: { int p = Us(r.B()), n = r.I(), d = n - P[p].lp; P[p].lp = n; if (d != 0) Say(d < 0 ? NoteKind.Pay : NoteKind.Heal, p, Now, null, Math.Abs(d)); break; }
@@ -272,15 +274,24 @@ namespace Duell.Rules
         {
             Why y = 0; if ((w & 0x20) != 0) y |= Why.Battle; if ((w & 0x40) != 0) y |= Why.Effect; if ((w & 0x80) != 0) y |= Why.Cost; if ((w & 2) != 0) y |= Why.Tribute; if ((w & 8) != 0 && (w & 0x10) == 0 && (w & 2) == 0) y |= Why.Material; if (!chained && (w & 10) != 0 || (w & 0x540) == 0x400 || (w & 0x300) != 0 || (w & 0x10) != 0) y |= Why.Rule; return y;
         }
+        /// <summary>
+        /// A card leaves the hand: what does the other player still know of the rest? Face-down (set, back into the deck) it could have been any of them, so nothing is certain any more, unless they knew the whole hand: then they also know what was set.
+        /// Openly: if it is a second copy of a known card, nobody can tell which of the two it was, and the known one counts as played.
+        /// </summary>
+        bool Leaves(CardInst c, bool openly)
+        {
+            var h = P[c.owner].hand; if (openly) { if (!c.seen && h.FirstOrDefault(x => x != c && x.seen && x.code == c.code) is CardInst twin) twin.seen = false; return true; }
+            if (h.All(x => x.seen)) return true; foreach (var x in h) x.seen = false; return false;
+        }
         void Moved(Reader r)
         {
             uint code = r.U(); var a = Loc_(r); var b = Loc_(r); uint why = r.U(); var c = a.l == 0 ? NewToken(code, b.p) : At(a, code); if (c == null) { Log($"Zug ohne Karte {code} {a.l} {a.seq}"); return; }
             bool chained = chain.Count > 0; var y = Why_(why, chained); var by = Now; var from = c.loc; bool field = c.OnField, stays = field && (b.l & Loc.Field) != 0;
             if (field && !stays && (why & 1) != 0) Say(NoteKind.Destroyed, c.ctrl, c, (y & Why.Battle) != 0 ? c == attacker ? target : attacker : by, (int)y);
             if ((why & 2) != 0 && (why & 0x10) != 0) tributes++; if (by?.def.name == "Future Fusion" && a.l == Loc.Deck && (why & 8) != 0) Say(NoteKind.Sign, by.ctrl, by, null, ++fused, "pick");
-            int was = c.ctrl; bool open = c.OnField ? c.faceUp || c.seen : c.loc == Loc.Grave || c.loc == Loc.Banish && c.faceUp; Out(c); if (!stays) Reset(c); else if (a.l != b.l) { c.stamp++; if (c.trueDef != null) { c.def = c.trueDef; c.trueDef = null; } }
+            int was = c.ctrl; bool open = c.OnField ? c.faceUp || c.seen : c.loc == Loc.Hand ? b.l != Loc.Hand && Leaves(c, b.l == Loc.Grave || (b.pos & 5) != 0) : c.loc == Loc.Grave || c.loc == Loc.Banish && c.faceUp || c.loc == Loc.Deck && c.seen; Out(c); if (!stays) Reset(c); else if (a.l != b.l) { c.stamp++; if (c.trueDef != null) { c.def = c.trueDef; c.trueDef = null; } }
             if (b.l == 0 || c.def.Is(Sub.Token) && (b.l & Loc.Field) == 0) { c.loc = Loc.None; c.equipTo = c.link = null; Say(NoteKind.Move, c.owner, c, null, (int)from, y.ToString()); return; }
-            if ((b.l & Loc.Field) == 0) c.owner = b.p; In(c, b.p, b.l, b.seq, b.pos); c.seen = open && b.l != Loc.Deck; fresh = true; if (!field && c.OnField) c.turnPlaced = turn;
+            if ((b.l & Loc.Field) == 0) c.owner = b.p; In(c, b.p, b.l, b.seq, b.pos); c.seen = open && b.l != Loc.Deck || stays && was != c.ctrl; /* it changed sides: the one knew it, the other one may look at it now */ fresh = true; if (!field && c.OnField) c.turnPlaced = turn;
             if (!c.OnField) { foreach (var x in cards) { if (x.link == c) x.link = null; if (x.equipTo == c) x.equipTo = null; } Say(NoteKind.Move, c.owner, c, null, (int)from | (int)b.l << 8, y + ((why & 0x4000) != 0 ? ", Discard" : "")); return; }
             if (a.l == Loc.Mon && b.l == Loc.Mon) { if (was != c.ctrl) Say(NoteKind.Control, c.ctrl, c); return; }
             // it lies on the field: usually the next message says how it came there

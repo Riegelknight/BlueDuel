@@ -14,6 +14,8 @@ Shader "Duell/Solid"
         _Grey ("Grau", Range(0,1)) = 0
         _Floor ("Boden", Float) = -1000
         _Fine ("Schrift scharf", Range(0,1)) = 0
+        _Under ("Darunter", 2D) = "black" {}
+        _Peek ("Durchsicht", Range(0,1)) = 0
         [Enum(Off,0,Front,1,Back,2)] _Cull ("Seiten", Float) = 2
     }
     SubShader
@@ -28,9 +30,9 @@ Shader "Duell/Solid"
             #pragma fragment Frag
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+            TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap); TEXTURE2D(_Under);
             CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST, _BaseColor, _Edge, _Glow; float _Lit, _Dissolve, _Grain, _UvNoise, _Grey, _Cull, _Floor, _Fine;
+            float4 _BaseMap_ST, _BaseColor, _Edge, _Glow; float _Lit, _Dissolve, _Grain, _UvNoise, _Grey, _Cull, _Floor, _Fine, _Peek;
             CBUFFER_END
             struct A { float4 pos : POSITION; float3 n : NORMAL; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct V { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float3 n : TEXCOORD1; float3 w : TEXCOORD2; UNITY_VERTEX_OUTPUT_STEREO };
@@ -58,6 +60,8 @@ Shader "Duell/Solid"
                     c += SAMPLE_TEXTURE2D_BIAS(_BaseMap, sampler_BaseMap, i.uv + x * .375 - y * .125, -.8).rgb; c += SAMPLE_TEXTURE2D_BIAS(_BaseMap, sampler_BaseMap, i.uv - x * .375 + y * .125, -.8).rgb; c *= .25;
                 }
                 else c = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb;
+                // the back of a card turns to glass: its picture shines through, the pattern of the back stays on top of it
+                if (_Peek > .001) c = lerp(c, SAMPLE_TEXTURE2D_BIAS(_Under, sampler_BaseMap, i.uv, -.5).rgb, _Peek * .68);
                 c *= _BaseColor.rgb;
                 float3 n = normalize(i.n) * IS_FRONT_VFACE(front, 1, -1);
                 float l = saturate(dot(n, normalize(float3(.35, .85, -.4)))) * .55 + n.y * .12 + .55;
@@ -84,7 +88,7 @@ Shader "Duell/Solid"
             #pragma multi_compile_instancing
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             CBUFFER_START(UnityPerMaterial)
-            float4 _BaseMap_ST, _BaseColor, _Edge, _Glow; float _Lit, _Dissolve, _Grain, _UvNoise, _Grey, _Cull, _Floor, _Fine;
+            float4 _BaseMap_ST, _BaseColor, _Edge, _Glow; float _Lit, _Dissolve, _Grain, _UvNoise, _Grey, _Cull, _Floor, _Fine, _Peek;
             CBUFFER_END
             struct A { float4 pos : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct V { float4 pos : SV_POSITION; float y : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };

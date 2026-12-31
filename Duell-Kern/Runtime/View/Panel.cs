@@ -29,6 +29,8 @@ namespace Duell
             var f = Vector3.ProjectOnPlane(eye.forward, Vector3.up); f = Quaternion.Euler(0, yaw, 0) * (f.sqrMagnitude < .001f ? Vector3.forward : f.normalized);
             var p = eye.position + f * dist + Vector3.down * down; root.SetPositionAndRotation(p, Quaternion.LookRotation(p - eye.position));
         }
+        /// <summary>The fingertip is at the plate, a little before or behind it.</summary>
+        public bool Near(Vector3 tip) { if (!root || !root.gameObject.activeInHierarchy) return false; var l = root.InverseTransformPoint(tip); return Mathf.Abs(l.x) < size.x / 2 + .03f && Mathf.Abs(l.y) < size.y / 2 + .03f && l.z > -.14f && l.z < .1f; }
         /// <summary>How far away the ray meets the plate, or a huge number.</summary>
         public float Hit(Ray r)
         {
