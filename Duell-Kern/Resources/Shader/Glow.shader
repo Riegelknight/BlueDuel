@@ -1,4 +1,4 @@
-// Light effects: particles, rings, beams and the ground of a field spell. _Form: 0 dot, 1 ring, 2 beam, 3 ground picture (_Solid = how soft its rim is), 4 shield, 5 card place (_Size = width / height), 6 soft shadow, 7 rainbow bar (_Size = how full, colour = frame), 8 light through a slit into mist (slit at the bottom, two thirds as wide as the picture), 9 low light rising from an edge (edge at the bottom).
+// Light effects: particles, rings, beams and the ground of a field spell. _Form: 0 dot, 1 ring, 2 beam, 3 ground picture (_Solid = how soft its rim is), 4 shield, 5 card place (_Size = width / height, _Cut below 0 = only the line, nothing over the card), 6 soft shadow, 7 rainbow bar (_Size = how full, colour = frame), 8 light through a slit into mist (slit at the bottom, two thirds as wide as the picture), 9 low light rising from an edge (edge at the bottom).
 Shader "Duell/Glow"
 {
     Properties
@@ -66,7 +66,7 @@ Shader "Duell/Glow"
                     float4 pic = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, q); c = pic.rgb * 1.05;
                     a = pic.a * smoothstep(_Size, _Size * (1 - .8 * _Solid), r + sin(atan2(p.y, p.x) * 9 + t) * .015); c += _BaseColor.rgb * max(smoothstep(.12, 0, abs(r - _Size * .86)), smoothstep(.035, 0, abs(y - _Cut + .05)) * .6) * _Solid * 2; a *= smoothstep(_Cut, _Cut - .07, y + sin(p.x * 14 + t) * .006);
                 }
-                else if (_Form > 4.5) { float2 q = (.5 - abs(i.uv - .5)) * float2(_Size, 1); float e = min(q.x, q.y); a = saturate(1 - abs(e - .035) / .016) + saturate(1 - abs(e - .035) / .06) * .3 + .1; }
+                else if (_Form > 4.5) { float2 q = (.5 - abs(i.uv - .5)) * float2(_Size, 1); float e = min(q.x, q.y); a = saturate(1 - abs(e - .035) / .016) + saturate(1 - abs(e - .035) / .06) * .3 + .1; if (_Cut < 0) a = saturate(1 - abs(e - .035) / .016) + saturate(1 - abs(e - .035) / .024) * .3; }
                 else { float2 h = frac(i.uv * float2(7, 9) + float2(floor(i.uv.y * 9) * .5, 0)) - .5; float e = smoothstep(.34, .5, max(abs(h.x), abs(h.y))); a = saturate(1 - pow(r, 4)) * (.18 + e * .6); }
                 a *= _BaseColor.a * i.col.a; c *= i.col.rgb;
                 return half4(c * a, saturate(a * (_Form > 2.5 && _Form < 3.5 ? 1 : _Solid * 2)));

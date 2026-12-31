@@ -18,15 +18,8 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
    browser - it lands directly in **Download** - or copy the APK from your PC into **Download**.
 2. In **Download** tap the three dots (...) next to the APK → *Open with* → **Package installer**.
    The game appears under **Unknown Sources**.
-3. Put your artwork and model ZIPs into **Download** and grant file access once on first launch:
-   the game unpacks them, updates itself and deletes each ZIP only once everything arrived
-   completely. New files can be added the same way later - no reinstall, no APK rebuild.
-   - `Duell-Artworks*.zip` → `Karten/<ID>.jpg` or `.png` (file name = card ID, e.g. `46986414.jpg`;
-     optional `holo_<ID>.jpg` and custom frames per [`Kartenvorlagen.txt`](Quest-Duell/Kartenvorlagen.txt)).
-   - `Duell-Models-Quest*.zip` → `Modelle/` with `.bundle` + `lokal.txt`, built in Unity via
-     **Duell → Modellpaket bauen** from `Assets/Importe/Monster/<ID>_<Name>/` (`.fbx`, `.obj`,
-     `.glb`, `.gltf`; `01J` version wins, `idle` animation = standing). See
-     [`Assets/Importe/LIESMICH.txt`](Quest-Duell/Assets/Importe/LIESMICH.txt).
+3. Start the game and grant file access. Done - all that is missing now are the
+   [pictures and holograms](#artworks-holograms--3d-models).
 4. *Optional:* install [CX File Explorer](https://cxfileexplorer.com/) once from the Quest browser
    to copy APKs and ZIPs between PC and Quest without developer mode.
 
@@ -41,15 +34,28 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
    on - Android 10 needs it to find opponents over Bluetooth. After that it runs offline.
 4. Unlock developer mode: **Pico Settings → General → About** → tap **Software Version** 7 times.
    Then **Pico Settings → Developer → turn off Boundary (Guardian)**. Mind your room.
-5. Put your artwork and model ZIPs into **Download**; the game unpacks them, updates itself and
-   deletes each ZIP only once everything arrived completely. New files can be added the same way
-   later - no reinstall, no APK rebuild.
-   - `Duell-Artworks*.zip` → `Karten/<ID>.jpg` or `.png` (file name = card ID, e.g. `46986414.jpg`;
-     optional `holo_<ID>.jpg` and custom frames per [`Kartenvorlagen.txt`](Quest-Duell/Kartenvorlagen.txt)).
-   - `Duell-Models-Pico*.zip` → `Modelle/` with `.bundle` + `lokal.txt`, built in Unity via
-     **Duell → Modellpaket bauen** from `Assets/Importe/Monster/<ID>_<Name>/` (`.fbx`, `.obj`;
-     `01J` version wins, `idle` animation = standing). See
-     [`Assets/Importe/LIESMICH.txt`](Pico-Duell/Assets/Importe/LIESMICH.txt).
+5. All that is missing now are the [pictures and holograms](#artworks-holograms--3d-models).
+
+### Artworks, holograms & 3D models
+
+*For legal reasons there are no pictures here. A small program for your Windows PC gets them for you
+and packs them ready for the game - do it once, it fits both Quest and PICO.*
+
+1. Download and install:
+   - [`BlueDuel-Bilder-Paket.zip`](https://github.com/Riegelknight/BlueDuel/releases/latest) (unzip it)
+   - [Python 3.11](https://www.python.org/downloads/release/python-3119/)
+   - [YGO Omega](https://omega.duelistsunite.org/) - start it once and let it finish loading, the
+     holograms come from there
+2. Double-click **`Start.bat`** → **Start**. The artworks come from
+   [YGOPRODeck](https://ygoprodeck.com/) automatically.
+3. Copy `Duell-Artworks-BlueDuel.zip` from the folder `Fertig` into **Download** on your headset and
+   start the game. It unpacks everything by itself.
+
+**Your own pictures?** Put them as `<card ID>.jpg` into a folder `Eigene-Bilder` next to `Start.bat`
+and press **Start** again.
+
+**3D models** are an extra: without them every monster appears as a hologram. How to add your own is
+described under [For developers](#your-own-3d-models).
 
 ### Duel via Bluetooth
 
@@ -87,7 +93,16 @@ core (see Unity versions below).
 
 `Packages/manifest.json` points to `file:../../Duell-Kern`, so keep the four folders as siblings;
 changes in `Duell-Kern` apply to both headsets. The artwork/model ZIPs and `Assets/Importe` are not
-checked in - rule tests without Unity live in `Duell-Kern/Tests~/RegelTest`.
+checked in - rule tests without Unity live in `Duell-Kern/Tests~/RegelTest`, the picture program in
+`Duell-Kern/Bilder-Paket~`.
+
+### Your own 3D models
+
+1. Get a model, e.g. [Cross Duel](https://www.deviantart.com/thepharaohsservant/art/Yu-Gi-Oh!%3ACross-Duel-3D-Models-965038630) or [Saikyo Card Battle](https://models.spriters-resource.com/3ds/yugiohduelmonsterssaikyocardbattle/).
+2. Put it with its textures into `Assets/Importe/Monster/<card ID>_<name>/` (`.fbx`, `.obj`; on Quest
+   also `.glb`, `.gltf`), e.g. `46986414_Dark Magician`.
+3. In Unity run **Duell → Modellpaket bauen** and copy the ZIP from `Duell-Fertig` into **Download**
+   on your headset. Quest and PICO each need their own pack from their own project.
 
 ## Origins & Credits
 

@@ -48,6 +48,7 @@
 # Inhalt der Duell-Models-*.zip / Duell-Artworks-Edison.zip:
 **/Assets/[Ii]mporte/
 /Duell-Fertig/*.zip
+!/Duell-Fertig/BlueDuel-Bilder-Paket.zip
 # Blender-Werkstatt der Effektmodelle (~491 MB):
 /Duell-Kern/[Ww]erkstatt~/
 /Duell-Kern/[Ww]erkstatt~/.meta
