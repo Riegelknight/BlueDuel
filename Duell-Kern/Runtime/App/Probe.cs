@@ -49,7 +49,7 @@ namespace Duell
             var w = System.Diagnostics.Stopwatch.StartNew(); double at = 0, scripts = 0, draws = 0; var loop = UnityEngine.LowLevel.PlayerLoop.GetCurrentPlayerLoop(); for (int i = 0; i < loop.subSystemList.Length; i++) if (loop.subSystemList[i].type == typeof(UnityEngine.PlayerLoop.Update)) { var l = loop.subSystemList[i].subSystemList.ToList(); l.Insert(0, new UnityEngine.LowLevel.PlayerLoopSystem { type = typeof(Probe), updateDelegate = () => at = w.Elapsed.TotalMilliseconds }); loop.subSystemList[i].subSystemList = l.ToArray(); } UnityEngine.LowLevel.PlayerLoop.SetPlayerLoop(loop);
             UnityEngine.Rendering.RenderPipelineManager.beginContextRendering += (c, l) => { double n = w.Elapsed.TotalMilliseconds; scripts += n - at; at = n; }; UnityEngine.Rendering.RenderPipelineManager.endContextRendering += (c, l) => { double n = w.Elapsed.TotalMilliseconds; draws += n - at; at = n; };
             string said = ""; IEnumerator Count(float time) { float t = 0; int n = 0; scripts = draws = 0; while (t < time) { yield return null; float d = Time.unscaledDeltaTime; if (d > .3f) continue; t += d; n++; } said = $"{n / t:0} Bilder/s, Skripte {scripts / n:0.0} ms, Zeichnen {draws / n:0.0} ms"; }
-            yield return Count(2); log("Sturz, Menue: " + said); g.StartPractice(); if (!g.view) { log("Sturz: kein Duell"); yield break; } g.view.decided = null; yield return new WaitForSeconds(6); yield return Count(3); log("Sturz, Duell: " + said); g.GiveUp(); while (!GameObject.Find("Abgrund")) yield return null; cam.transform.localRotation = Quaternion.Euler(62, 0, 0);
+            yield return Count(2); log("Sturz, Menue: " + said); g.StartPractice(); if (!g.view) { log("Sturz: kein Duell"); yield break; } g.view.decided = null; yield return new WaitForSeconds(6); yield return Count(3); log("Sturz, Duell: " + said); g.GiveUp(); string blood = ""; while (!GameObject.Find("Abgrund")) { yield return Count(.5f); blood += " " + said.Split(' ')[0]; } log("Sturz, vorher mit Blut, Bilder je Sekunde alle 0,5 s:" + blood); cam.transform.localRotation = Quaternion.Euler(62, 0, 0);
             string line = ""; for (int i = 0; i < 18; i++) { yield return Count(1); line += " " + said.Split(' ')[0]; } log("Sturz, Bilder je Sekunde:" + line + ", zuletzt " + said);
             IEnumerator Without(string name, List<Renderer> l) { foreach (var r in l) r.enabled = false; yield return Count(1.5f); log($"Sturz ohne {name} ({l.Count}): {said}"); foreach (var r in l) if (r) r.enabled = true; } List<Renderer> All() => UnityEngine.Object.FindObjectsOfType<Renderer>().Where(r => r.enabled).ToList();
             foreach (var part in new[] { "Arme", "Schacht", "Bruchboden" }) yield return Without(part, All().Where(r => r.name == part).ToList()); if (GameObject.Find("Nebel") is GameObject fog && fog) { fog.SetActive(false); yield return Count(1.5f); log("Sturz ohne Nebel: " + said); yield return Without("alles", All()); fog.SetActive(true); }
@@ -70,6 +70,27 @@ namespace Duell
             }
             var no = new int[0]; yield return Once("ganz", no, true); yield return Once("ganz, zum zweiten Mal", no, true); yield return Once("ohne Ball", new[] { Sheet.Fireball }, true); yield return Once("ohne Strahlen", new[] { Sheet.Jets }, true); yield return Once("ohne Wand", new[] { Sheet.Front }, true); yield return Once("ohne Risse und Glanz", new[] { Sheet.Crack, Sheet.Rays }, true); yield return Once("ohne alle Flaechen", new[] { Sheet.Fireball, Sheet.Jets, Sheet.Front, Sheet.Crack, Sheet.Rays }, true); yield return Once("Monster bleiben", no, false); log("Wirkung: fertig");
         }
+        /// <summary>"--ei spiel 2": that many whole duels against the AI with everything there is to see, the player's side is answered by the AI as well. One line for every turn and one at the end. Counts for no score.</summary>
+        public static IEnumerator Play(Game g, Action<string> log)
+        {
+            int games = Wanted("spiel"); if (games <= 0) yield break; var cam = g.rig.Cam; cam.GetComponent<UnityEngine.InputSystem.XR.TrackedPoseDriver>().enabled = false; cam.transform.localPosition = new Vector3(0, 1.65f, 0); cam.transform.localRotation = Quaternion.Euler(18, 0, 0); yield return new WaitForSeconds(4);
+            for (int n = 1; n <= games; n++)
+            {
+                g.StartPractice(); var v = g.view; var h = g.host; if (!v || h == null) { log("Spiel: kein Duell"); yield break; } v.decided = null; Settings.Now.autoDraw = true; /* nobody is here to draw; only in memory */ var bot = new Bot(n * 31, false) { duel = h.duel }; h.pilot = bot.Decide;
+                int turn = 0, asks = 0, most = 0, last = 0, bins = 0, late = 0, all = 0, allLate = 0; float time = 0, sum = 0, worst = 0, longest = 0, still = 0, since = 0; string dead = "";
+                void Line() { if (turn > 0 && time > 0) log($"Spiel {n}, Zug {turn}: {bins / time:0} Bilder/s, laengstes {worst * 1000:0} ms, {late} ueber 45 ms, LP {v.board.lp[0]} zu {v.board.lp[1]}, Monster {Count(v)}"); time = worst = 0; bins = late = 0; }
+                while (!v.over)
+                {
+                    yield return null; if (!v) { dead = "Ansicht weg"; break; } float d = Time.unscaledDeltaTime; if (d > .5f) continue;      // the headset was asleep
+                    time += d; sum += d; bins++; all++; worst = Mathf.Max(worst, d); longest = Mathf.Max(longest, d); if (d > .045f) { late++; allLate++; } still += d; if (v.board.turn != turn) { Line(); turn = v.board.turn; still = 0; most = Mathf.Max(most, Count(v)); }
+                    if (h.error != null) { dead = h.error; break; } if (still > 60) { dead = "haengt seit 60 s, offene Frage " + v.OpenNr; break; }
+                    int q = v.OpenNr; if (q == 0) { since = 0; continue; } since += d; var t = h.hint; if (since < .7f || t == null || t.Item1 != q || q == last) continue; last = q; asks++; still = since = 0; v.Say(t.Item2);
+                }
+                Line(); log($"Spiel {n} zu Ende: {(dead != "" ? "ABGEBROCHEN, " + dead : "Sieger " + h.duel.winner)}, {turn} Zuege, {asks} Antworten, hoechstens {most} Monster, {all / Mathf.Max(.1f, sum):0} Bilder/s in {sum:0} s, laengstes {longest * 1000:0} ms, {allLate} ueber 45 ms"); if (dead != "") h.Stop(); yield return new WaitForSeconds(6);
+            }
+            log("Spiel: fertig");
+        }
+        static int Count(DuelView v) => v.board.cards.Values.Count(c => c.loc == Loc.Mon);
         static int Wanted(string what)
         {
             if (Application.platform != RuntimePlatform.Android) return 0;

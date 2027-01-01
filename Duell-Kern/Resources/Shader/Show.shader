@@ -1,4 +1,4 @@
-// Large effects. _Form: 0 pit, 1 vortex, 2 tornado wall, 3 smoke, 4 flame, 5 magic circle, 6 shield dome, 7 pillar of light, 8 darkened room, 9 rift, 10 slash, 11 shock wave, 12 crack in the ground, 13 water, 14 rays from the centre, 15 line that shines (lightning, strings), 16 sword made of light, 17 star with rings, 18 blood that runs down
+// Large effects. _Form: 0 pit, 1 vortex, 2 tornado wall, 3 smoke, 4 flame, 5 magic circle, 6 shield dome, 7 pillar of light, 8 darkened room, 9 rift, 10 slash, 11 shock wave, 12 crack in the ground, 13 water, 14 rays from the centre, 15 line that shines (lightning, strings), 16 sword made of light, 17 star with rings
 // _Age 0..1 opens the effect, _P are free values. Colours are laid over the picture with their own cover, so dark effects work in passthrough as well.
 Shader "Duell/Show"
 {
@@ -105,11 +105,6 @@ Shader "Duell/Show"
                 {
                     float y = i.uv.y, id = i.col.r * 37; float3 v = normalize(GetWorldSpaceViewDir(i.w)); float f = max(0, dot(normalize(i.n), v)); float n = Clouds(float2(i.uv.x * 8 + id * 4, y * 1.5 - t * 2.8 + id)), m = Clouds(float2(i.uv.x * 8 + id * 19, y * .55 - t * 2.2 + id * 3)); float k = n * .5 + m * .6;
                     a = smoothstep(.0, .22, age * 1.25 - y - (1 - k) * .35) * smoothstep(_P.x * 1.15 - .15, _P.x * 1.15 + .12, k + (1 - y) * .12) * smoothstep(.04, .5, f + (k - .5) * .35) * smoothstep(1.02, .55, y + (1 - k) * .28); float hot = saturate(m * 1.7 - .45 - y * .25); c = lerp(c2 * .5, c, hot) + pow(hot, 4) * (1.6 - y); i.col.a = 1; cover = .85;
-                }
-                else if (_Form > 17.5)     // a tube around the head: uv.x around, uv.y up. Runs down in strands, thin where the eyes look through
-                {
-                    float d = 1 - i.uv.y, s = Around(i.uv.x, 3.7, 26), s2 = Around(i.uv.x, 9.1, 60); float strand = pow(s, 1.6) * .9 + s2 * .25; float front = age * (.16 + strand * .95); float e = front - d; float body = smoothstep(-.004, .05, e); float bead = body * smoothstep(.09, .0, e);
-                    float sheen = pow(saturate(Around(i.uv.x, d * 1.5 - t * .12, 40)), 3); c = lerp(c, c2, saturate(e * 1.7 + s2 * .3 - .1)) * (.55 + sheen * .9) + c * bead * .7; a = body * lerp(.88, .3, smoothstep(.12, .5, d)) * smoothstep(.98, .8, d) + age * .16 * (1 - body); cover = 1;
                 }
                 else if (_Form > 16.5)     // eight rays, white in the middle, rings in the second colour
                 {

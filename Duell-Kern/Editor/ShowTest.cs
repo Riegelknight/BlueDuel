@@ -77,11 +77,7 @@ namespace Duell.EditorTools
         static float moved; static string clipNames = ""; static readonly Dictionary<Transform, Quaternion> was = new Dictionary<Transform, Quaternion>();
         static void Measure(FieldView f)
         {
-            if (!f.cards.TryGetValue(Card, out var c) || !c || !c.monster) return; if (clipNames == "" && c.monster.GetComponentInChildren<Animator>() is Animator an && an)
-            {
-                clipNames = string.Join("/", ((IEnumerable)Get(c.monster, "clips")).Cast<object>().Select(x => (string)Get(x, "name"))); var clip = (AnimationClip)Get(((IEnumerable)Get(c.monster, "clips")).Cast<object>().First(), "clip"); var b = AnimationUtility.GetCurveBindings(clip); var g = (UnityEngine.Playables.PlayableGraph)Get(c.monster, "graph");
-                Debug.Log($"[Effekt] Animator an {an.name} unter {an.transform.parent.name}, an {an.isActiveAndEnabled}, Avatar {(an.avatar ? an.avatar.name : "keiner")}, Kurven {b.Length}, erste {(b.Length > 0 ? b[0].path + "." + b[0].propertyName + " gefunden " + (bool)an.transform.Find(b[0].path) : "")}, Kinder {string.Join(",", an.transform.Cast<Transform>().Select(t => t.name))}, laeuft {g.IsPlaying()}, Laenge {clip.length}, leer {clip.empty}, legacy {clip.legacy}, fertig {g.IsDone()}");
-            }
+            if (!f.cards.TryGetValue(Card, out var c) || !c || !c.monster) return; if (clipNames == "") clipNames = string.Join("/", ((IEnumerable)Get(c.monster, "clips")).Cast<object>().Select(x => (string)Get(x, "name")));
             foreach (var t in c.monster.GetComponentsInChildren<SkinnedMeshRenderer>().SelectMany(s => s.bones).Distinct().Take(40)) { if (was.TryGetValue(t, out var q)) moved += Quaternion.Angle(q, t.localRotation) * .01f / 57.3f * .3f; was[t] = t.localRotation; }
         }
         static string way = ""; static readonly string[] Extra = { "Gemini Spark", "Chain Destruction", "Soul Taker", "Dian Keto the Cure Master", "Poison of the Old Man", "Umi", "Mountain", "Two-Pronged Attack", "Spirit Barrier", "Black Pendant" }, Ways = { "Breaker the Magical Warrior@normal", "Summoned Skull@tribut", "Man-Eater Bug@flip", "Junk Synchron@spezial", "Gorz the Emissary of Darkness@spezial", "Stardust Dragon@spezial", "Elemental HERO Flame Wingman@spezial", "Black Luster Soldier@spezial" };

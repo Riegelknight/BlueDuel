@@ -9,7 +9,6 @@ namespace Duell.EditorTools
         [MenuItem("Duell/Projekt einrichten")]
         public static void Setup() => DuellBuild.Setup("Quest-Duell", "com.questduell.app", AndroidSdkVersions.AndroidApiLevel34, AndroidSdkVersions.AndroidApiLevel34);
         /// <summary>Everything the tests need: project settings, model pack, self test.</summary>
-        public static void Prepare() { Setup(); ModelPack.Build(); SelfTest.Run(); }
         [MenuItem("Duell/APK bauen")]
         public static void Apk() { Setup(); DuellBuild.Apk(); }
 

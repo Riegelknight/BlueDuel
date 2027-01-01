@@ -50,7 +50,7 @@ namespace Duell
         {
             bool Here() => mine && mine == root; var bars = cage; bars.localPosition = Vector3.up * 6; var hole = pit = new Sheet(Sheet.Pit, Parts.Disc, mine, new Vector3(0, .012f, -Back), new Vector3(Tall * Foot, 1, Tall * Foot), Stage.Hex("ff7a22", 1.5f), Stage.Hex("a83a10"), new Vector4(7, 0, 0, 0), 0).Order(2); Sfx.Play("rock", at); yield return Fx.Over(.5f, t => { if (Here()) hole.Age = t; }); if (!Here()) yield break;
             // the golem comes out of the ground behind the player
-            GameObject p = null; AnimationClip[] a = null; if (Library.ModelIds.Contains(Golem)) yield return Library.LoadModel(Golem, (x, y) => { p = x; a = y; }); if (!Here()) { if (p) Library.Release(Golem); yield break; }
+            GameObject p = null; Recording[] a = null; if (Library.ModelIds.Contains(Golem)) yield return Library.LoadModel(Golem, (x, y) => { p = x; a = y; }); if (!Here()) { if (p) Library.Release(Golem); yield break; }
             // (its hands swing across the front: held apart they stay left and right of the cage)
             if (p) { held = true; giant = Monster.Create(p, a, mine, Library.Meters(Golem), Tall, Golem, true); giant.transform.localPosition = new Vector3(0, 0, -Behind); giant.Ghost(.52f); giant.Cut(.47f, .345f); mouth = giant.Without("kago"); giant.Apart("la_jnt1", "ra_jnt1", 42); Sfx.Play("roar", at); Sfx.Play("fire", at); giant.StartCoroutine(DuelView.Safe(giant.Rise(Hot, 1.7f))); for (int i = 0; i < 6 && Here(); i++) { Fx.Burst(mine.TransformPoint(new Vector3(UnityEngine.Random.Range(-1f, 1f), .1f, -Behind)), Hot, 14, 1.6f, .05f, .3f, 1f); yield return new WaitForSeconds(.16f); } if (!Here()) yield break; }
             // and lets the cage come down
@@ -118,7 +118,7 @@ namespace Duell
         }
         IEnumerator Come(int uid, int id)
         {
-            loads.Add(uid); GameObject p = null; AnimationClip[] a = null; yield return Library.LoadModel(id, (x, y) => { p = x; a = y; }); loads.Remove(uid); if (!p) yield break; if (!Eater(uid) || shown.ContainsKey(uid)) { Library.Release(id); yield break; }
+            loads.Add(uid); GameObject p = null; Recording[] a = null; yield return Library.LoadModel(id, (x, y) => { p = x; a = y; }); loads.Remove(uid); if (!p) yield break; if (!Eater(uid) || shown.ContainsKey(uid)) { Library.Release(id); yield break; }
             var m = Monster.Create(p, a, field.root, Library.Meters(id), field.unit * .36f, id); m.gameObject.AddComponent<Returns>().id = id; m.Ghost(.7f, .1f); shown[uid] = m; yield return Fx.Over(.8f, t => { if (m) m.Dissolve = 1 - t; });
         }
         static IEnumerator Away(Monster m) { yield return Fx.Over(.5f, t => { if (m) m.Dissolve = t; }); if (m) UnityEngine.Object.Destroy(m.gameObject); }

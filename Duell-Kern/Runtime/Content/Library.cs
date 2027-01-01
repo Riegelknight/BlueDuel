@@ -42,6 +42,13 @@ namespace Duell
             foreach (var l in Lines(goat ? "Limits-Goat" : "Limits-Edison")) { var c = l.Length > 2 ? f.pool.Named(l.Substring(2)) : null; if (c != null) f.limits[c.id] = l[0] - '0'; }
             return f;
         }
+        static Dictionary<string, int> called;
+        /// <summary>The card a file is named after, by its number or its name in either language ("46986414.glb", "Dunkler Magier (1).glb", "Dark Magician-2.fbx"); 0 = none. Only whole names count, so no other file is ever taken for one.</summary>
+        public static int CardOf(string file, bool numberOnly = false)
+        {
+            _ = Now; string n = Path.GetFileNameWithoutExtension(file).Trim(); if (called == null) { called = new Dictionary<string, int>(); foreach (var c in every) { called[c.id.ToString()] = c.id; if (c.IsMonster) foreach (var x in new[] { c.name, c.nameDe }) { var k = ModelMaker.Plain(x ?? ""); if (k.Length > 2 && !called.ContainsKey(k)) called[k] = c.id; } } }
+            int At(string s) => called.TryGetValue(ModelMaker.Plain(s), out int id) && (!numberOnly || id.ToString() == ModelMaker.Plain(s)) ? id : 0; int i = At(n); return i != 0 || n.Length < 4 || !char.IsDigit(n[n.Length - 1]) || "-_ ".IndexOf(n[n.Length - 2]) < 0 ? i : At(n.Substring(0, n.Length - 2));
+        }
         /// <summary>The rules' view of the cards in the chosen format. It knows every card by name, also those that may not be played.</summary>
         public static CardPool Pool => Now.pool;
         /// <summary>The cards of the chosen format; only these can be put into a deck.</summary>
@@ -117,12 +124,12 @@ namespace Duell
             {
                 if (models != null) return models;
                 models = new HashSet<int>();
-                if (Directory.Exists(ModelDir)) foreach (var f in Directory.GetFiles(ModelDir)) if ((f.EndsWith(".bundle") || f.EndsWith(RawModel.Ext)) && int.TryParse(Path.GetFileNameWithoutExtension(f), out int id)) models.Add(id);
+                if (Directory.Exists(ModelDir)) foreach (var f in Directory.GetFiles(ModelDir, "*" + RawModel.Ext)) if (int.TryParse(Path.GetFileNameWithoutExtension(f), out int id)) models.Add(id);
                 return models;
             }
         }
         static Dictionary<int, Vector2> local;
-        /// <summary>Models made on the own computer from the hologram (KI-Modelle), with height and width as in Shape. The pack brings the list (lokal.txt), so new ones need no new app.</summary>
+        /// <summary>Models the player has added, with height and width as in Shape (lokal.txt, written when the model is taken out of Download).</summary>
         public static Dictionary<int, Vector2> Local
         {
             get
@@ -170,8 +177,8 @@ namespace Duell
             }
             int b = Body(id); if (Other(b)) return Local[b]; return shapes.TryGetValue(b, out var s) || Local.TryGetValue(b, out s) ? s : Vector2.zero;
         }
-        /// <summary>A model of the player's own choice from the PC program: what was measured on the usual one does not fit it.</summary>
-        static bool Other(int body) => Local.ContainsKey(body) && IsRaw(body);
+        /// <summary>A model of the player's own choice: what was measured on the usual one does not fit it.</summary>
+        static bool Other(int body) => Local.ContainsKey(body);
         static Dictionary<int, Vector3> stands;
         /// <summary>Some models sink, float or lean away in their own movement. How far each has to be moved back, in heights of the model: Resources/Stand.txt, measured by "-nur stand".</summary>
         public static Vector3 Stand(int id)
@@ -225,12 +232,12 @@ namespace Duell
         }
 
         // ------------------------------------------------------------------ models
-        class Model { public AssetBundle bundle; public RawModel raw; public GameObject prefab; public AnimationClip[] clips; public bool busy; public int users; public float used; }
+        class Model { public RawModel raw; public GameObject prefab; public Recording[] clips; public bool busy; public int users; public float used; }
         static readonly Dictionary<int, Model> loaded = new Dictionary<int, Model>();
         const int Keep = 10;
 
         /// <summary>Loads the monster of a card; null when there is none. Every success needs one Release.</summary>
-        public static IEnumerator LoadModel(int id, Action<GameObject, AnimationClip[]> done)
+        public static IEnumerator LoadModel(int id, Action<GameObject, Recording[]> done)
         {
             id = Body(id); if (!ModelIds.Contains(id)) { done(null, null); yield break; }
             if (!loaded.TryGetValue(id, out var m)) { loaded[id] = m = new Model { busy = true }; Runner.I.StartCoroutine(Fetch(id, m)); }      // on the runner: a card that goes away must not stop the loading
@@ -239,21 +246,16 @@ namespace Duell
             m.users++; m.used = Time.time;
             done(m.prefab, m.clips);
         }
-        /// <summary>The model comes from the PC program and not out of a Unity pack.</summary>
-        public static bool IsRaw(int id) => File.Exists(Path.Combine(ModelDir, id + RawModel.Ext));
         static IEnumerator Fetch(int id, Model m)
         {
-            if (IsRaw(id)) { yield return RawModel.Load(Path.Combine(ModelDir, id + RawModel.Ext), x => m.raw = x); m.prefab = m.raw?.root; m.clips = new AnimationClip[0]; m.busy = false; yield break; }
-            var file = AssetBundle.LoadFromFileAsync(Path.Combine(ModelDir, id + ".bundle")); yield return file; m.bundle = file.assetBundle;
-            if (m.bundle) { var a = m.bundle.LoadAllAssetsAsync(); yield return a; m.prefab = a.allAssets.OfType<GameObject>().FirstOrDefault(); m.clips = a.allAssets.OfType<AnimationClip>().ToArray(); }
-            m.busy = false;
+            yield return RawModel.Load(Path.Combine(ModelDir, id + RawModel.Ext), x => m.raw = x); m.prefab = m.raw?.root; m.clips = m.raw?.moves; m.busy = false;
         }
         public static void Release(int id)
         {
             id = Body(id); if (loaded.TryGetValue(id, out var m)) { m.users--; m.used = Time.time; }
             foreach (var k in loaded.Where(k => k.Value.users <= 0 && !k.Value.busy).OrderBy(k => k.Value.used).Take(Mathf.Max(0, loaded.Count - Keep)).ToList())
             {
-                if (k.Value.bundle) k.Value.bundle.Unload(true); k.Value.raw?.Unload();
+                k.Value.raw?.Unload();
                 loaded.Remove(k.Key);
             }
         }

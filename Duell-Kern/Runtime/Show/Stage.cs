@@ -122,7 +122,7 @@ namespace Duell
         public void Warm(int id) => view.StartCoroutine(DuelView.Safe(Library.LoadModel(id, (p, _) => { if (!p) return; if (this) models.Add(id); else Library.Release(id); })));
         IEnumerator Likeness(int id, Transform g, CardObj c, Action<Monster> ready)
         {
-            GameObject p = null; AnimationClip[] a = null; yield return Library.LoadModel(id, (x, y) => { p = x; a = y; }); var d = Library.Get(id); Monster m;
+            GameObject p = null; Recording[] a = null; yield return Library.LoadModel(id, (x, y) => { p = x; a = y; }); var d = Library.Get(id); Monster m;
             if (p) { if (!this || !g) { Library.Release(id); yield break; } models.Add(id); m = Monster.Create(p, a, g, Library.Meters(id), 1, id); }
             else { Texture art = null, mask = null; yield return Hologram.Load(id, (x, y) => { art = x; mask = y; }); if (!art) yield break; if (!this || !g) { Destroy(art); Destroy(mask); yield break; } m = Monster.Project(art, mask, g, id, 1, CardFace.AttrColor(d?.attr)); }
             if (ready != null) { m.Dissolve = 0; ready(m); yield break; }

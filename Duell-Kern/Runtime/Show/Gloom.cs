@@ -14,7 +14,7 @@ namespace Duell
         /// <summary>The dark begins at once, the fog waits for Rise.</summary>
         public static void Make(Rig rig, float ground)
         {
-            if (now) Destroy(now.gameObject); now = new GameObject("Nebel").AddComponent<Gloom>(); now.rig = rig; now.ground = ground; now.mid = Fx.Eye.position;
+            if (now) Destroy(now.gameObject); now = new GameObject("Nebel").AddComponent<Gloom>(); Headset.Now.Coarse(true); now.rig = rig; now.ground = ground; now.mid = Fx.Eye.position;
             now.fog = new Sheet(Sheet.Gloom, Fine, now.transform, Vector3.zero, new Vector3(Radius, 1, Radius), Look.Hex("#66787F"), Look.Hex("#0D1316"), null, 0).Order(-400);      // before all other see-through things: words and keys stay clear
         }
         /// <summary>Now the fog comes.</summary>
@@ -28,6 +28,6 @@ namespace Duell
             // it follows, but not at once: whoever walks away sees it coming after them
             mid = Vector3.Lerp(mid, Fx.Eye.position, 1 - Mathf.Exp(-dt * 1.1f)); fog.t.position = new Vector3(mid.x, ground + .012f, mid.z); fog.P = new Vector4(mid.x, mid.z, Radius, High);
         }
-        void OnDestroy() { fog?.Kill(); if (now == this) now = null; }
+        void OnDestroy() { fog?.Kill(); if (now != this) return; now = null; Headset.Now.Coarse(false); }
     }
 }

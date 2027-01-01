@@ -10,7 +10,7 @@ namespace Duell.EditorTools
     {
         public static void Run()
         {
-            var models = Directory.GetDirectories("Assets/Importe/Monster").Select(d => Path.GetFileName(d).Split('_')[0]).Where(s => int.TryParse(s, out _)).Select(int.Parse).ToHashSet(); bool was = Settings.Now.goat;
+            var models = System.IO.Compression.ZipFile.OpenRead(ModelPack.ZipFile).Entries.Select(d => Path.GetFileNameWithoutExtension(d.Name)).Where(s => int.TryParse(s, out _)).Select(int.Parse).ToHashSet(); bool was = Settings.Now.goat;
             foreach (bool goat in new[] { false, true })
             {
                 Settings.Now.goat = goat; var played = File.ReadAllLines(Path.GetFullPath("../Duell-Kern/Resources/Gespielt" + (goat ? "-Goat" : "") + ".txt")).Select(l => l.Trim()).ToHashSet();

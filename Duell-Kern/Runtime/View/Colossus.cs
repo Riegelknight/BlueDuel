@@ -29,7 +29,7 @@ namespace Duell
         /// <summary>The ground breaks open, and he comes up out of it. He may be gone again before that is through.</summary>
         IEnumerator Coming(Transform mine)
         {
-            bool Still() => mine && mine == root; GameObject p = null; AnimationClip[] a = null; yield return Library.LoadModel(Obelisk, (x, y) => { p = x; a = y; }); if (!p) yield break; if (!Still()) { Library.Release(Obelisk); yield break; }
+            bool Still() => mine && mine == root; GameObject p = null; Recording[] a = null; yield return Library.LoadModel(Obelisk, (x, y) => { p = x; a = y; }); if (!p) yield break; if (!Still()) { Library.Release(Obelisk); yield break; }
             var m = body = Monster.Create(p, a, mine, Library.Meters(Obelisk), Tall, Obelisk, true); m.gameObject.AddComponent<Returns>(); m.Dissolve = 1; var pit = new Sheet(Sheet.Pit, Parts.Disc, mine, new Vector3(0, .012f, 0), new Vector3(Tall * .46f, 1, Tall * .46f), Blue, Blue * .4f, new Vector4(7, 0, 0, 0), 0).Order(2);
             Sfx.Play("rock", mine.position); yield return Fx.Over(.5f, t => { if (Still()) pit.Age = t; });
             if (Still()) { Sfx.Play("roar", mine.position); Sfx.Play("boom", mine.position); m.StartCoroutine(DuelView.Safe(m.Rise(Blue, 2.2f))); } for (int i = 0; i < 9 && Still(); i++) { Fx.Burst(mine.TransformPoint(new Vector3(Random.Range(-2.8f, 2.8f), .1f, Random.Range(-1.5f, 1.5f))), Blue, 20, 2.6f, .08f, .5f, 1f); yield return new WaitForSeconds(.2f); }

@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
-using UnityEngine.Animations;
-using UnityEngine.Playables;
 
 namespace Duell
 {
@@ -20,16 +18,16 @@ namespace Duell
 
         readonly List<Bone> bones = new List<Bone>(); readonly List<Limb> arms = new List<Limb>(), legs = new List<Limb>(); readonly List<Soft> soft = new List<Soft>(), wings = new List<Soft>();
         Bone hips, head, jaw; readonly List<Bone> spine = new List<Bone>(); Vector3 hipsRest; float legLength;
-        Material[] mats; GameObject shade; Material shadeMat; PlayableGraph graph; Transform model;
+        Material[] mats; GameObject shade; Material shadeMat; Transform model;
         /// <summary>Height in metres.</summary>
         Vector3 stand; Vector2 shape;      // Library.Stand, Library.Shape
         public float Height { get; private set; }
         public bool Biped { get; private set; }
         public bool HasWings => wings.Count > 0;
         // recorded movements of the model: idle, and if the file has them defense, summon, attack
-        class Clip { public string name; public AnimationClip clip; public AnimationClipPlayable play; public float weight, lift; /// <summary>It really crouches or breaks down: the body goes far down, the feet stay where they are. The models made here (they bring an "effect") always do.</summary>
+        class Clip { public string name; public Recording clip; public Replay.Clip play; public float weight, lift; /// <summary>It really crouches or breaks down: the body goes far down, the feet stay where they are. The models made here (they bring an "effect") always do.</summary>
             public bool squat; }
-        readonly List<Clip> clips = new List<Clip>(); AnimationMixerPlayable mix; Clip once; float onceEnd; Transform mouth;
+        readonly List<Clip> clips = new List<Clip>(); Replay replay; Clip once; float onceEnd; Transform mouth;
         // recorded blows leap metres away from the place; that way is taken out again, the game itself moves the monster to its target
         Transform[] core; Vector3 coreRest;
         Vector3 Core()
@@ -42,7 +40,7 @@ namespace Duell
         /// <summary>A leap of several metres becomes a small one: this much of it is taken away.</summary>
         static float Leap(float up) => up - Mathf.Clamp(up, -.12f, .3f);
         bool Has(string n) => clips.Any(c => c.name == n);
-        void Once(string n, float from, float to, float speed) { var c = clips.Find(x => x.name == n); if (c == null) return; once = c; c.play.SetTime(c.clip.length * from); c.play.SetSpeed(speed); onceEnd = c.clip.length * to; }
+        void Once(string n, float from, float to, float speed) { var c = clips.Find(x => x.name == n); if (c == null) return; once = c; c.play.time = c.clip.length * from; c.play.speed = speed; onceEnd = c.clip.length * to; }
         float defend, raise, strike, hurt, fall, wantDefend, seed; Vector3 slide;
 
         /// <summary>How high something of this many metres stands on the field, the places are .48 apart. The anchor is Junk Synchron: .8 m stand .21 high, a fighter of 2 m twice as high, .42. Below him the curve flattens so that a ball of fur can still be seen, above the fighters it flattens a little too: a great dragon (10 m) stands 1 high and towers over everything, no matter whether it reaches into its neighbours.</summary>
@@ -53,7 +51,7 @@ namespace Duell
         static float Full(float meters) => Mathf.Clamp(.6f * Mathf.Sqrt(Mathf.Max(.1f, meters) / 1.75f), .25f, 1.5f);
         /// <param name="meters">how big it is in its own world, see Library.Meters</param>
         /// <param name="unit">size of the field: half the way between the players</param>
-        public static Monster Create(GameObject prefab, AnimationClip[] clips, Transform parent, float meters, float unit, int id, bool giant = false)
+        public static Monster Create(GameObject prefab, Recording[] clips, Transform parent, float meters, float unit, int id, bool giant = false)
         {
             var g = new GameObject("Monster"); g.transform.SetParent(parent, false);
             var m = g.AddComponent<Monster>(); m.stand = Library.Stand(id); m.shape = Library.Shape(id); m.Setup(prefab, clips, meters, unit, giant); return m;
@@ -68,7 +66,7 @@ namespace Duell
         }
         /// <summary>A hologram: turns towards the one who looks at it.</summary>
         public bool Flat { get; private set; } Object[] pictures; Sheet beam; Quaternion turn = Quaternion.identity; bool turned;
-        void Setup(GameObject prefab, AnimationClip[] clips, float meters, float unit, bool giant)
+        void Setup(GameObject prefab, Recording[] clips, float meters, float unit, bool giant)
         {
             seed = Random.value * 10; model = Instantiate(prefab, transform, false).transform;
             // the pack builder leaves models 1 high with the feet at 0; the width is in the name of the first child: "w=1.35"
@@ -83,17 +81,15 @@ namespace Duell
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 if (r is SkinnedMeshRenderer s) { s.updateWhenOffscreen = true; s.quality = SkinQuality.Bone4; }      // the headset would use only two bones for every point: shoulders and hips fold in
             }
-            var idle = clips?.FirstOrDefault(c => c.name.ToLowerInvariant().Contains("idle")); mats = list.ToArray(); wide = w; recorded = idle; FindBones();
-            if (idle)
+            var idle = clips?.FirstOrDefault(c => c.name.ToLowerInvariant().Contains("idle")); mats = list.ToArray(); wide = w; recorded = idle != null; FindBones();
+            if (idle != null)
             {
-                var a = model.GetComponentInChildren<Animator>(); if (!a) { var top = model.GetChild(0); if (top.childCount > 0) top = top.GetChild(0); a = top.gameObject.AddComponent<Animator>(); }      // the curves count from the root of the file, not from the frame around it
-                a.applyRootMotion = false; a.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 mouth = jaw?.t ?? head?.t ?? model.GetComponentsInChildren<Transform>().FirstOrDefault(t => Regex.IsMatch(t.name, "jaw|mouth|chin", RegexOptions.IgnoreCase)) ?? model.GetComponentsInChildren<Transform>().FirstOrDefault(t => Regex.IsMatch(t.name, "head", RegexOptions.IgnoreCase));
-                graph = PlayableGraph.Create("Monster"); graph.SetTimeUpdateMode(DirectorUpdateMode.GameTime); var use = clips.Where(c => c).OrderBy(c => c == idle ? 0 : 1).ToList(); mix = AnimationMixerPlayable.Create(graph, use.Count); foreach (var c in use) { var x = new Clip { name = c == idle ? "idle" : c.name.ToLowerInvariant(), clip = c, play = AnimationClipPlayable.Create(graph, c), weight = c == idle ? 1 : 0 }; graph.Connect(x.play, 0, mix, this.clips.Count); mix.SetInputWeight(this.clips.Count, x.weight); this.clips.Add(x); }
-                AnimationPlayableOutput.Create(graph, "Monster", a).SetSourcePlayable(mix); var joints = model.GetComponentsInChildren<SkinnedMeshRenderer>().SelectMany(s => s.bones).Where(b => b).Distinct().ToArray(); float Low() => joints.Length == 0 ? 0 : joints.Select(b => model.InverseTransformPoint(b.position).y).OrderBy(y => y).ElementAt(joints.Length / 16); float High() => joints.Length == 0 ? 1 : joints.Max(b => model.InverseTransformPoint(b.position).y); float before = High(); graph.Play(); graph.Evaluate(0);
+                var use = clips.OrderBy(c => c == idle ? 0 : 1).ToList(); var skin = model.GetComponentInChildren<ModelSkin>(true); replay = new Replay(skin.nodes, use); foreach (var p in replay.clips) { var x = new Clip { name = p.rec == idle ? "idle" : p.rec.name.ToLowerInvariant(), clip = p.rec, play = p, weight = p.rec == idle ? 1 : 0 }; p.weight = x.weight; this.clips.Add(x); }
+                var joints = model.GetComponentsInChildren<SkinnedMeshRenderer>().SelectMany(s => s.bones).Where(b => b).Distinct().ToArray(); float Low() => joints.Length == 0 ? 0 : joints.Select(b => model.InverseTransformPoint(b.position).y).OrderBy(y => y).ElementAt(joints.Length / 16); float High() => joints.Length == 0 ? 1 : joints.Max(b => model.InverseTransformPoint(b.position).y); float before = High(); replay.Pose();
                 if (use.Count == 1 && !known) { float now = High(); if (now < before * .85f) { Height = Mathf.Min(most, Height * Mathf.Min(1.45f, before / Mathf.Max(.1f, now))); model.localScale = Vector3.one * Height; } }      // crouches in its movement although it was measured standing upright
                 // some recorded movements dive into the ground: how far is measured once, then they are lifted by that much
-                float floor = Low(); if (this.clips.Count > 1 && joints.Length > 0) { int step = Mathf.Max(1, joints.Length / 24); core = joints.Where((_, i) => i % step == 0).ToArray(); coreRest = Core(); } for (int i = 1; i < this.clips.Count; i++) { var x = this.clips[i]; for (int j = 0; j < this.clips.Count; j++) mix.SetInputWeight(j, j == i ? 1 : 0); float low = 0; bool goes = x.name == "defense" || x.name == "death", ours = goes && core != null && Has("effect"); x.squat = goes && core != null; for (int q = 0; q < 6; q++) { x.play.SetTime(x.clip.length * q / 6f); graph.Evaluate(0); x.squat &= Mathf.Abs(Low() - floor) < .03f && Core().y - coreRest.y < -.12f; low = Mathf.Max(low, floor - Low() + (core == null ? 0 : Leap(Core().y - coreRest.y))); } x.squat |= ours || x.name == "death" && core != null; x.lift = low > .04f && !x.squat ? core == null ? low : Mathf.Min(low, .1f) : 0; x.play.SetTime(0); } if (this.clips.Count > 1) { for (int j = 0; j < this.clips.Count; j++) mix.SetInputWeight(j, this.clips[j].weight); graph.Evaluate(0); }
+                float floor = Low(); if (this.clips.Count > 1 && joints.Length > 0) { int step = Mathf.Max(1, joints.Length / 24); core = joints.Where((_, i) => i % step == 0).ToArray(); coreRest = Core(); } for (int i = 1; i < this.clips.Count; i++) { var x = this.clips[i]; for (int j = 0; j < this.clips.Count; j++) this.clips[j].play.weight = j == i ? 1 : 0; float low = 0; bool goes = x.name == "defense" || x.name == "death", ours = goes && core != null && Has("effect"); x.squat = goes && core != null; for (int q = 0; q < 6; q++) { x.play.time = x.clip.length * q / 6f; replay.Pose(); x.squat &= Mathf.Abs(Low() - floor) < .03f && Core().y - coreRest.y < -.12f; low = Mathf.Max(low, floor - Low() + (core == null ? 0 : Leap(Core().y - coreRest.y))); } x.squat |= ours || x.name == "death" && core != null; x.lift = low > .04f && !x.squat ? core == null ? low : Mathf.Min(low, .1f) : 0; x.play.time = 0; } if (this.clips.Count > 1) { for (int j = 0; j < this.clips.Count; j++) this.clips[j].play.weight = this.clips[j].weight; replay.Pose(); }
                 bones.Clear(); arms.Clear(); legs.Clear(); soft.Clear(); wings.Clear(); spine.Clear(); hips = head = jaw = null; hang = false; mount = null;
             }
             Dissolve = 1;
@@ -210,12 +206,12 @@ namespace Duell
         void LateUpdate()
         {
             Turning(Time.deltaTime); Shade(); See(Clock.Delta);
-            float dt = Time.deltaTime; haste = Mathf.Lerp(haste, Haste, 1 - Mathf.Exp(-dt * 2)); if (clock < 0) clock = Time.time; else clock += dt * haste; float t = clock + seed; defend = Mathf.MoveTowards(defend, wantDefend, dt * 2.5f); hurt = Mathf.MoveTowards(hurt, 0, dt * 2.2f);
+            float dt = Time.deltaTime; replay?.Step(dt); haste = Mathf.Lerp(haste, Haste, 1 - Mathf.Exp(-dt * 2)); if (clock < 0) clock = Time.time; else clock += dt * haste; float t = clock + seed; defend = Mathf.MoveTowards(defend, wantDefend, dt * 2.5f); hurt = Mathf.MoveTowards(hurt, 0, dt * 2.2f);
             if (scale0 == Vector3.zero) scale0 = model.localScale; if (grown != Grow) { grown = Mathf.MoveTowards(grown, Grow, dt * .9f); model.localScale = scale0 * grown; }
             if (clips.Count > 1)
             {
-                if (once != null && once.play.GetTime() >= onceEnd) once = null; var want = once; if (want == null) { string n = wantDefend > 0 ? "defense" : "idle"; want = clips[0]; foreach (var c in clips) if (c.name == n) { want = c; break; } } float sum = 0;
-                foreach (var c in clips) { c.weight = Mathf.MoveTowards(c.weight, c == want ? 1 : 0, dt * 5); sum += c.weight; } for (int i = 0; i < clips.Count; i++) { mix.SetInputWeight(i, clips[i].weight / Mathf.Max(.001f, sum)); if (clips[i] != once && !clips[i].clip.isLooping && clips[i].play.GetTime() > clips[i].clip.length) clips[i].play.SetTime(0); }
+                if (once != null && once.play.time >= onceEnd) once = null; var want = once; if (want == null) { string n = wantDefend > 0 ? "defense" : "idle"; want = clips[0]; foreach (var c in clips) if (c.name == n) { want = c; break; } } float sum = 0;
+                foreach (var c in clips) { c.weight = Mathf.MoveTowards(c.weight, c == want ? 1 : 0, dt * 5); sum += c.weight; } for (int i = 0; i < clips.Count; i++) { clips[i].play.weight = clips[i].weight / Mathf.Max(.001f, sum); if (clips[i] != once && !clips[i].clip.loop && clips[i].play.time > clips[i].clip.length) clips[i].play.time = 0; }
             }
             float d = Fx.Ease(defend), breathe = Mathf.Sin(t * 1.6f);
             if (Flat && Fx.Eye)
@@ -225,7 +221,7 @@ namespace Duell
                 var q = Quaternion.Euler(0, yaw, 0); turn = turned ? Quaternion.Slerp(turn, q, 1 - Mathf.Exp(-dt * 6)) : q; turned = true; mats[0].SetFloat("_Sway", haste + raise * 2 + strike * 2 + hurt * 3); model.localScale = Vector3.one * Height * grown * (1 + raise * .08f);
                 model.localScale = Vector3.Scale(model.localScale, new Vector3(1 + d * .04f, 1 - d * .22f, 1)); mats[0].SetFloat("_Guard", d); beam.Age = (1 - dissolve) * Mathf.Clamp01(raise) * .7f;
             }
-            else if (!Flat) turn = Quaternion.Euler(0, Aside ? d * 90 : 0, 0); for (int i = 0; i < clips.Count; i++) if (clips[i] != once && (i == 0 || clips[i].name == "defense")) clips[i].play.SetSpeed((i == 0 && Aside ? 1 - d * .5f : 1) * haste);
+            else if (!Flat) turn = Quaternion.Euler(0, Aside ? d * 90 : 0, 0); for (int i = 0; i < clips.Count; i++) if (clips[i] != once && (i == 0 || clips[i].name == "defense")) clips[i].play.speed = (i == 0 && Aside ? 1 - d * .5f : 1) * haste;
             // how fast it moves over the ground decides whether it runs
             float pace = Height > 0 && dt > 0 ? (slide.z - was.z) / dt / Height + Gait * (1 - d) * (1 - Mathf.Clamp01(raise + strike)) : 0; was = slide; running = Mathf.MoveTowards(running, Mathf.Clamp01(Mathf.Abs(pace) / 1.1f), dt * 7); float step = Mathf.Clamp(pace * dt / Mathf.Max(.2f, 2.5f * legLength / Mathf.Max(.01f, Height)) * 6.28f, -.6f, .6f); stride += step; float run = LegsFly ? 0 : running, rush = LegsFly ? running : 0, beat = LegsFly ? Mathf.Sin(t * 2.6f + .6f) : 0;
             foreach (var b in bones) if (b.t) b.t.localRotation = b.rest; Alive(t, d, run);
@@ -421,7 +417,7 @@ namespace Duell
         /// <summary>Plays its recorded blow from the start, for an attack that is timed to it. Returns how long it takes, 0 = it has none.</summary>
         public float Blow(float speed) { Defend(false); if (!Has("attack")) return 0; Once("attack", 0, .97f, speed); return clips.Find(x => x.name == "attack").clip.length / speed; }
         /// <summary>How far the blow is, 0 to 1; 1 as well when none is running.</summary>
-        public float Into => once != null ? (float)(once.play.GetTime() / once.clip.length) : 1;
+        public float Into => once != null ? (float)(once.play.time / once.clip.length) : 1;
         /// <summary>A bone of its model by name.</summary>
         public Transform Joint(string n) => model.GetComponentsInChildren<Transform>(true).FirstOrDefault(x => x.name == n);
         public IEnumerator Rest(Color c) { yield return Fx.Over(.35f, t => { strike = 1 - t; Glow(c, .24f * (1 - t)); }); }
@@ -444,6 +440,6 @@ namespace Duell
             yield return Fx.Over(.35f, t => { hurt = 1 - t * .5f; fall = t * .6f; });
             yield return Fx.Over(.9f, t => { fall = .6f + t * .4f; Dissolve = t; if (Random.value < .6f) Fx.Burst(Chest, edge, 2, .3f * Height, .05f * Height, .3f * Height, .8f); });
         }
-        void OnDestroy() { if (graph.IsValid()) graph.Destroy(); if (mats != null) foreach (var m in mats) Destroy(m); if (shadeMat) Destroy(shadeMat); beam?.Kill(); foreach (var o in own) Destroy(o); if (pictures != null) foreach (var p in pictures) Destroy(p); }
+        void OnDestroy() { if (mats != null) foreach (var m in mats) Destroy(m); if (shadeMat) Destroy(shadeMat); beam?.Kill(); foreach (var o in own) Destroy(o); if (pictures != null) foreach (var p in pictures) Destroy(p); }
     }
 }

@@ -2,16 +2,20 @@ DUELL - WAS WOHIN KOMMT
 
                               Quest 3                      PICO 4
 App installieren              Quest-Duell.apk              Pico-Duell.apk
-In den Ordner "Download"      Duell-Artworks-Edison.zip    Duell-Artworks-Edison.zip
-                              Duell-Models-Quest.zip       Duell-Models-Pico.zip
-Oder selbst gemacht: BlueDuel-Packer.zip macht am PC Duell-Artworks-BlueDuel.zip und Duell-Models-BlueDuel.zip, beide passen für Quest und Pico. 3D-Modelle sind freiwillig.
+Kartenbilder                  kommen einmal von selbst aus dem Internet, beim ersten Start
+3D-Monster                    "Cross Duel Models" im Browser der Brille herunterladen (Link in der README), liegt dann in "Download"
+Eigenes Monster               Dunkler Magier.glb in "Download" (heißt wie die Karte, auch .fbx, .zip, .rar)
+Anderes Kartenbild            <Kartennummer>.jpg in "Download"
+Hologramme (freiwillig)       die Ordner "holograms0", "holograms1" ... aus YGO Omega (YGO Omega_Data\Files\Bundles) in "Download"
 
-NEU IN DIESER FASSUNG: nur die App. Das Modell-ZIP ist seit dem 26.12.2026 dasselbe.
-Nehmt auf beiden Brillen die neue App (Quest 1.0.48, Pico 1.0.54), sonst fangen sie kein gemeinsames Duell an.
-Das Artwork-ZIP ist dasselbe wie vorher: Wer es schon auf der Brille hat, braucht es nicht noch einmal.
+NEU IN DIESER FASSUNG: die App und die 3D-Modelle. Modelle aus älteren Fassungen kann das Spiel nicht mehr lesen und räumt sie weg.
+Nehmt auf beiden Brillen die neue App (Quest 1.0.50, Pico 1.0.56), sonst fangen sie kein gemeinsames Duell an.
+Die Kartenbilder sind dieselben: Wer sie schon auf der Brille hat, braucht sie nicht noch einmal.
+- Neu am 1.1.: Packer und Unity braucht niemand mehr. Das Spiel macht aus den Dateien in "Download" selbst Monster, Bilder und Hologramme, für Quest und PICO gleich.
+- Neu am 1.1.: Kartenbilder kommen beim ersten Start einmal von selbst. Ein eigenes Monster ist eine einzige Datei, mit ihren Bewegungen.
+- Nach einer Niederlage ruckelt es nicht mehr: Blut und Abgrund laufen auf der PICO jetzt mit etwa 90 statt 20 bis 40 Bildern pro Sekunde.
 - Neu am 31.12.: Absturz behoben, der nach Karten wie Instantfusion kommen konnte, wenn eine Synchrobeschwörung möglich war.
 - Neu am 31.12.: Die ATK-Zahlen liegen nicht mehr auf den eigenen Fallenkarten, und die Rückseite gesetzter Karten scheint beim Zeigen etwas weniger durch.
-- Neu am 31.12.: 3D-Modelle gehen jetzt ohne Unity: BlueDuel-Packer.zip am PC macht sie fertig, ein ZIP für beide Brillen.
 - Neu am 31.12.: Zeigst du auf eine eigene verdeckte Karte, liegt kein weißer Schleier mehr darüber, nur noch der Rahmen darum.
 - Neu am 29.12.: Holt ein Effekt ein Monster aufs Feld, greifst du die Karte und legst sie auf die Disk. Bestätigen musst du nichts mehr.
   Kommt eine Karte auf die Hand, bleibt sie nach dem Bestätigen gleich in deiner Hand (beides siehe KARTEN SPIELEN).
@@ -30,8 +34,10 @@ Das Artwork-ZIP ist dasselbe wie vorher: Wer es schon auf der Brille hat, brauch
 - PICO: Die Disk deines Gegners sitzt von Anfang an an seinem Arm.
 
 ERSTER START
-- Zugriff auf die Dateien erlauben. Das Spiel entpackt die ZIPs und löscht sie danach aus "Download",
-  aber erst, wenn alles vollständig angekommen ist. Andere Dateien rührt es nie an.
+- Mit Internet starten: Das Spiel lädt die Kartenbilder einmal, etwa 10 Minuten, spielen kannst du schon. Bricht es ab, geht es beim nächsten Start weiter.
+  Sind alle da, geht es nie wieder ins Internet, auch nicht nach einem Update. Nur wer das Spiel deinstalliert, lädt neu.
+- Zugriff auf die Dateien erlauben. Bei jedem Start schaut das Spiel in "Download", macht aus neuen Dateien Monster und Bilder und löscht sie danach dort,
+  aber erst, wenn alles vollständig angekommen ist. Neues ersetzt das Alte. Andere Dateien rührt es nie an. Im Duell macht es damit Pause.
 - PICO: Die App beim allerersten Mal zu Hause mit WLAN starten. PICO prüft neue Apps einmal, danach geht es ohne Netz.
 - PICO: Den Standort einschalten, sonst findet sie über Bluetooth niemanden (Android 10 verlangt das).
 - PICO: Solange die echte Umgebung zu sehen ist, ist die Spielfeldgrenze der Brille aus. Achte auf deine Umgebung.

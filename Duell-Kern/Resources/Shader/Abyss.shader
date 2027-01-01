@@ -36,6 +36,18 @@ Shader "Duell/Abyss"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma multi_compile_instancing
+            #pragma multi_compile_local _K0 _K1 _K2 _K3 _K4      // every kind a program of its own (Broken.Mat sets it): all in one they cost a third more time on the PICO
+            #if defined(_K1)
+            #define KIND 1.0
+            #elif defined(_K2)
+            #define KIND 2.0
+            #elif defined(_K3)
+            #define KIND 3.0
+            #elif defined(_K4)
+            #define KIND 4.0
+            #else
+            #define KIND 0.0
+            #endif
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             CBUFFER_START(UnityPerMaterial)
@@ -62,8 +74,8 @@ Shader "Duell/Abyss"
             {
                 V o; UNITY_SETUP_INSTANCE_ID(i); ZERO_INITIALIZE(V, o); UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
                 float3 p = i.pos.xyz, n = i.n; o.c = i.c; o.uv = i.uv; o.rest = p;
-                if (_Kind > 3.5) { o.c = float4(Deep(p), 1); o.pos = TransformObjectToHClip(p); o.pos.z = UNITY_RAW_FAR_CLIP_VALUE * o.pos.w; return o; }
-                if (_Kind > 2.5)
+                if (KIND > 3.5) { o.c = float4(Deep(p), 1); o.pos = TransformObjectToHClip(p); o.pos.z = UNITY_RAW_FAR_CLIP_VALUE * o.pos.w; return o; }
+                if (KIND > 2.5)
                 {
                     // a: place and phase; b: normal of the other pose, when it starts; uv: the other pose, size.
                     // Each hand climbs by strokes of its own: it reaches up open, closes and pulls down hard. The strokes come faster and faster and each gets higher, no two at the same height
@@ -77,7 +89,7 @@ Shader "Duell/Abyss"
                     float low = lerp(-3.6 - 2 * own, -1.9 - .9 * own, climb), high = low + lerp(.7, .7 + .6 * h, climb); high = lerp(high, -.22 + .10 * own, feet); float top = lerp(lerp(low, high, reach), .9 * own - 1.1, _Grab) + _High;
                     float2 at = i.a.xz * lerp(.75, 1, climb); at = lerp(at, normalize(at) * (.27 + .06 * own), feet * reach); at = lerp(at, normalize(at) * (.27 + .10 * own), _Grab); p.xz += at + wave; p.y += top - 5 * (1 - _Rise) - _Drag; o.crack = 0; o.uv = float4(Ease(s / 1.4) * _Rise, ph, 0, 0);
                 }
-                else if (_Kind > 1.5)
+                else if (KIND > 1.5)
                 {
                     float t = _Clock - i.a.z, sag = Ease((t + .45) / .4) * step(-900, -i.a.z); float3 mid = float3(i.a.x, -.08, i.a.y); float f = max(0, t) * _Heavy;
                     float w = length(i.b.xyz); float3 axis = w > 1e-4 ? i.b.xyz / w : float3(1, 0, 0); float turn = sag * .045 + w * f; p = mid + Turn(p - mid, axis, turn); n = Turn(n, axis, turn);
@@ -89,9 +101,9 @@ Shader "Duell/Abyss"
             half4 Frag(V i) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(i);
-                if (_Kind < .5) return 0; if (_Kind > 3.5) return half4(i.c.rgb, 1);
+                if (KIND < .5) return 0; if (KIND > 3.5) return half4(i.c.rgb, 1);
                 float deep = max(0, -i.p.y); float3 n = normalize(i.n), c; float fog = deep / _Fog; fog = exp(-fog * fog); float sky = 1 / (1 + deep * deep * .035);      // light that still falls in from above
-                if (_Kind > 2.5)
+                if (KIND > 2.5)
                 {
                     // hollow and cold: only the outline shines, wrist and forearm dissolve into mist
                     float3 see = normalize(TransformWorldToObject(GetCameraPositionWS()) - i.p); float rim = pow(1 - abs(dot(n, see)), 2), mist = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, float2(i.rest.x * .9 + i.uv.y, i.rest.y * .5 - _Time.y * .05)).a, bone = dot(i.c.rgb, .4);
@@ -101,7 +113,7 @@ Shader "Duell/Abyss"
                 float3 T = abs(n.y) > .7 ? float3(1, 0, 0) : normalize(float3(n.z, 0, -n.x)), B = abs(n.y) > .7 ? float3(0, 0, 1) : float3(0, 1, 0); float2 uv = i.uv.xy * .5; const float e = 1.6 / 1024;
                 half4 m = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv); float hx = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv + float2(e, 0)).a - m.a, hy = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv + float2(0, e)).a - m.a;
                 float3 N = normalize(n - (T * hx + B * hy) * 3.2); float3 base = m.rgb;
-                if (_Kind < 1.5)
+                if (KIND < 1.5)
                 {
                     float3 L = normalize(float3(-i.p.x * .5, 2.4, -i.p.z * .5)); c = base * i.c.r * (saturate(dot(N, L) * .8 + .3) * .55 + .03) * float3(.72, .66, .85); return half4(c * exp(-deep * 1.5), 1);
                 }

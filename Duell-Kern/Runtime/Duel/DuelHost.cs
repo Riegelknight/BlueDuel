@@ -16,7 +16,8 @@ namespace Duell
         public readonly Rules.Duel duel;
         /// <summary>Messages for player 0 (here) and 1 (other headset or practice opponent).</summary>
         public readonly ConcurrentQueue<(int to, byte[] data)> outbox = new ConcurrentQueue<(int, byte[])>();
-        public volatile string error;
+        public volatile string error; /// <summary>Only for Probe.Play: what the AI would answer in place of the player here, with the number of the question.</summary>
+        public Func<Question, int[]> pilot; public volatile Tuple<int, int[]> hint;
         readonly Mind bot; readonly Thread thread; readonly object gate = new object();
         readonly Dictionary<int, Rec>[] known = { new Dictionary<int, Rec>(), new Dictionary<int, Rec>() };
         readonly Dictionary<int, int>[] seen = { new Dictionary<int, int>(), new Dictionary<int, int>() };     // uid -> stamp of a card that was shown
@@ -127,9 +128,10 @@ namespace Duell
                 var c = o.uid >= 0 ? duel.cards[o.uid] : null;
                 m.options.Add(new AskOption { uid = o.uid, act = o.act, text = o.text, n = o.n, id = c != null && (Visible(c, p) || Shown(c, p) || c.loc == Loc.Deck) ? IdOf(c) : 0 });
             }
+            int[] said = null; if (pilot != null && p == 0) try { said = pilot(q); } catch (Exception e) { Debug.LogError("[Duell] KI: " + e); said = Plainest(q); }
             lock (gate)
             {
-                m.nr = ++nr; answer = laid = null; openFor = p; open = m.Bytes(); Send(p, open); Send(1 - p, Proto.Wait());
+                m.nr = ++nr; if (said != null) hint = Tuple.Create(nr, said); answer = laid = null; openFor = p; open = m.Bytes(); Send(p, open); Send(1 - p, Proto.Wait());
                 while (answer == null) Pause(p, open, true);
                 openFor = -1; q.seats = laid; if (seat < 5 && answer.Length == 1 && answer[0] < q.options.Count) duel.place[p] = (q.options[answer[0]].uid, seat); return answer;
             }

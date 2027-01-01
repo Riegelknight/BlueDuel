@@ -98,7 +98,7 @@ namespace Duell
         public Sheet(int form, Mesh mesh, Transform parent, Vector3 at, Vector3 scale, Color c, Color c2, Vector4? p = null, float open = 1)
         {
             Noise(); this.form = form; var g = new GameObject("Schein", typeof(MeshFilter), typeof(MeshRenderer)); t = g.transform; t.SetParent(parent, false); t.localPosition = at; t.localScale = scale; g.GetComponent<MeshFilter>().sharedMesh = mesh; r = g.GetComponent<Renderer>(); r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            m = new Material(Shader.Find(form == Gloom ? "Duell/Fog" : "Duell/Show")); m.SetFloat("_Form", form); m.SetColor("_BaseColor", Lin(c)); m.SetColor("_Color2", Lin(c2)); m.SetVector("_P", p ?? new Vector4(1, 1, 0, 0)); Age = open; r.sharedMaterial = m;
+            m = new Material(Shader.Find(form == Gloom ? "Duell/Fog" : form == Blood ? "Duell/Blood" : "Duell/Show")); m.SetFloat("_Form", form); m.SetColor("_BaseColor", Lin(c)); m.SetColor("_Color2", Lin(c2)); m.SetVector("_P", p ?? new Vector4(1, 1, 0, 0)); Age = open; r.sharedMaterial = m;
         }
         static Texture2D noise, clouds;
         /// <summary>The random values for the clouds in the shader. Working them out for every point cost ten times as much: a pillar of light around the player took 24 ms per picture on the PICO.</summary>

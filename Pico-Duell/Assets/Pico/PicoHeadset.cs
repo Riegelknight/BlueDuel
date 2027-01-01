@@ -12,6 +12,12 @@ namespace Duell
 
         public override void Begin(GameObject rig, Camera cam) { rig.AddComponent<Keeper>(); See(); }
         public override void Resume() => See();
+        public override void Coarse(bool on)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try { bool done = PXR_FoveationRendering.SetFoveationLevel(on ? FoveationLevel.High : FoveationLevel.None, false); Debug.Log($"[Duell] Rand groeber: {on}, {done}"); } catch (Exception e) { Debug.LogWarning("[Duell] Rand groeber: " + e.Message); }
+#endif
+        }
         public override bool Hands => false;
         /// <summary>The ring of the controller reaches a little further than the knuckles.</summary>
         public override float Front => .06f;

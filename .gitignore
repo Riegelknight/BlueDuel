@@ -45,10 +45,10 @@
 **/*.svd
 
 # Modell-/Artwork-Pakete (nicht im Repo) -------------------------------------
-# Inhalt der Duell-Models-*.zip / Duell-Artworks-Edison.zip:
+# Alle ZIPs mit Bildern und Modellen (BlueDuel-Inhalt-*.zip, die alten Duell-*.zip):
 **/Assets/[Ii]mporte/
 /Duell-Fertig/*.zip
-!/Duell-Fertig/BlueDuel-Packer.zip
+
 # Blender-Werkstatt der Effektmodelle (~491 MB):
 /Duell-Kern/[Ww]erkstatt~/
 /Duell-Kern/[Ww]erkstatt~/.meta

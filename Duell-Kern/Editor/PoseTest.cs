@@ -23,7 +23,7 @@ namespace Duell.EditorTools
                     var l = new List<(int id, Monster m, int clips)>();
                     foreach (int id in todo.Skip(g).Take(w))
                     {
-                        GameObject p = null; AnimationClip[] clips = null; bool ok = false; game.StartCoroutine(Library.LoadModel(id, (x, y) => { p = x; clips = y; ok = true; })); while (!ok) yield return null; var t = new GameObject("Platz").transform; t.position = new Vector3(l.Count * 6, 50, 0);
+                        GameObject p = null; Recording[] clips = null; bool ok = false; game.StartCoroutine(Library.LoadModel(id, (x, y) => { p = x; clips = y; ok = true; })); while (!ok) yield return null; var t = new GameObject("Platz").transform; t.position = new Vector3(l.Count * 6, 50, 0);
                         if (!p) { errors.Add("Modell fehlt: " + id); Object.Destroy(t.gameObject); continue; } var m = Monster.Create(p, clips, t, Library.Meters(id), 1, id); m.Dissolve = 0; l.Add((id, m, clips?.Length ?? 0));
                     }
                     var i = Frames(6); while (i.MoveNext()) yield return null; yield return new WaitForEndOfFrame();

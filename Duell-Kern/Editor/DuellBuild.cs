@@ -42,15 +42,22 @@ namespace Duell.EditorTools
             foreach (var d in Directory.GetDirectories(Out, "*_DoNotShip")) Directory.Delete(d, true);      // only debug data of the build
         }
 
+        /// <summary>Only for probes on the headset (Probe.cs): same number as the last real one, lies outside Duell-Fertig.</summary>
+        public static void Test()
+        {
+            var r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = new[] { Scene }, locationPathName = "_buildlogs/probe.apk", target = BuildTarget.Android, targetGroup = BuildTargetGroup.Android }); if (r.summary.result != BuildResult.Succeeded) throw new Exception("APK nicht gebaut");
+            foreach (var d in Directory.GetDirectories("_buildlogs", "*_DoNotShip")) Directory.Delete(d, true);
+        }
+
         // ------------------------------------------------------------------ manifest
         public static string Perm(string n, string extra = "") => $"  <uses-permission android:name=\"{n}\" {extra}/>\n";
         public static string Feature(string n, bool must) => $"  <uses-feature android:name=\"{n}\" android:required=\"{(must ? "true" : "false")}\" />\n";
-        /// <summary>Bluetooth and Download folder in, microphone and every kind of network out.</summary>
+        /// <summary>Bluetooth and Download folder in, microphone out. INTERNET only for the card pictures after the very first start (ArtLoad); everything about WLAN stays out, duels go over Bluetooth alone.</summary>
         public static void Manifest(string path, string more)
         {
             Insert(Path.Combine(path, "src/main/AndroidManifest.xml"), Perm("android.permission.BLUETOOTH_SCAN", "android:usesPermissionFlags=\"neverForLocation\" ") + Perm("android.permission.BLUETOOTH_CONNECT") + Perm("android.permission.BLUETOOTH_ADVERTISE") +
-                Perm("android.permission.MANAGE_EXTERNAL_STORAGE") + Feature("android.hardware.bluetooth_le", true) + more);
-            string gone = ""; foreach (var n in new[] { "INTERNET", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "CHANGE_WIFI_STATE", "RECORD_AUDIO" }) gone += Perm("android.permission." + n, "tools:node=\"remove\" ");
+                Perm("android.permission.MANAGE_EXTERNAL_STORAGE") + Feature("android.hardware.bluetooth_le", true) + Perm("android.permission.INTERNET") + more);
+            string gone = ""; foreach (var n in new[] { "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE", "CHANGE_WIFI_STATE", "RECORD_AUDIO" }) gone += Perm("android.permission." + n, "tools:node=\"remove\" ");
             Insert(Path.Combine(path, "../launcher/src/main/AndroidManifest.xml"), gone);
         }
         static void Insert(string file, string lines)

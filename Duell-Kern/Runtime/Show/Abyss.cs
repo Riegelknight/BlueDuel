@@ -13,7 +13,7 @@ namespace Duell
         /// <summary>When a piece so far from the middle breaks off.</summary>
         protected virtual float When(float far) => Mathf.Max(Abyss.Crack + far * .33f + .6f, Abyss.Break + 4.4f * Mathf.Pow(Mathf.Clamp01(1 - far / 2.3f), .85f) + R(-.1f, .75f));
         protected GameObject Show(string n, Mesh k, Material m) { own.Add(k); var g = new GameObject(n, typeof(MeshFilter), typeof(MeshRenderer)); g.transform.SetParent(transform, false); g.GetComponent<MeshFilter>().sharedMesh = k; var r = g.GetComponent<Renderer>(); r.sharedMaterial = m; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; return g; }
-        protected Material Mat(int kind, int queue) { var m = new Material(Shader.Find("Duell/Abyss")) { renderQueue = queue }; m.SetFloat("_Kind", kind); m.SetTexture("_BaseMap", Resources.Load<Texture2D>("Beton")); own.Add(m); return m; }
+        protected Material Mat(int kind, int queue) { var m = new Material(Shader.Find("Duell/Abyss")) { renderQueue = queue }; m.SetFloat("_Kind", kind); m.EnableKeyword("_K" + kind); m.SetTexture("_BaseMap", Resources.Load<Texture2D>("Beton")); own.Add(m); return m; }
         /// <summary>The pieces of the floor look like the empty picture does right now.</summary>
         public abstract void Room();
         protected virtual void OnDestroy() { foreach (var o in own) Destroy(o); }

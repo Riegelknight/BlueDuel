@@ -7,17 +7,17 @@ Gemeinsamer Code von `Quest-Duell` und `Pico-Duell`, eingebunden als lokales Pak
 | `Rules` | der Regelkern von EDOPro (`Core`), übersetzt in Fragen und Ereignisse des Spiels (`Duel*.cs`), der KI-Gegner (`Bot`), Kartentexte lesen (nur für KI und Effektbilder) |
 | `Plugins` | `libocgcore.so`, der Regelkern für die Brillen |
 | `Runtime/App` | Start, Menü, Texte, Einstellungen |
-| `Runtime/Content` | Kartendaten, Decks, ZIP-Import |
+| `Runtime/Content` | Kartendaten, Decks, einmaliges Laden der Kartenbilder (`ArtLoad`), Import aus Download (`ZipImport`): Modelle (`ModelMaker`, `Gltf` -> `ModelFile`, eine Datei `.bdm` je Karte für beide Brillen), Hologramme aus YGO Omega (`Omega`, `Cutout`) |
 | `Runtime/Duel` | Duell auf dem Host, was jeder Spieler sehen darf, Ablauf der Anzeige |
 | `Runtime/Show` | die Auftritte der Karten: `Shows.*.cs` ordnet jeder Karte ihren Effekt zu, `Stage` ist der Baukasten dafür |
 | `Runtime/Net` | Bluetooth und Nachrichten |
 | `Runtime/View` | Karten, Feld, Monster, Hand, Duel Disk, Effekte |
 | `Runtime/Xr` | Hände, Kamera, gemeinsamer Punkt |
 | `Resources` | Kartendaten, `Regeln.bytes` (Skripte, Werte und Texte der Karten für den Regelkern), Lesarten, Edison-Liste, Beispieldecks, Shader |
-| `Editor` | APK, Modellpaket, Tests |
+| `Editor` | APK, Tests |
 | `Werkstatt~` | baut die Effektmodelle in Blender (`machen.sh` schreibt `Resources/Teile.bytes`) |
 | `Tests~/RegelTest` | Regeltests ohne Unity |
-| `Packer~` | das PC-Programm für Artworks, Hologramme und 3D-Modelle (`BlueDuel-Packer.zip`) |
+| `Tests~/ModellTest` | Modelle und Hologramme ohne Unity: umwandeln, zwei Fassungen vergleichen |
 
 Einfach zu ändern:
 - `Resources/Limits-Edison.txt`: Verbotsliste

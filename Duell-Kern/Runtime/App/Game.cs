@@ -28,7 +28,7 @@ namespace Duell
         public bool Ready { get; private set; } public bool PeerReady { get; private set; }
         public string notice = "";
         List<int> peerMain, peerExtra; LineRenderer beam;
-        DuelHost host; Pose arena; float half;
+        internal DuelHost host; Pose arena; float half;
         // who leaves a running duel has lost it, and the other one is told. A lost connection decides nothing, however long it lasts: both may have gone out of reach of each other. After Lost seconds of that whoever leaves has not lost either
         const float Lost = 90; float awayFor; int verdict = -1;      // verdict: who won the last duel against a friend, -1 while one is running
 
@@ -60,7 +60,7 @@ namespace Duell
             diary?.Pause(on); if (on) { slept++; sleeps = DateTime.UtcNow; return; } if (!(sleeps is DateTime s)) return; sleeps = null; double away = (DateTime.UtcNow - s).TotalSeconds; headWas = default; if (away > 2 && !InDuel && Rival == null && rig) Slipped($"Brille war {away:0} s aus");      // asleep it may have been carried anywhere, and it may count the room from another point now
         }
         void OnApplicationFocus(bool on) => link?.Log(on ? "Fokus da" : "Fokus weg", false); void OnApplicationQuit() { link.Log("Beendet", false); if (Running && Online) { Forfeit(); link.Send(Proto.Bare(Msg.Leave)); System.Threading.Thread.Sleep(200); } }
-        IEnumerator Start() { yield return null; _ = Library.Pool; RestDeck(); yield return null; Sheet.Noise(); yield return null; yield return Probe.Run(s => link.Log(s, false)); StartCoroutine(Probe.Fall(this, s => link.Log(s, false))); StartCoroutine(Probe.Scene(this, s => link.Log(s, false))); Shows.Own(""); yield return new WaitForSeconds(.6f); menu.CheckFiles(false); if (Rivalry.Now.Unfinished && !Rivalry.Now.openHost) yield return new WaitForSecondsRealtime(Lost); if (Rivalry.Now.Unfinished) Rivalry.Now.Add(Rivalry.Now.openWho, Rivalry.Now.openGoat, false); }      // a guest may come back in time and play on; the duel of a host is gone with its app
+        IEnumerator Start() { yield return null; _ = Library.Pool; RestDeck(); yield return null; Sheet.Noise(); yield return null; yield return Probe.Run(s => link.Log(s, false)); StartCoroutine(Probe.Fall(this, s => link.Log(s, false))); StartCoroutine(Probe.Scene(this, s => link.Log(s, false))); StartCoroutine(Probe.Play(this, s => link.Log(s, false))); Shows.Own(""); yield return new WaitForSeconds(.6f); menu.CheckFiles(false); if (Rivalry.Now.Unfinished && !Rivalry.Now.openHost) yield return new WaitForSecondsRealtime(Lost); if (Rivalry.Now.Unfinished) Rivalry.Now.Add(Rivalry.Now.openWho, Rivalry.Now.openGoat, false); }      // a guest may come back in time and play on; the duel of a host is gone with its app
 
         // ------------------------------------------------------------------ common room
         void OriginMoved()

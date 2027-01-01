@@ -163,7 +163,7 @@ namespace Duell
             Back(Page.Settings);
         }
 
-        // ------------------------------------------------------------------ the two ZIP files in the Download folder
+        // ------------------------------------------------------------------ card pictures from the net once, and what lies in the Download folder
         /// <summary>What the slip over the disk says; until when, 0 = as long as the page with the choice is open.</summary>
         string fileText = ""; float fileUntil; bool busy, missing, hadAccess = true, wantsAccess; FileNote note;
         /// <summary>Only when something is missing: two cards on the disk, what it is about stands on the slip above them. Everything else goes on without it.</summary>
@@ -176,19 +176,21 @@ namespace Duell
         public void CheckFiles(bool asked) { if (!busy && !game.InDuel) Runner.I.StartCoroutine(Check(asked)); }
         IEnumerator Check(bool asked)
         {
-            busy = true; if (Page == Page.Files) Show(Page.Closed); fileText = ""; hadAccess = ZipImport.Access; if (hadAccess) wantsAccess = false; string report = ""; bool any = false;
-            if (hadAccess) foreach (var pack in new[] { ZipImport.Artworks, ZipImport.Models })
+            busy = true; ZipImport.InDuel = () => game.InDuel; if (Page == Page.Files) Show(Page.Closed); fileText = ""; hadAccess = ZipImport.Access; if (hadAccess) wantsAccess = false; string report = ""; bool any = false;
+            ZipImport.Tidy(Library.Root); if (hadAccess) foreach (var pack in new[] { ZipImport.Content, ZipImport.Cross, ZipImport.Holos, ZipImport.Own })
                 foreach (var zip in ZipImport.Find(pack)) { any = true; yield return ZipImport.Take(pack, zip, Library.Root, s => report += s + "\n", ok => { if (ok) Library.FilesChanged(); }); }
-            busy = false; bool art = Library.HasArt, mod = Library.HasModels; missing = !art || !mod; bool choose = missing || !hadAccess && asked;
+            busy = false; ArtLoad.Start(() => game.InDuel, ArtEnd); bool art = Library.HasArt || ArtLoad.Running, mod = Library.HasModels; missing = !art || !mod; bool choose = missing || !hadAccess && asked;
             if (choose) report += !hadAccess ? Txt.Of("files.access") : Txt.Of("files.missing", string.Join(", ", new[] { art ? null : Txt.Of("files.art"), mod ? null : Txt.Of("files.models") }.Where(x => x != null)));
             else if (report == "") report = any ? Txt.Of("files.ready") : asked ? Txt.Of("files.none") : "";
             fileText = report.Trim(); fileUntil = Clock.Now + (fileText.Length < 24 ? 5 : fileText.Length < 60 ? 8 : 20); if (any) Sfx.Play("draw", game.arm.hold.position); if (choose && Page == Page.Closed && !game.InDuel && !game.shelf.Busy) { Show(Page.Files); fileUntil = 0; }
         }
+        /// <summary>The pictures are all there, or why not. Right after the message of the files, never instead of the choice on the disk.</summary>
+        void ArtEnd(string why) { if (busy || Page == Page.Files) return; fileText = why == "" ? Txt.Of("files.ready") : why; fileUntil = Clock.Now + (why == "" ? 5 : 10); }
         void TickFiles()
         {
             if (!hadAccess && !busy && (wantsAccess || Page == Page.Files) && Clock.Now > nextAccess) { nextAccess = Clock.Now + 1.5f; if (ZipImport.Access) CheckFiles(true); }
             if (!busy && fileText != "" && (fileUntil > 0 ? Clock.Now > fileUntil : Page != Page.Files)) fileText = ""; note ??= new FileNote(game.arm);
-            note.Tick(busy ? ZipImport.Now : fileText, busy ? ZipImport.Part : -1, game.InDuel || game.shelf.Busy, fan != null);
+            bool pics = !busy && fileText == "" && ArtLoad.Running; note.Tick(busy ? ZipImport.Now : pics ? Txt.Of("files.unpack", Txt.Of("files.pics"), Mathf.FloorToInt(ArtLoad.Part * 100)) : fileText, busy ? ZipImport.Part : pics ? ArtLoad.Part : -1, game.InDuel || game.shelf.Busy, fan != null);
         }
 
         // ------------------------------------------------------------------ building decks with the hands: see DeckDesk

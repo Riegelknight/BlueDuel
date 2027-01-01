@@ -14,6 +14,8 @@ namespace Duell
         public virtual void Begin(GameObject rig, Camera cam) { }
         /// <summary>Back from standby or the system menu: the real room must be visible again.</summary>
         public virtual void Resume() { }
+        /// <summary>The edge of the picture a little coarser: for scenes that fill everything and are dark anyway (Gloom).</summary>
+        public virtual void Coarse(bool on) { }
         /// <summary>Nothing has been seen of the hands for a while: start their tracking once more.</summary>
         public virtual void Rouse() { }
         /// <summary>Bare hands work here too. Without them everything is done with the controllers.</summary>

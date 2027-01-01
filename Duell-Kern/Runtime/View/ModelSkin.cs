@@ -8,7 +8,8 @@ namespace Duell
     public class ModelSkin : MonoBehaviour
     {
         [Serializable] public class Part { public Renderer renderer; public Texture2D[] pictures; public Color[] colors; }
-        public Part[] parts = new Part[0];
+        public Part[] parts = new Part[0]; /// <summary>The bones in the order of the file, for its movements.</summary>
+        public Transform[] nodes = new Transform[0];
 
         /// <summary>Gives every surface the shader of the game with its own picture. Returns the new materials.</summary>
         public static List<Material> Dress(GameObject model)

@@ -146,7 +146,7 @@ namespace Duell
         }
         IEnumerator Load()
         {
-            int id = Library.Body(rec.id); GameObject p = null; AnimationClip[] a = null; yield return Library.LoadModel(id, (x, y) => { p = x; a = y; });
+            int id = Library.Body(rec.id); GameObject p = null; Recording[] a = null; yield return Library.LoadModel(id, (x, y) => { p = x; a = y; });
             if (!p) { if (dying) yield break; Texture art = null, mask = null; yield return Hologram.Load(id, (x, y) => { art = x; mask = y; }); if (art && dying) { Destroy(art); Destroy(mask); } else if (art) monster = Monster.Project(art, mask, transform, id, S, CardFace.AttrColor(Def?.attr)); yield break; }
             modelHeld = true; modelId = id; if (dying) { Free(); yield break; }
             monster = Monster.Create(p, a, transform, Library.Meters(rec.id > 0 ? rec.id : Library.Sized(rec.id, id)), S, id);

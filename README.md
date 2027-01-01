@@ -12,14 +12,14 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
 
 ### Meta Quest 3
 
-*No developer mode, no online connection, no SideQuest. Hand tracking and controllers.*
+*No developer mode, no PC, no SideQuest. Hand tracking and controllers.*
 
 1. Open [`Quest-Duell.apk`](https://github.com/Riegelknight/BlueDuel/releases/latest) in the Quest
    browser - it lands directly in **Download** - or copy the APK from your PC into **Download**.
 2. In **Download** tap the three dots (...) next to the APK → *Open with* → **Package installer**.
    The game appears under **Unknown Sources**.
-3. Start the game and grant file access. Done - all that is missing now are the
-   [pictures, holograms and 3D models](#pictures-holograms--3d-models).
+3. Start the game and grant file access. The card pictures now load once by themselves; the
+   [3D monsters](#pictures--3d-models) are one more download.
 4. *Optional:* install [CX File Explorer](https://cxfileexplorer.com/) once from the Quest browser
    to copy APKs and ZIPs between PC and Quest without developer mode.
 
@@ -34,25 +34,31 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
    on - Android 10 needs it to find opponents over Bluetooth. After that it runs offline.
 4. Unlock developer mode: **Pico Settings → General → About** → tap **Software Version** 7 times.
    Then **Pico Settings → Developer → turn off Boundary (Guardian)**. Mind your room.
-5. All that is missing now are the [pictures, holograms and 3D models](#pictures-holograms--3d-models).
+5. The card pictures load once by themselves at the first start; the
+   [3D monsters](#pictures--3d-models) are one more download.
 
-### Pictures, holograms & 3D models
+### Pictures & 3D models
 
-*For legal reasons none of this is included. The **BlueDuel Packer** (Windows) prepares everything in
-one go - once, for both Quest and PICO.*
+*For legal reasons none of this is included. There is nothing to convert and nothing to unpack: put the
+file into **Download**, start the game, and it does the rest itself.*
 
-1. Download [`BlueDuel-Packer.zip`](https://github.com/Riegelknight/BlueDuel/releases/latest) (unzip it),
-   [Python 3.11](https://www.python.org/downloads/release/python-3119/) and
-   [YGO Omega](https://omega.duelistsunite.org/) (start it once and let it finish loading).
-2. Download the [Cross Duel 3D models](https://www.deviantart.com/thepharaohsservant/art/Yu-Gi-Oh!%3ACross-Duel-3D-Models-965038630)
-   and put the file, just as it is, into the folder **`INPUT`**.
-3. Double-click **`Start.bat`** → **Start**. The Packer gets the artworks (from
-   [YGOPRODeck](https://ygoprodeck.com/)) and holograms (out of YGO Omega) and converts the models.
-4. Copy everything from **`OUTPUT`** into **Download** on your headset, start the game, done.
+1. **Card pictures** come by themselves. Be online when you start the game for the first time: it
+   loads them once (from [YGOPRODeck](https://ygoprodeck.com/), about 10 minutes, you can already
+   play). When all are there, it never goes online again, not even after an update.
+2. **3D monsters:** open the [Cross Duel 3D models](https://www.deviantart.com/thepharaohsservant/art/Yu-Gi-Oh!%3ACross-Duel-3D-Models-965038630)
+   in the browser of your headset and download the file. It lands in **Download**. Start the game -
+   it finds the file, makes the monsters out of it and then removes it. Done.
 
-**Your own stuff:** put pictures into `INPUT` as `<card ID>.jpg`, and models (`.fbx`, `.glb`, `.obj`)
-into a folder named like the card, e.g. `Dark Magician`. Monsters without a
-model appear as holograms.
+**Add your own monster:** name the file like the card, `Dark Magician.glb`, put it into **Download**,
+start the game. That's it, no folders. A `.glb` brings its movements along if they are called `idle`,
+`attack`, `defense`, `hit`, `death` ...; without any, the game moves the bones itself. `.fbx` works
+too, also a `.zip` or `.rar` with the model and its pictures. **Another card picture:** `<card number>.jpg`, the same way. New files replace the
+old ones.
+
+**Holograms (optional):** monsters without a model can appear as holograms. If you have
+[YGO Omega](https://omega.duelistsunite.org/) on your PC, copy the folders `holograms0`, `holograms1` ...
+from `YGO Omega\YGO Omega_Data\Files\Bundles` into **Download** (about 1 GB), just as they are, and
+start the game.
 
 ### Duel via Bluetooth
 
@@ -86,12 +92,12 @@ core (see Unity versions below).
 | [`Duell-Kern`](Duell-Kern) | Shared game and EDOPro rule core, Bluetooth, gestures, card effects - see [`README.md`](Duell-Kern/README.md). |
 | [`Quest-Duell`](Quest-Duell) | Quest 3 project (Unity 6000.6.5f1). |
 | [`Pico-Duell`](Pico-Duell) | PICO 4 project (Unity 2022.3.62f3). |
-| [`Duell-Fertig`](Duell-Fertig) | Both compiled APKs, `BlueDuel-Packer.zip` and `LIESMICH.txt`. |
+| [`Duell-Fertig`](Duell-Fertig) | Both compiled APKs and `LIESMICH.txt`. |
 
 `Packages/manifest.json` points to `file:../../Duell-Kern`, so keep the four folders as siblings;
-changes in `Duell-Kern` apply to both headsets. The artwork/model ZIPs and `Assets/Importe` are not
-checked in - rule tests without Unity live in `Duell-Kern/Tests~/RegelTest`, the Packer in
-`Duell-Kern/Packer~`.
+changes in `Duell-Kern` apply to both headsets. Pictures and models are not
+checked in - rule tests without Unity live in `Duell-Kern/Tests~/RegelTest`, those for models and
+holograms in `Duell-Kern/Tests~/ModellTest`.
 
 ## Origins & Credits
 
