@@ -31,13 +31,12 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
    öffnen oder die APK vom PC in **Download** kopieren.
 2. Installieren über **Dateimanager → Download → `Pico-Duell.apk`**.
 3. Einmal zu Hause mit WLAN starten (einmalige Systemprüfung), Dateizugriff erlauben und den
-   **Standort** einschalten - Android 10 braucht das, um über Bluetooth Gegner zu finden.
-   Danach geht es ohne Netz.
+   **Standort** einschalten - Android 10 braucht das, um über Bluetooth Gegner zu finden. Die
+   Kartenbilder laden bei diesem ersten Start einmal von selbst, die
+   [3D-Monster](#bilder--3d-modelle) sind ein weiterer Download. Danach geht es ohne Netz.
 4. Entwicklermodus freischalten: **Pico Einstellungen → Allgemein → Über** → **7 Mal** auf die
    **Softwareversion** tippen. Dann **Pico Einstellungen → Entwickler → Boundary (Guardian) aus**.
    Achte auf deinen Raum.
-5. Die Kartenbilder laden beim ersten Start einmal von selbst, die [3D-Monster](#bilder--3d-modelle)
-   sind ein weiterer Download.
 
 ### Bilder & 3D-Modelle
 
@@ -95,7 +94,7 @@ komplett neues Spiel mit eigenem Kern (Unity-Versionen siehe unten).
 | [`Duell-Kern`](Duell-Kern) | Gemeinsames Spiel und EDOPro-Regelkern, Bluetooth, Gesten, Karteneffekte - siehe [`README.md`](Duell-Kern/README.md). |
 | [`Quest-Duell`](Quest-Duell) | Quest-3-Projekt (Unity 6000.6.5f1). |
 | [`Pico-Duell`](Pico-Duell) | PICO-4-Projekt (Unity 2022.3.62f3). |
-| [`Duell-Fertig`](Duell-Fertig) | Beide fertigen APKs und `LIESMICH.txt`. |
+| [`Duell-Fertig`](Duell-Fertig) | `LIESMICH.txt` (die APKs gibt es nur im [Release](https://github.com/Riegelknight/BlueDuel/releases/latest)). |
 
 `Packages/manifest.json` zeigt auf `file:../../Duell-Kern`; die vier Ordner bleiben nebeneinander,
 und Änderungen in `Duell-Kern` gelten für beide Brillen. Bilder und Modelle

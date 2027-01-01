@@ -31,11 +31,11 @@ https://www.youtube.com/watch?v=RAWZN8_emRY
    browser, or copy the APK from your PC into **Download**.
 2. Install via **File Manager → Download → `Pico-Duell.apk`**.
 3. Start once at home with Wi-Fi (one-time system check), grant file access, and turn **Location**
-   on - Android 10 needs it to find opponents over Bluetooth. After that it runs offline.
+   on - Android 10 needs it to find opponents over Bluetooth. The card pictures load once by
+   themselves during this first start; the [3D monsters](#pictures--3d-models) are one more
+   download. After that it runs offline.
 4. Unlock developer mode: **Pico Settings → General → About** → tap **Software Version** 7 times.
    Then **Pico Settings → Developer → turn off Boundary (Guardian)**. Mind your room.
-5. The card pictures load once by themselves at the first start; the
-   [3D monsters](#pictures--3d-models) are one more download.
 
 ### Pictures & 3D models
 
@@ -92,7 +92,7 @@ core (see Unity versions below).
 | [`Duell-Kern`](Duell-Kern) | Shared game and EDOPro rule core, Bluetooth, gestures, card effects - see [`README.md`](Duell-Kern/README.md). |
 | [`Quest-Duell`](Quest-Duell) | Quest 3 project (Unity 6000.6.5f1). |
 | [`Pico-Duell`](Pico-Duell) | PICO 4 project (Unity 2022.3.62f3). |
-| [`Duell-Fertig`](Duell-Fertig) | Both compiled APKs and `LIESMICH.txt`. |
+| [`Duell-Fertig`](Duell-Fertig) | `LIESMICH.txt` (the APKs are only in the [Release](https://github.com/Riegelknight/BlueDuel/releases/latest)). |
 
 `Packages/manifest.json` points to `file:../../Duell-Kern`, so keep the four folders as siblings;
 changes in `Duell-Kern` apply to both headsets. Pictures and models are not

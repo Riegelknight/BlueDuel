@@ -1,8 +1,8 @@
 # ---------------------------------------------------------------------------
 # Duell (Pico-Duell / Quest-Duell) - .gitignore
 # Im Repo liegen nur die vier Projektordner mit Quelltext, Assets,
-# Projekt-Settings, Anleitung und den beiden fertigen APKs.
-# Unity-Caches, importierte Modelle/Artworks und die grossen ZIPs bleiben lokal.
+# Projekt-Settings und Anleitung. Die APKs gibt es nur im GitHub-Release.
+# Unity-Caches, importierte Modelle/Artworks, grosse ZIPs und FRAGEN.txt bleiben lokal.
 # ---------------------------------------------------------------------------
 
 # Root: nur diese Ordner und Dateien ----------------------------------------
@@ -61,8 +61,11 @@
 **/*.keystore
 **/*.jks
 *.apk
-!/Duell-Fertig/Pico-Duell.apk
-!/Duell-Fertig/Quest-Duell.apk
+# Nur im Release, nicht im Repo (alte Fassungen sonst für immer im Verlauf):
+/Duell-Fertig/*.apk
+
+# Interne Notizen, nicht für GitHub:
+/Duell-Fertig/FRAGEN.txt
 
 # Betriebssystem --------------------------------------------------------------
 .DS_Store

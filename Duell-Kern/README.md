@@ -15,14 +15,14 @@ Gemeinsamer Code von `Quest-Duell` und `Pico-Duell`, eingebunden als lokales Pak
 | `Runtime/Xr` | Hände, Kamera, gemeinsamer Punkt |
 | `Resources` | Kartendaten, `Regeln.bytes` (Skripte, Werte und Texte der Karten für den Regelkern), Lesarten, Edison-Liste, Beispieldecks, Shader |
 | `Editor` | APK, Tests |
-| `Werkstatt~` | baut die Effektmodelle in Blender (`machen.sh` schreibt `Resources/Teile.bytes`) |
+| `Werkstatt~` | liegt nur auf meinem PC, nicht auf GitHub: baut die Effektmodelle in Blender (`machen.sh` schreibt `Resources/Teile.bytes`) |
 | `Tests~/RegelTest` | Regeltests ohne Unity |
 | `Tests~/ModellTest` | Modelle und Hologramme ohne Unity: umwandeln, zwei Fassungen vergleichen |
 
 Einfach zu ändern:
 - `Resources/Limits-Edison.txt`: Verbotsliste
 - `Resources/Beispieldecks.txt`: Startdecks (jede Karte einmal, Extra-Deck halb leer); die früheren, starken Decks liegen nur noch als Testdecks in `Tests~/RegelTest`
-- `Werkstatt~/regelkern`: `packen.py` holt Skripte und Karten aus einem installierten EDOPro (`C:/ProjectIgnis`) und schreibt `Regeln.bytes`; `texte-de.txt` sind die deutschen Rückfragen
+- `Werkstatt~/regelkern` (nur lokal bei mir): `packen.py` holt Skripte und Karten aus einem installierten EDOPro (`C:/ProjectIgnis`) und schreibt `Regeln.bytes`; `texte-de.txt` sind die deutschen Rückfragen
 - `Resources/Lesarten.txt`: eindeutige Fassung eines Kartentextes, wenn die KI oder ein Effektbild eine Karte falsch versteht
 - `Resources/Groessen.txt`: wie groß jedes Monster ist, in Metern
 - `Resources/Kartenvorlage.txt`: wo Name, Bild und Text stehen, wenn eigene Kartenrahmen benutzt werden
